@@ -1,0 +1,258 @@
+{
+  "id": "delta-relief",
+  "revision": "v1",
+  "name": "沿江应急转移",
+  "summary": "沿江六个社区需跨区协同，在通行延误、临时停用和场地条件变化时重排转移名单。",
+  "business_rules": "默认整户同行。核对无障碍通行、陪护区、床位、时限和预算，按每位同行成员的需要选址。匹配条件和合并口径以本场景发布的分配规则为准。线路为单程，排放为演练估值。",
+  "objects": [
+    {
+      "id": "source-document",
+      "name": "来源资料",
+      "description": "来源资料",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "reference",
+          "label": "演练资料编号",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "publisher",
+          "label": "发布机构",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "origin",
+          "label": "资料来源",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "detail",
+          "label": "资料说明",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "name": "集合点",
+      "color": "#317BEA",
+      "description": "集合点",
+      "fields": [
+        {
+          "name": "x",
+          "label": "示意图横坐标",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "y",
+          "label": "示意图纵坐标",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "name": "安置点",
+      "color": "#049584",
+      "description": "安置点",
+      "fields": [
+        {
+          "name": "x",
+          "label": "示意图横坐标",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "y",
+          "label": "示意图纵坐标",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "beds",
+          "label": "可用床位",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "night_beds",
+          "label": "夜间开放床位",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "step_free",
+          "label": "无障碍通行",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "companion",
+          "label": "陪护区",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "name": "家庭",
+      "color": "#8D6AD9",
+      "description": "家庭",
+      "fields": [
+        {
+          "name": "reference",
+          "label": "家庭登记码",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "name": "成员",
+      "color": "#C87B28",
+      "description": "成员",
+      "fields": [
+        {
+          "name": "batch",
+          "label": "家庭编码",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "people",
+          "label": "同行人数",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "priority",
+          "label": "登记优先级",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "deadline",
+          "label": "最迟抵达（分钟）",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "accessible",
+          "label": "需要无障碍通行",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "care",
+          "label": "需要陪护区",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "lane",
+      "name": "转运线路",
+      "color": "#3868AC",
+      "description": "转运线路",
+      "fields": [
+        {
+          "name": "minutes",
+          "label": "单程耗时（分钟）",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "rate",
+          "label": "每人费用（元）",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "carbon",
+          "label": "每人估计排放（kg）",
+          "type": "number",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "starts",
+      "name": "出发地",
+      "source": "job",
+      "target": "origin",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "departs",
+      "name": "线路起点",
+      "source": "lane",
+      "target": "origin",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "arrives",
+      "name": "线路终点",
+      "source": "lane",
+      "target": "hub",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "belongs",
+      "name": "归属家庭",
+      "source": "job",
+      "target": "group",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "based-on",
+      "name": "演练依据",
+      "source": "group",
+      "target": "source-document",
+      "cardinality": "N:1"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "delta-group-n",
+      "object_type": "group",
+      "name": "家庭数",
+      "unit": "户",
+      "kind": "count"
+    },
+    {
+      "id": "delta-lane-n",
+      "object_type": "lane",
+      "name": "线路数量",
+      "unit": "条",
+      "kind": "count"
+    },
+    {
+      "id": "delta-people-sum",
+      "object_type": "job",
+      "name": "总需求量",
+      "unit": "人",
+      "kind": "sum",
+      "field": "people"
+    },
+    {
+      "id": "delta-beds-sum",
+      "object_type": "hub",
+      "name": "可用床位合计",
+      "unit": "人",
+      "kind": "sum",
+      "field": "beds"
+    }
+  ]
+}

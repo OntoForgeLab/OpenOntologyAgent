@@ -1,0 +1,311 @@
+{
+  "id": "conflict-recovery",
+  "revision": "v2",
+  "name": "冲突事件与公共服务恢复",
+  "objects": [
+    {
+      "id": "source-document",
+      "name": "来源资料",
+      "description": "来源资料",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "url",
+          "label": "资料链接",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "publisher",
+          "label": "发布机构",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "date",
+          "label": "发布日期",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "detail",
+          "label": "资料说明",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "milestone",
+      "name": "阶段评估",
+      "description": "阶段评估",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "date",
+          "label": "评估记录日期",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "status",
+          "label": "已知状态",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "detail",
+          "label": "依据与口径",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "scope",
+          "label": "覆盖范围",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "source_url",
+          "label": "来源网址",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "公共服务",
+      "description": "公共服务",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "service_name",
+          "label": "服务名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sector",
+          "label": "服务类别",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "facility",
+      "name": "民用设施",
+      "description": "民用设施",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "facility_name",
+          "label": "设施名称",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "organization",
+      "name": "服务机构",
+      "description": "服务机构",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "organization_name",
+          "label": "机构名称",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "population",
+      "name": "服务人群",
+      "description": "服务人群",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "population_name",
+          "label": "人群名称",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "recovery-event",
+      "name": "历史事件",
+      "description": "历史事件",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "event_name",
+          "label": "事件名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sector",
+          "label": "评估涉及领域",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "service-mode",
+      "name": "服务方式",
+      "description": "服务方式",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "mode_name",
+          "label": "服务方式名称",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "reporting-body",
+      "name": "资料发布方",
+      "description": "资料发布方",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "publisher_name",
+          "label": "发布方名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "source_count",
+          "label": "本场景引用资料数",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "indicator",
+      "name": "观察指标",
+      "description": "观察指标",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "indicator_name",
+          "label": "指标名称",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "evaluates-service",
+      "name": "评估服务",
+      "source": "milestone",
+      "target": "service",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "cites",
+      "name": "引用依据",
+      "source": "milestone",
+      "target": "source-document",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "facility-of-service",
+      "name": "依托设施",
+      "source": "service",
+      "target": "facility",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "for-group",
+      "name": "服务人群",
+      "source": "service",
+      "target": "population",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "assesses-event",
+      "name": "评估事件",
+      "source": "milestone",
+      "target": "recovery-event",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "recorded-mode",
+      "name": "记录方式",
+      "source": "milestone",
+      "target": "service-mode",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "run-by",
+      "name": "服务机构",
+      "source": "service",
+      "target": "organization",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "published-by",
+      "name": "发布者",
+      "source": "source-document",
+      "target": "reporting-body",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "measures",
+      "name": "使用指标",
+      "source": "milestone",
+      "target": "indicator",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "affects",
+      "name": "涉及服务",
+      "source": "recovery-event",
+      "target": "service",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "records-facility",
+      "name": "涉及设施",
+      "source": "milestone",
+      "target": "facility",
+      "cardinality": "N:N"
+    }
+  ],
+  "summary": "按时间追踪公共服务中断、替代供给、设施修复与服务恢复。",
+  "business_rules": "分别记录设施状态与服务状态，保留评估范围、资料日期和来源。",
+  "metrics": [
+    {
+      "id": "service-count",
+      "name": "评估服务种类",
+      "object_type": "service",
+      "unit": "项",
+      "kind": "count"
+    },
+    {
+      "id": "assessment-count",
+      "name": "阶段记录数",
+      "object_type": "milestone",
+      "unit": "条",
+      "kind": "count"
+    },
+    {
+      "id": "document-count",
+      "name": "公开资料数",
+      "object_type": "source-document",
+      "unit": "份",
+      "kind": "count"
+    }
+  ]
+}

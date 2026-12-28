@@ -1,0 +1,453 @@
+{
+  "models": [
+    {
+      "id": "model-a",
+      "name": "测试模型 a",
+      "revision": "v1",
+      "objects": [
+        {
+          "id": "group",
+          "name": "组",
+          "fields": [
+            {
+              "name": "group_name",
+              "type": "string",
+              "label": "组名称",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "name": "记录",
+          "fields": [
+            {
+              "name": "quantity",
+              "type": "number",
+              "label": "数量",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "contains",
+          "name": "包含",
+          "source": "group",
+          "target": "record",
+          "cardinality": "1:N"
+        }
+      ]
+    },
+    {
+      "id": "model-b",
+      "name": "测试模型 b",
+      "revision": "v1",
+      "objects": [
+        {
+          "id": "group",
+          "name": "组",
+          "fields": [
+            {
+              "name": "group_name",
+              "type": "string",
+              "label": "组名称",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "name": "记录",
+          "fields": [
+            {
+              "name": "quantity",
+              "type": "number",
+              "label": "数量",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "contains",
+          "name": "包含",
+          "source": "group",
+          "target": "record",
+          "cardinality": "1:N"
+        }
+      ]
+    },
+    {
+      "id": "model-c",
+      "name": "测试模型 c",
+      "revision": "v1",
+      "objects": [
+        {
+          "id": "group",
+          "name": "组",
+          "fields": [
+            {
+              "name": "group_name",
+              "type": "string",
+              "label": "组名称",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "name": "记录",
+          "fields": [
+            {
+              "name": "quantity",
+              "type": "number",
+              "label": "数量",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "contains",
+          "name": "包含",
+          "source": "group",
+          "target": "record",
+          "cardinality": "1:N"
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "case-a",
+      "kind": "records-a",
+      "name": "测试组 a",
+      "summary": "目录测试",
+      "business_rules": "只处理确认过的记录。",
+      "model_ids": [
+        "model-a"
+      ],
+      "data_snapshot": "dataset-a",
+      "metric_ids": [
+        "measure-a"
+      ],
+      "team_id": "team-a"
+    },
+    {
+      "id": "case-b",
+      "kind": "records-b",
+      "name": "测试组 b",
+      "summary": "目录测试",
+      "business_rules": "只处理确认过的记录。",
+      "model_ids": [
+        "model-b"
+      ],
+      "data_snapshot": "dataset-b",
+      "metric_ids": [
+        "measure-b"
+      ],
+      "team_id": "team-b"
+    },
+    {
+      "id": "case-c",
+      "kind": "records-c",
+      "name": "测试组 c",
+      "summary": "目录测试",
+      "business_rules": "只处理确认过的记录。",
+      "model_ids": [
+        "model-c"
+      ],
+      "data_snapshot": "dataset-c",
+      "metric_ids": [
+        "measure-c"
+      ],
+      "team_id": "team-c"
+    }
+  ],
+  "objects": [
+    {
+      "id": "group-a",
+      "name": "组",
+      "type": "group",
+      "scene_id": "case-a",
+      "properties": {
+        "group_name": "组"
+      }
+    },
+    {
+      "id": "record-a-1",
+      "type": "record",
+      "name": "记录 1",
+      "scene_id": "case-a",
+      "properties": {
+        "quantity": 2
+      }
+    },
+    {
+      "id": "record-a-2",
+      "type": "record",
+      "name": "记录 2",
+      "scene_id": "case-a",
+      "properties": {
+        "quantity": 5
+      }
+    },
+    {
+      "id": "group-b",
+      "name": "组",
+      "type": "group",
+      "scene_id": "case-b",
+      "properties": {
+        "group_name": "组"
+      }
+    },
+    {
+      "id": "record-b-1",
+      "type": "record",
+      "name": "记录 1",
+      "scene_id": "case-b",
+      "properties": {
+        "quantity": 1
+      }
+    },
+    {
+      "id": "record-b-2",
+      "type": "record",
+      "name": "记录 2",
+      "scene_id": "case-b",
+      "properties": {
+        "quantity": 1
+      }
+    },
+    {
+      "id": "group-c",
+      "name": "组",
+      "type": "group",
+      "scene_id": "case-c",
+      "properties": {
+        "group_name": "组"
+      }
+    },
+    {
+      "id": "record-c-1",
+      "type": "record",
+      "name": "记录 1",
+      "scene_id": "case-c",
+      "properties": {
+        "quantity": 2
+      }
+    },
+    {
+      "id": "record-c-2",
+      "type": "record",
+      "name": "记录 2",
+      "scene_id": "case-c",
+      "properties": {
+        "quantity": 3
+      }
+    },
+    {
+      "id": "record-c-3",
+      "type": "record",
+      "name": "记录 3",
+      "scene_id": "case-c",
+      "properties": {
+        "quantity": 4
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "member-a-1",
+      "type": "contains",
+      "source": "group-a",
+      "target": "record-a-1",
+      "scene_id": "case-a"
+    },
+    {
+      "id": "member-a-2",
+      "type": "contains",
+      "source": "group-a",
+      "target": "record-a-2",
+      "scene_id": "case-a"
+    },
+    {
+      "id": "member-b-1",
+      "type": "contains",
+      "source": "group-b",
+      "target": "record-b-1",
+      "scene_id": "case-b"
+    },
+    {
+      "id": "member-b-2",
+      "type": "contains",
+      "source": "group-b",
+      "target": "record-b-2",
+      "scene_id": "case-b"
+    },
+    {
+      "id": "member-c-1",
+      "type": "contains",
+      "source": "group-c",
+      "target": "record-c-1",
+      "scene_id": "case-c"
+    },
+    {
+      "id": "member-c-2",
+      "type": "contains",
+      "source": "group-c",
+      "target": "record-c-2",
+      "scene_id": "case-c"
+    },
+    {
+      "id": "member-c-3",
+      "type": "contains",
+      "source": "group-c",
+      "target": "record-c-3",
+      "scene_id": "case-c"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "measure-a",
+      "name": "测试指标",
+      "kind": "sum",
+      "object_type": "record",
+      "unit": "个",
+      "group_link_type": "contains",
+      "field": "quantity",
+      "scene_id": "case-a"
+    },
+    {
+      "id": "measure-b",
+      "name": "测试指标",
+      "kind": "count",
+      "object_type": "record",
+      "unit": "个",
+      "group_link_type": "contains",
+      "scene_id": "case-b"
+    },
+    {
+      "id": "measure-c",
+      "name": "测试指标",
+      "kind": "sum",
+      "object_type": "record",
+      "unit": "个",
+      "group_link_type": "contains",
+      "field": "quantity",
+      "scene_id": "case-c"
+    }
+  ],
+  "domain_definitions": [
+    {
+      "id": "domain-a",
+      "name": "测试域 a",
+      "summary": "历史格式回归测试",
+      "business_rules": "按组核对记录，同一条记录只计一次。",
+      "model_ids": [
+        "model-a"
+      ],
+      "metrics": [
+        {
+          "id": "measure-a",
+          "name": "测试指标",
+          "kind": "sum",
+          "object_type": "record",
+          "unit": "个",
+          "group_link_type": "contains",
+          "field": "quantity"
+        }
+      ]
+    },
+    {
+      "id": "domain-b",
+      "name": "测试域 b",
+      "summary": "历史格式回归测试",
+      "business_rules": "按组核对记录，同一条记录只计一次。",
+      "model_ids": [
+        "model-b"
+      ],
+      "metrics": [
+        {
+          "id": "measure-b",
+          "name": "测试指标",
+          "kind": "count",
+          "object_type": "record",
+          "unit": "个",
+          "group_link_type": "contains"
+        }
+      ]
+    },
+    {
+      "id": "domain-c",
+      "name": "测试域 c",
+      "summary": "历史格式回归测试",
+      "business_rules": "按组核对记录，同一条记录只计一次。",
+      "model_ids": [
+        "model-c"
+      ],
+      "metrics": [
+        {
+          "id": "measure-c",
+          "name": "测试指标",
+          "kind": "sum",
+          "object_type": "record",
+          "unit": "个",
+          "group_link_type": "contains",
+          "field": "quantity"
+        }
+      ]
+    }
+  ],
+  "legacy_defaults": [
+    {
+      "id": "case-a",
+      "kind": "records-a",
+      "name": "测试组 a",
+      "summary": "目录测试",
+      "business_rules": "只处理确认过的记录。",
+      "model_ids": [
+        "model-a"
+      ],
+      "data_snapshot": "dataset-a",
+      "metric_ids": [
+        "measure-a"
+      ],
+      "team_id": "team-a"
+    },
+    {
+      "id": "case-b",
+      "kind": "records-b",
+      "name": "测试组 b",
+      "summary": "目录测试",
+      "business_rules": "只处理确认过的记录。",
+      "model_ids": [
+        "model-b"
+      ],
+      "data_snapshot": "dataset-b",
+      "metric_ids": [
+        "measure-b"
+      ],
+      "team_id": "team-b"
+    },
+    {
+      "id": "case-c",
+      "kind": "records-c",
+      "name": "测试组 c",
+      "summary": "目录测试",
+      "business_rules": "只处理确认过的记录。",
+      "model_ids": [
+        "model-c"
+      ],
+      "data_snapshot": "dataset-c",
+      "metric_ids": [
+        "measure-c"
+      ],
+      "team_id": "team-c"
+    }
+  ]
+}

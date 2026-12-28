@@ -1,0 +1,5 @@
+# 上游源码地址与固定提交：供 Ossie 提取、Cube/Ossie 完整源码下载使用。
+OSSIE_SOURCE_REPOSITORY=https://github.com/apache/ossie.git
+OSSIE_UPSTREAM_COMMIT=5bc5631fb908c6a0a3fe34e70bb4408567756c12
+CUBE_SOURCE_REPOSITORY=https://github.com/cube-js/cube.git
+CUBE_UPSTREAM_COMMIT=71f9cb79ea3881e4d8249c8dfc6ef36c9db8f504

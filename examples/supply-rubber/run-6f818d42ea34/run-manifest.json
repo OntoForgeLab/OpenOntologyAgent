@@ -1,0 +1,17 @@
+{
+  "run_id": "run-6f818d42ea34",
+  "scene_id": "supply-rubber",
+  "scene_kind": "supply-impact",
+  "scene_revision": "2037678675b44fa6dd12739bd0a476ea64fa9a19a209fa82da23b829ec9783f4",
+  "data_snapshot": "dataset-e504e16837046459215bb5cd",
+  "status": "completed",
+  "demo_url": "/api/agent/runs/run-6f818d42ea34/demo",
+  "source_revision": "sha256:5e8866179c264255ee6b3870185042e95551f1ffdc75dd6f77226f8044d2c238",
+  "files": {
+    "index.html": "bd57bbfdf25ffffcaec9be9a5d94f1ef831bb54a61cc6214bcdd3cc570d3cf11",
+    "source.zip": "b342bc0f2215b9f4dd447f4181f33968952de34f26377582fb28d1ea136e71fe",
+    "replay.json": "339fc1f4f05bf0be51b880da0fcff7489cdfe2898ba231aef93346d6a332c370",
+    "test-report.json": "4f99bb5ece59823048747a49cff7483bc98a89a5419ec9cbb19fa6aab459f392"
+  },
+  "runtime_sha256": "246a0a61275506ff9aa2ce7f3b071b44f22e7d3bea7d8a851ae69695e6a98d04"
+}

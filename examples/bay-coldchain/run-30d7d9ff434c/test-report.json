@@ -1,0 +1,114 @@
+[
+  {
+    "run_id": "run-30d7d9ff434c",
+    "artifact_id": "TestReport",
+    "version": 1,
+    "producer": "tester",
+    "visibility": [
+      "public"
+    ],
+    "source_refs": [],
+    "content": {
+      "ok": true,
+      "scene": "bay-coldchain",
+      "capability": "resource-dispatch",
+      "objects_checked": 81,
+      "observed": {
+        "assignments": {
+          "C01": "H1",
+          "C03": "H1",
+          "C06": "H2",
+          "C07": "H1",
+          "C08": "H3",
+          "C10": "H4",
+          "C11": "H3",
+          "C12": "H2",
+          "C13": "H4",
+          "C14": "H3",
+          "C15": "H5",
+          "C16": "H3",
+          "C17": "H5",
+          "C18": "H2"
+        }
+      },
+      "record_browser": {
+        "object_type": "job",
+        "ids": [
+          "J01_1",
+          "J01_2",
+          "J02_1",
+          "J03_1",
+          "J04_1",
+          "J04_2",
+          "J05_1",
+          "J06_1",
+          "J07_1",
+          "J07_2",
+          "J08_1",
+          "J09_1",
+          "J10_1",
+          "J10_2",
+          "J11_1",
+          "J12_1",
+          "J13_1",
+          "J13_2",
+          "J14_1",
+          "J15_1",
+          "J16_1",
+          "J16_2",
+          "J17_1",
+          "J18_1"
+        ],
+        "filtered_ids": [
+          "J01_1"
+        ]
+      },
+      "domain_checks": [
+        "resource-dispatch",
+        "shell-contract",
+        "desktop-overflow",
+        "independent-allocation",
+        "map-nodes",
+        "arrival-chart",
+        "compare-map",
+        "disruption-restore",
+        "budget-restore",
+        "route-interruption",
+        "proposal-comparison",
+        "designer-charts",
+        "record-membership",
+        "record-details"
+      ],
+      "browser": "offline Chromium",
+      "verification": {
+        "function": {
+          "code": "dispatch",
+          "revision": "5548ffedc5b27bf982bf18ee961bbbd2f69f59914722b0554f7fa670c337b8e9"
+        },
+        "option_id": "domain_plan",
+        "scene_revision": "2fb5292aa0773b80e32445e3f787d39339bfe88dfbe12779df803fc31a9f9aa0",
+        "sha256": "d1e2852b11c0c41385155c2b911425a0f4ebdb1123ba93271c014f4a362e3e28"
+      }
+    },
+    "created_at": "2026-12-28T02:45:59.729061+00:00"
+  },
+  {
+    "run_id": "run-30d7d9ff434c",
+    "artifact_id": "BuildArtifact",
+    "version": 1,
+    "producer": "tester",
+    "visibility": [
+      "public"
+    ],
+    "source_refs": [],
+    "content": {
+      "ok": true,
+      "path": "dist/index.html",
+      "bytes": 185254,
+      "sha256": "d1e2852b11c0c41385155c2b911425a0f4ebdb1123ba93271c014f4a362e3e28",
+      "source_revision": "sha256:a440f593df1538bc8e9c1912943168a1d28417cf53ac88cfdb9c7b179c258809",
+      "demo_url": "/api/agent/runs/run-30d7d9ff434c/demo"
+    },
+    "created_at": "2026-12-28T02:45:59.733976+00:00"
+  }
+]

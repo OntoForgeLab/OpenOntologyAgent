@@ -1,0 +1,1757 @@
+{
+  "format_version": 1,
+  "scene": {
+    "id": "bay-coldchain",
+    "kind": "resource-dispatch",
+    "name": "海湾港冷链多仓联调",
+    "summary": "港区冷库检修与到港叠加，联合核验温控、装卸、时限、费用及排放。",
+    "business_rules": "同批运单默认同仓交付，整批满足温度上限、月台条件、截单时间、可用库位与预算，按实际分配托数核算费用和排放。匹配条件和合并口径以本场景发布的分配规则为准。线路为单程，排放为演练估值。",
+    "model_ids": [
+      "port-logistics"
+    ],
+    "template_id": "port-logistics",
+    "team_id": "team-bay",
+    "delivery": {
+      "capability": "resource-dispatch",
+      "requirement": "交付一个冷链调度台。从到港运单生成分仓计划，可中断线路、调整预算或延误，查看各批次温控条件、库位、费用和碳排变化。",
+      "specialty": "bay-coordination",
+      "discussion": {
+        "topic": "如何分配受限库位并兼顾履约、成本和碳排",
+        "criteria": "只接受通过发布规则的分配。说明完成量、优先级、费用与耗时之间的取舍。"
+      },
+      "validation": {
+        "function": {
+          "code": "dispatch",
+          "revision": "5548ffedc5b27bf982bf18ee961bbbd2f69f59914722b0554f7fa670c337b8e9"
+        }
+      },
+      "acceptance": [
+        "逐项可追溯到出发地、线路和目的地",
+        "改动可用条件能重新试算且可还原",
+        "按发布版本核对容量、预算、匹配条件和时限"
+      ],
+      "team": {
+        "id": "team-bay",
+        "name": "港区冷链调度团队",
+        "agent_ids": [
+          "product",
+          "architect",
+          "developer",
+          "tester",
+          "bay-expert",
+          "metrics",
+          "source-review"
+        ]
+      },
+      "agents": [
+        {
+          "id": "bay-expert",
+          "name": "冷链履约专家",
+          "instructions": "读取场景发布的分配规则、任务条件和可行路线，结合本轮需求给出可核算方案，说明取舍及未满足事项。",
+          "tools": [
+            "ontology_get_snapshot",
+            "ontology_query_objects",
+            "ontology_get_related"
+          ],
+          "outputs": [
+            "DomainContract"
+          ],
+          "specialties": [
+            "bay-coordination"
+          ]
+        }
+      ],
+      "dispatch": {
+        "item": "批次",
+        "destination": "冷库",
+        "unit": "托",
+        "demand": "pallets",
+        "capacity": "slots",
+        "priority": "priority",
+        "deadline": "deadline",
+        "group": "batch",
+        "together": true,
+        "reserve": 2,
+        "budget": 5400,
+        "fill": true,
+        "checks": [
+          {
+            "name": "冷库温度不达标",
+            "demand": "max_temp",
+            "operator": "gte",
+            "supply": "temperature"
+          },
+          {
+            "name": "需要封闭月台",
+            "demand": "sealed",
+            "operator": "requires",
+            "supply": "dock"
+          }
+        ]
+      },
+      "experience": {
+        "title": "海湾港 · 冷链履约",
+        "theme": "amber",
+        "region": "海湾港联运区",
+        "caption": "全部地点、线路、时间与数值均为虚构演练数据。图为相对位置示意，不用于实际导航或现场调度。",
+        "water": [
+          [
+            0,
+            420
+          ],
+          [
+            110,
+            400
+          ],
+          [
+            240,
+            392
+          ],
+          [
+            350,
+            374
+          ],
+          [
+            435,
+            398
+          ],
+          [
+            536,
+            376
+          ],
+          [
+            598,
+            402
+          ],
+          [
+            716,
+            370
+          ],
+          [
+            785,
+            405
+          ],
+          [
+            960,
+            380
+          ]
+        ],
+        "roles": [
+          {
+            "id": "operations",
+            "name": "调度主管",
+            "focus": "从批次和线路出发，核对时限与温控要求，列出当前的瓶颈。",
+            "questions": [
+              "哪些批次还在等待，卡在哪里？",
+              "哪条线路的时限最紧？"
+            ]
+          },
+          {
+            "id": "cost",
+            "name": "成本经理",
+            "focus": "按运单核算运费和排放，区分已发生成本与模拟成本。",
+            "questions": [
+              "费用最高的批次去了哪里？",
+              "还剩多少预算，能否再追加一批？"
+            ]
+          },
+          {
+            "id": "quality",
+            "name": "质控专员",
+            "focus": "核实冷库的温度与封闭月台要求，指出证据边界。",
+            "questions": [
+              "哪些批次只能去少数冷库？",
+              "库温和月台限制是怎么核验的？"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "model_refs": [
+    {
+      "id": "port-logistics",
+      "revision": "v1"
+    }
+  ],
+  "objects": [
+    {
+      "id": "notes",
+      "type": "source-document",
+      "name": "海湾港集疏运桌面演练",
+      "properties": {
+        "publisher": "场景设计组",
+        "reference": "bay-coldchain/notes",
+        "origin": "海湾港集疏运桌面演练",
+        "detail": "全部地点、线路、时间与数值均为虚构演练数据。图为相对位置示意，不用于实际导航或现场调度。"
+      }
+    },
+    {
+      "id": "O1",
+      "type": "origin",
+      "name": "西港码头",
+      "properties": {
+        "x": 93,
+        "y": 492
+      }
+    },
+    {
+      "id": "O2",
+      "type": "origin",
+      "name": "海星埠",
+      "properties": {
+        "x": 265,
+        "y": 456
+      }
+    },
+    {
+      "id": "O3",
+      "type": "origin",
+      "name": "联运站",
+      "properties": {
+        "x": 385,
+        "y": 288
+      }
+    },
+    {
+      "id": "O4",
+      "type": "origin",
+      "name": "东港码头",
+      "properties": {
+        "x": 566,
+        "y": 494
+      }
+    },
+    {
+      "id": "O5",
+      "type": "origin",
+      "name": "临港堆场",
+      "properties": {
+        "x": 687,
+        "y": 297
+      }
+    },
+    {
+      "id": "O6",
+      "type": "origin",
+      "name": "新湾码头",
+      "properties": {
+        "x": 844,
+        "y": 474
+      }
+    },
+    {
+      "id": "H1",
+      "type": "hub",
+      "name": "松石一库",
+      "properties": {
+        "x": 113,
+        "y": 108,
+        "slots": 19,
+        "night_slots": 15,
+        "temperature": -22,
+        "dock": true
+      }
+    },
+    {
+      "id": "H2",
+      "type": "hub",
+      "name": "北站冷库",
+      "properties": {
+        "x": 304,
+        "y": 146,
+        "slots": 21,
+        "night_slots": 17,
+        "temperature": -12,
+        "dock": true
+      }
+    },
+    {
+      "id": "H3",
+      "type": "hub",
+      "name": "临江二库",
+      "properties": {
+        "x": 499,
+        "y": 83,
+        "slots": 23,
+        "night_slots": 17,
+        "temperature": -25,
+        "dock": false
+      }
+    },
+    {
+      "id": "H4",
+      "type": "hub",
+      "name": "东岸三库",
+      "properties": {
+        "x": 687,
+        "y": 126,
+        "slots": 20,
+        "night_slots": 13,
+        "temperature": -20,
+        "dock": true
+      }
+    },
+    {
+      "id": "H5",
+      "type": "hub",
+      "name": "金湾冷库",
+      "properties": {
+        "x": 848,
+        "y": 219,
+        "slots": 15,
+        "night_slots": 12,
+        "temperature": -14,
+        "dock": false
+      }
+    },
+    {
+      "id": "L11",
+      "type": "lane",
+      "name": "西港码头 → 松石一库",
+      "properties": {
+        "minutes": 46,
+        "rate": 49,
+        "carbon": 4
+      }
+    },
+    {
+      "id": "L12",
+      "type": "lane",
+      "name": "西港码头 → 北站冷库",
+      "properties": {
+        "minutes": 54,
+        "rate": 63,
+        "carbon": 8
+      }
+    },
+    {
+      "id": "L13",
+      "type": "lane",
+      "name": "西港码头 → 临江二库",
+      "properties": {
+        "minutes": 76,
+        "rate": 87,
+        "carbon": 7
+      }
+    },
+    {
+      "id": "L14",
+      "type": "lane",
+      "name": "西港码头 → 东岸三库",
+      "properties": {
+        "minutes": 79,
+        "rate": 80,
+        "carbon": 12
+      }
+    },
+    {
+      "id": "L21",
+      "type": "lane",
+      "name": "海星埠 → 松石一库",
+      "properties": {
+        "minutes": 48,
+        "rate": 55,
+        "carbon": 7
+      }
+    },
+    {
+      "id": "L22",
+      "type": "lane",
+      "name": "海星埠 → 北站冷库",
+      "properties": {
+        "minutes": 46,
+        "rate": 64,
+        "carbon": 4
+      }
+    },
+    {
+      "id": "L23",
+      "type": "lane",
+      "name": "海星埠 → 临江二库",
+      "properties": {
+        "minutes": 64,
+        "rate": 56,
+        "carbon": 9
+      }
+    },
+    {
+      "id": "L24",
+      "type": "lane",
+      "name": "海星埠 → 东岸三库",
+      "properties": {
+        "minutes": 65,
+        "rate": 76,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L25",
+      "type": "lane",
+      "name": "海星埠 → 金湾冷库",
+      "properties": {
+        "minutes": 79,
+        "rate": 66,
+        "carbon": 11
+      }
+    },
+    {
+      "id": "L31",
+      "type": "lane",
+      "name": "联运站 → 松石一库",
+      "properties": {
+        "minutes": 45,
+        "rate": 59,
+        "carbon": 10
+      }
+    },
+    {
+      "id": "L32",
+      "type": "lane",
+      "name": "联运站 → 北站冷库",
+      "properties": {
+        "minutes": 33,
+        "rate": 61,
+        "carbon": 5
+      }
+    },
+    {
+      "id": "L33",
+      "type": "lane",
+      "name": "联运站 → 临江二库",
+      "properties": {
+        "minutes": 31,
+        "rate": 50,
+        "carbon": 3
+      }
+    },
+    {
+      "id": "L35",
+      "type": "lane",
+      "name": "联运站 → 金湾冷库",
+      "properties": {
+        "minutes": 65,
+        "rate": 62,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L41",
+      "type": "lane",
+      "name": "东港码头 → 松石一库",
+      "properties": {
+        "minutes": 74,
+        "rate": 84,
+        "carbon": 8
+      }
+    },
+    {
+      "id": "L42",
+      "type": "lane",
+      "name": "东港码头 → 北站冷库",
+      "properties": {
+        "minutes": 63,
+        "rate": 57,
+        "carbon": 11
+      }
+    },
+    {
+      "id": "L43",
+      "type": "lane",
+      "name": "东港码头 → 临江二库",
+      "properties": {
+        "minutes": 52,
+        "rate": 69,
+        "carbon": 7
+      }
+    },
+    {
+      "id": "L44",
+      "type": "lane",
+      "name": "东港码头 → 东岸三库",
+      "properties": {
+        "minutes": 54,
+        "rate": 51,
+        "carbon": 4
+      }
+    },
+    {
+      "id": "L45",
+      "type": "lane",
+      "name": "东港码头 → 金湾冷库",
+      "properties": {
+        "minutes": 59,
+        "rate": 64,
+        "carbon": 8
+      }
+    },
+    {
+      "id": "L51",
+      "type": "lane",
+      "name": "临港堆场 → 松石一库",
+      "properties": {
+        "minutes": 76,
+        "rate": 91,
+        "carbon": 11
+      }
+    },
+    {
+      "id": "L52",
+      "type": "lane",
+      "name": "临港堆场 → 北站冷库",
+      "properties": {
+        "minutes": 62,
+        "rate": 62,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L53",
+      "type": "lane",
+      "name": "临港堆场 → 临江二库",
+      "properties": {
+        "minutes": 40,
+        "rate": 67,
+        "carbon": 9
+      }
+    },
+    {
+      "id": "L54",
+      "type": "lane",
+      "name": "临港堆场 → 东岸三库",
+      "properties": {
+        "minutes": 34,
+        "rate": 43,
+        "carbon": 5
+      }
+    },
+    {
+      "id": "L55",
+      "type": "lane",
+      "name": "临港堆场 → 金湾冷库",
+      "properties": {
+        "minutes": 26,
+        "rate": 57,
+        "carbon": 2
+      }
+    },
+    {
+      "id": "L62",
+      "type": "lane",
+      "name": "新湾码头 → 北站冷库",
+      "properties": {
+        "minutes": 72,
+        "rate": 84,
+        "carbon": 11
+      }
+    },
+    {
+      "id": "L63",
+      "type": "lane",
+      "name": "新湾码头 → 临江二库",
+      "properties": {
+        "minutes": 66,
+        "rate": 61,
+        "carbon": 7
+      }
+    },
+    {
+      "id": "L64",
+      "type": "lane",
+      "name": "新湾码头 → 东岸三库",
+      "properties": {
+        "minutes": 57,
+        "rate": 64,
+        "carbon": 10
+      }
+    },
+    {
+      "id": "L65",
+      "type": "lane",
+      "name": "新湾码头 → 金湾冷库",
+      "properties": {
+        "minutes": 36,
+        "rate": 40,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "C01",
+      "type": "group",
+      "name": "冻虾 · C01",
+      "properties": {
+        "reference": "C01"
+      }
+    },
+    {
+      "id": "J01_1",
+      "type": "job",
+      "name": "冻虾 · C01 运单1",
+      "properties": {
+        "batch": "C01",
+        "priority": 5,
+        "deadline": 72,
+        "pallets": 3,
+        "max_temp": -18,
+        "sealed": false
+      }
+    },
+    {
+      "id": "J01_2",
+      "type": "job",
+      "name": "冻虾 · C01 运单2",
+      "properties": {
+        "batch": "C01",
+        "priority": 5,
+        "deadline": 72,
+        "pallets": 4,
+        "max_temp": -18,
+        "sealed": true
+      }
+    },
+    {
+      "id": "C02",
+      "type": "group",
+      "name": "冻面点 · C02",
+      "properties": {
+        "reference": "C02"
+      }
+    },
+    {
+      "id": "J02_1",
+      "type": "job",
+      "name": "冻面点 · C02 运单1",
+      "properties": {
+        "batch": "C02",
+        "priority": 2,
+        "deadline": 90,
+        "pallets": 5,
+        "max_temp": -10,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C03",
+      "type": "group",
+      "name": "冷冻莓果 · C03",
+      "properties": {
+        "reference": "C03"
+      }
+    },
+    {
+      "id": "J03_1",
+      "type": "job",
+      "name": "冷冻莓果 · C03 运单1",
+      "properties": {
+        "batch": "C03",
+        "priority": 4,
+        "deadline": 72,
+        "pallets": 4,
+        "max_temp": -20,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C04",
+      "type": "group",
+      "name": "冻鱼 · C04",
+      "properties": {
+        "reference": "C04"
+      }
+    },
+    {
+      "id": "J04_1",
+      "type": "job",
+      "name": "冻鱼 · C04 运单1",
+      "properties": {
+        "batch": "C04",
+        "priority": 4,
+        "deadline": 71,
+        "pallets": 3,
+        "max_temp": -18,
+        "sealed": false
+      }
+    },
+    {
+      "id": "J04_2",
+      "type": "job",
+      "name": "冻鱼 · C04 运单2",
+      "properties": {
+        "batch": "C04",
+        "priority": 4,
+        "deadline": 71,
+        "pallets": 4,
+        "max_temp": -18,
+        "sealed": true
+      }
+    },
+    {
+      "id": "C05",
+      "type": "group",
+      "name": "冷冻蔬菜 · C05",
+      "properties": {
+        "reference": "C05"
+      }
+    },
+    {
+      "id": "J05_1",
+      "type": "job",
+      "name": "冷冻蔬菜 · C05 运单1",
+      "properties": {
+        "batch": "C05",
+        "priority": 2,
+        "deadline": 85,
+        "pallets": 9,
+        "max_temp": -10,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C06",
+      "type": "group",
+      "name": "烘焙原料 · C06",
+      "properties": {
+        "reference": "C06"
+      }
+    },
+    {
+      "id": "J06_1",
+      "type": "job",
+      "name": "烘焙原料 · C06 运单1",
+      "properties": {
+        "batch": "C06",
+        "priority": 3,
+        "deadline": 77,
+        "pallets": 5,
+        "max_temp": -12,
+        "sealed": true
+      }
+    },
+    {
+      "id": "C07",
+      "type": "group",
+      "name": "冻虾 · C07",
+      "properties": {
+        "reference": "C07"
+      }
+    },
+    {
+      "id": "J07_1",
+      "type": "job",
+      "name": "冻虾 · C07 运单1",
+      "properties": {
+        "batch": "C07",
+        "priority": 3,
+        "deadline": 59,
+        "pallets": 3,
+        "max_temp": -18,
+        "sealed": false
+      }
+    },
+    {
+      "id": "J07_2",
+      "type": "job",
+      "name": "冻虾 · C07 运单2",
+      "properties": {
+        "batch": "C07",
+        "priority": 3,
+        "deadline": 59,
+        "pallets": 3,
+        "max_temp": -18,
+        "sealed": true
+      }
+    },
+    {
+      "id": "C08",
+      "type": "group",
+      "name": "冻面点 · C08",
+      "properties": {
+        "reference": "C08"
+      }
+    },
+    {
+      "id": "J08_1",
+      "type": "job",
+      "name": "冻面点 · C08 运单1",
+      "properties": {
+        "batch": "C08",
+        "priority": 5,
+        "deadline": 55,
+        "pallets": 4,
+        "max_temp": -22,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C09",
+      "type": "group",
+      "name": "冷冻莓果 · C09",
+      "properties": {
+        "reference": "C09"
+      }
+    },
+    {
+      "id": "J09_1",
+      "type": "job",
+      "name": "冷冻莓果 · C09 运单1",
+      "properties": {
+        "batch": "C09",
+        "priority": 2,
+        "deadline": 66,
+        "pallets": 5,
+        "max_temp": -12,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C10",
+      "type": "group",
+      "name": "冻鱼 · C10",
+      "properties": {
+        "reference": "C10"
+      }
+    },
+    {
+      "id": "J10_1",
+      "type": "job",
+      "name": "冻鱼 · C10 运单1",
+      "properties": {
+        "batch": "C10",
+        "priority": 4,
+        "deadline": 70,
+        "pallets": 4,
+        "max_temp": -18,
+        "sealed": false
+      }
+    },
+    {
+      "id": "J10_2",
+      "type": "job",
+      "name": "冻鱼 · C10 运单2",
+      "properties": {
+        "batch": "C10",
+        "priority": 4,
+        "deadline": 70,
+        "pallets": 4,
+        "max_temp": -18,
+        "sealed": true
+      }
+    },
+    {
+      "id": "C11",
+      "type": "group",
+      "name": "冷冻蔬菜 · C11",
+      "properties": {
+        "reference": "C11"
+      }
+    },
+    {
+      "id": "J11_1",
+      "type": "job",
+      "name": "冷冻蔬菜 · C11 运单1",
+      "properties": {
+        "batch": "C11",
+        "priority": 3,
+        "deadline": 77,
+        "pallets": 6,
+        "max_temp": -20,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C12",
+      "type": "group",
+      "name": "烘焙原料 · C12",
+      "properties": {
+        "reference": "C12"
+      }
+    },
+    {
+      "id": "J12_1",
+      "type": "job",
+      "name": "烘焙原料 · C12 运单1",
+      "properties": {
+        "batch": "C12",
+        "priority": 2,
+        "deadline": 66,
+        "pallets": 7,
+        "max_temp": -10,
+        "sealed": true
+      }
+    },
+    {
+      "id": "C13",
+      "type": "group",
+      "name": "冻虾 · C13",
+      "properties": {
+        "reference": "C13"
+      }
+    },
+    {
+      "id": "J13_1",
+      "type": "job",
+      "name": "冻虾 · C13 运单1",
+      "properties": {
+        "batch": "C13",
+        "priority": 5,
+        "deadline": 54,
+        "pallets": 4,
+        "max_temp": -18,
+        "sealed": false
+      }
+    },
+    {
+      "id": "J13_2",
+      "type": "job",
+      "name": "冻虾 · C13 运单2",
+      "properties": {
+        "batch": "C13",
+        "priority": 5,
+        "deadline": 54,
+        "pallets": 4,
+        "max_temp": -18,
+        "sealed": true
+      }
+    },
+    {
+      "id": "C14",
+      "type": "group",
+      "name": "冻面点 · C14",
+      "properties": {
+        "reference": "C14"
+      }
+    },
+    {
+      "id": "J14_1",
+      "type": "job",
+      "name": "冻面点 · C14 运单1",
+      "properties": {
+        "batch": "C14",
+        "priority": 4,
+        "deadline": 62,
+        "pallets": 4,
+        "max_temp": -12,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C15",
+      "type": "group",
+      "name": "冷冻莓果 · C15",
+      "properties": {
+        "reference": "C15"
+      }
+    },
+    {
+      "id": "J15_1",
+      "type": "job",
+      "name": "冷冻莓果 · C15 运单1",
+      "properties": {
+        "batch": "C15",
+        "priority": 2,
+        "deadline": 58,
+        "pallets": 4,
+        "max_temp": -10,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C16",
+      "type": "group",
+      "name": "冻鱼 · C16",
+      "properties": {
+        "reference": "C16"
+      }
+    },
+    {
+      "id": "J16_1",
+      "type": "job",
+      "name": "冻鱼 · C16 运单1",
+      "properties": {
+        "batch": "C16",
+        "priority": 4,
+        "deadline": 71,
+        "pallets": 3,
+        "max_temp": -18,
+        "sealed": false
+      }
+    },
+    {
+      "id": "J16_2",
+      "type": "job",
+      "name": "冻鱼 · C16 运单2",
+      "properties": {
+        "batch": "C16",
+        "priority": 4,
+        "deadline": 71,
+        "pallets": 4,
+        "max_temp": -18,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C17",
+      "type": "group",
+      "name": "冷冻蔬菜 · C17",
+      "properties": {
+        "reference": "C17"
+      }
+    },
+    {
+      "id": "J17_1",
+      "type": "job",
+      "name": "冷冻蔬菜 · C17 运单1",
+      "properties": {
+        "batch": "C17",
+        "priority": 3,
+        "deadline": 70,
+        "pallets": 6,
+        "max_temp": -10,
+        "sealed": false
+      }
+    },
+    {
+      "id": "C18",
+      "type": "group",
+      "name": "烘焙原料 · C18",
+      "properties": {
+        "reference": "C18"
+      }
+    },
+    {
+      "id": "J18_1",
+      "type": "job",
+      "name": "烘焙原料 · C18 运单1",
+      "properties": {
+        "batch": "C18",
+        "priority": 2,
+        "deadline": 78,
+        "pallets": 5,
+        "max_temp": -12,
+        "sealed": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "type": "departs",
+      "source": "L11",
+      "target": "O1"
+    },
+    {
+      "id": "link-2",
+      "type": "arrives",
+      "source": "L11",
+      "target": "H1"
+    },
+    {
+      "id": "link-3",
+      "type": "departs",
+      "source": "L12",
+      "target": "O1"
+    },
+    {
+      "id": "link-4",
+      "type": "arrives",
+      "source": "L12",
+      "target": "H2"
+    },
+    {
+      "id": "link-5",
+      "type": "departs",
+      "source": "L13",
+      "target": "O1"
+    },
+    {
+      "id": "link-6",
+      "type": "arrives",
+      "source": "L13",
+      "target": "H3"
+    },
+    {
+      "id": "link-7",
+      "type": "departs",
+      "source": "L14",
+      "target": "O1"
+    },
+    {
+      "id": "link-8",
+      "type": "arrives",
+      "source": "L14",
+      "target": "H4"
+    },
+    {
+      "id": "link-9",
+      "type": "departs",
+      "source": "L21",
+      "target": "O2"
+    },
+    {
+      "id": "link-10",
+      "type": "arrives",
+      "source": "L21",
+      "target": "H1"
+    },
+    {
+      "id": "link-11",
+      "type": "departs",
+      "source": "L22",
+      "target": "O2"
+    },
+    {
+      "id": "link-12",
+      "type": "arrives",
+      "source": "L22",
+      "target": "H2"
+    },
+    {
+      "id": "link-13",
+      "type": "departs",
+      "source": "L23",
+      "target": "O2"
+    },
+    {
+      "id": "link-14",
+      "type": "arrives",
+      "source": "L23",
+      "target": "H3"
+    },
+    {
+      "id": "link-15",
+      "type": "departs",
+      "source": "L24",
+      "target": "O2"
+    },
+    {
+      "id": "link-16",
+      "type": "arrives",
+      "source": "L24",
+      "target": "H4"
+    },
+    {
+      "id": "link-17",
+      "type": "departs",
+      "source": "L25",
+      "target": "O2"
+    },
+    {
+      "id": "link-18",
+      "type": "arrives",
+      "source": "L25",
+      "target": "H5"
+    },
+    {
+      "id": "link-19",
+      "type": "departs",
+      "source": "L31",
+      "target": "O3"
+    },
+    {
+      "id": "link-20",
+      "type": "arrives",
+      "source": "L31",
+      "target": "H1"
+    },
+    {
+      "id": "link-21",
+      "type": "departs",
+      "source": "L32",
+      "target": "O3"
+    },
+    {
+      "id": "link-22",
+      "type": "arrives",
+      "source": "L32",
+      "target": "H2"
+    },
+    {
+      "id": "link-23",
+      "type": "departs",
+      "source": "L33",
+      "target": "O3"
+    },
+    {
+      "id": "link-24",
+      "type": "arrives",
+      "source": "L33",
+      "target": "H3"
+    },
+    {
+      "id": "link-25",
+      "type": "departs",
+      "source": "L35",
+      "target": "O3"
+    },
+    {
+      "id": "link-26",
+      "type": "arrives",
+      "source": "L35",
+      "target": "H5"
+    },
+    {
+      "id": "link-27",
+      "type": "departs",
+      "source": "L41",
+      "target": "O4"
+    },
+    {
+      "id": "link-28",
+      "type": "arrives",
+      "source": "L41",
+      "target": "H1"
+    },
+    {
+      "id": "link-29",
+      "type": "departs",
+      "source": "L42",
+      "target": "O4"
+    },
+    {
+      "id": "link-30",
+      "type": "arrives",
+      "source": "L42",
+      "target": "H2"
+    },
+    {
+      "id": "link-31",
+      "type": "departs",
+      "source": "L43",
+      "target": "O4"
+    },
+    {
+      "id": "link-32",
+      "type": "arrives",
+      "source": "L43",
+      "target": "H3"
+    },
+    {
+      "id": "link-33",
+      "type": "departs",
+      "source": "L44",
+      "target": "O4"
+    },
+    {
+      "id": "link-34",
+      "type": "arrives",
+      "source": "L44",
+      "target": "H4"
+    },
+    {
+      "id": "link-35",
+      "type": "departs",
+      "source": "L45",
+      "target": "O4"
+    },
+    {
+      "id": "link-36",
+      "type": "arrives",
+      "source": "L45",
+      "target": "H5"
+    },
+    {
+      "id": "link-37",
+      "type": "departs",
+      "source": "L51",
+      "target": "O5"
+    },
+    {
+      "id": "link-38",
+      "type": "arrives",
+      "source": "L51",
+      "target": "H1"
+    },
+    {
+      "id": "link-39",
+      "type": "departs",
+      "source": "L52",
+      "target": "O5"
+    },
+    {
+      "id": "link-40",
+      "type": "arrives",
+      "source": "L52",
+      "target": "H2"
+    },
+    {
+      "id": "link-41",
+      "type": "departs",
+      "source": "L53",
+      "target": "O5"
+    },
+    {
+      "id": "link-42",
+      "type": "arrives",
+      "source": "L53",
+      "target": "H3"
+    },
+    {
+      "id": "link-43",
+      "type": "departs",
+      "source": "L54",
+      "target": "O5"
+    },
+    {
+      "id": "link-44",
+      "type": "arrives",
+      "source": "L54",
+      "target": "H4"
+    },
+    {
+      "id": "link-45",
+      "type": "departs",
+      "source": "L55",
+      "target": "O5"
+    },
+    {
+      "id": "link-46",
+      "type": "arrives",
+      "source": "L55",
+      "target": "H5"
+    },
+    {
+      "id": "link-47",
+      "type": "departs",
+      "source": "L62",
+      "target": "O6"
+    },
+    {
+      "id": "link-48",
+      "type": "arrives",
+      "source": "L62",
+      "target": "H2"
+    },
+    {
+      "id": "link-49",
+      "type": "departs",
+      "source": "L63",
+      "target": "O6"
+    },
+    {
+      "id": "link-50",
+      "type": "arrives",
+      "source": "L63",
+      "target": "H3"
+    },
+    {
+      "id": "link-51",
+      "type": "departs",
+      "source": "L64",
+      "target": "O6"
+    },
+    {
+      "id": "link-52",
+      "type": "arrives",
+      "source": "L64",
+      "target": "H4"
+    },
+    {
+      "id": "link-53",
+      "type": "departs",
+      "source": "L65",
+      "target": "O6"
+    },
+    {
+      "id": "link-54",
+      "type": "arrives",
+      "source": "L65",
+      "target": "H5"
+    },
+    {
+      "id": "link-55",
+      "type": "based-on",
+      "source": "C01",
+      "target": "notes"
+    },
+    {
+      "id": "link-56",
+      "type": "starts",
+      "source": "J01_1",
+      "target": "O1"
+    },
+    {
+      "id": "link-57",
+      "type": "belongs",
+      "source": "J01_1",
+      "target": "C01"
+    },
+    {
+      "id": "link-58",
+      "type": "starts",
+      "source": "J01_2",
+      "target": "O1"
+    },
+    {
+      "id": "link-59",
+      "type": "belongs",
+      "source": "J01_2",
+      "target": "C01"
+    },
+    {
+      "id": "link-60",
+      "type": "based-on",
+      "source": "C02",
+      "target": "notes"
+    },
+    {
+      "id": "link-61",
+      "type": "starts",
+      "source": "J02_1",
+      "target": "O1"
+    },
+    {
+      "id": "link-62",
+      "type": "belongs",
+      "source": "J02_1",
+      "target": "C02"
+    },
+    {
+      "id": "link-63",
+      "type": "based-on",
+      "source": "C03",
+      "target": "notes"
+    },
+    {
+      "id": "link-64",
+      "type": "starts",
+      "source": "J03_1",
+      "target": "O1"
+    },
+    {
+      "id": "link-65",
+      "type": "belongs",
+      "source": "J03_1",
+      "target": "C03"
+    },
+    {
+      "id": "link-66",
+      "type": "based-on",
+      "source": "C04",
+      "target": "notes"
+    },
+    {
+      "id": "link-67",
+      "type": "starts",
+      "source": "J04_1",
+      "target": "O2"
+    },
+    {
+      "id": "link-68",
+      "type": "belongs",
+      "source": "J04_1",
+      "target": "C04"
+    },
+    {
+      "id": "link-69",
+      "type": "starts",
+      "source": "J04_2",
+      "target": "O2"
+    },
+    {
+      "id": "link-70",
+      "type": "belongs",
+      "source": "J04_2",
+      "target": "C04"
+    },
+    {
+      "id": "link-71",
+      "type": "based-on",
+      "source": "C05",
+      "target": "notes"
+    },
+    {
+      "id": "link-72",
+      "type": "starts",
+      "source": "J05_1",
+      "target": "O2"
+    },
+    {
+      "id": "link-73",
+      "type": "belongs",
+      "source": "J05_1",
+      "target": "C05"
+    },
+    {
+      "id": "link-74",
+      "type": "based-on",
+      "source": "C06",
+      "target": "notes"
+    },
+    {
+      "id": "link-75",
+      "type": "starts",
+      "source": "J06_1",
+      "target": "O2"
+    },
+    {
+      "id": "link-76",
+      "type": "belongs",
+      "source": "J06_1",
+      "target": "C06"
+    },
+    {
+      "id": "link-77",
+      "type": "based-on",
+      "source": "C07",
+      "target": "notes"
+    },
+    {
+      "id": "link-78",
+      "type": "starts",
+      "source": "J07_1",
+      "target": "O3"
+    },
+    {
+      "id": "link-79",
+      "type": "belongs",
+      "source": "J07_1",
+      "target": "C07"
+    },
+    {
+      "id": "link-80",
+      "type": "starts",
+      "source": "J07_2",
+      "target": "O3"
+    },
+    {
+      "id": "link-81",
+      "type": "belongs",
+      "source": "J07_2",
+      "target": "C07"
+    },
+    {
+      "id": "link-82",
+      "type": "based-on",
+      "source": "C08",
+      "target": "notes"
+    },
+    {
+      "id": "link-83",
+      "type": "starts",
+      "source": "J08_1",
+      "target": "O3"
+    },
+    {
+      "id": "link-84",
+      "type": "belongs",
+      "source": "J08_1",
+      "target": "C08"
+    },
+    {
+      "id": "link-85",
+      "type": "based-on",
+      "source": "C09",
+      "target": "notes"
+    },
+    {
+      "id": "link-86",
+      "type": "starts",
+      "source": "J09_1",
+      "target": "O3"
+    },
+    {
+      "id": "link-87",
+      "type": "belongs",
+      "source": "J09_1",
+      "target": "C09"
+    },
+    {
+      "id": "link-88",
+      "type": "based-on",
+      "source": "C10",
+      "target": "notes"
+    },
+    {
+      "id": "link-89",
+      "type": "starts",
+      "source": "J10_1",
+      "target": "O4"
+    },
+    {
+      "id": "link-90",
+      "type": "belongs",
+      "source": "J10_1",
+      "target": "C10"
+    },
+    {
+      "id": "link-91",
+      "type": "starts",
+      "source": "J10_2",
+      "target": "O4"
+    },
+    {
+      "id": "link-92",
+      "type": "belongs",
+      "source": "J10_2",
+      "target": "C10"
+    },
+    {
+      "id": "link-93",
+      "type": "based-on",
+      "source": "C11",
+      "target": "notes"
+    },
+    {
+      "id": "link-94",
+      "type": "starts",
+      "source": "J11_1",
+      "target": "O4"
+    },
+    {
+      "id": "link-95",
+      "type": "belongs",
+      "source": "J11_1",
+      "target": "C11"
+    },
+    {
+      "id": "link-96",
+      "type": "based-on",
+      "source": "C12",
+      "target": "notes"
+    },
+    {
+      "id": "link-97",
+      "type": "starts",
+      "source": "J12_1",
+      "target": "O4"
+    },
+    {
+      "id": "link-98",
+      "type": "belongs",
+      "source": "J12_1",
+      "target": "C12"
+    },
+    {
+      "id": "link-99",
+      "type": "based-on",
+      "source": "C13",
+      "target": "notes"
+    },
+    {
+      "id": "link-100",
+      "type": "starts",
+      "source": "J13_1",
+      "target": "O5"
+    },
+    {
+      "id": "link-101",
+      "type": "belongs",
+      "source": "J13_1",
+      "target": "C13"
+    },
+    {
+      "id": "link-102",
+      "type": "starts",
+      "source": "J13_2",
+      "target": "O5"
+    },
+    {
+      "id": "link-103",
+      "type": "belongs",
+      "source": "J13_2",
+      "target": "C13"
+    },
+    {
+      "id": "link-104",
+      "type": "based-on",
+      "source": "C14",
+      "target": "notes"
+    },
+    {
+      "id": "link-105",
+      "type": "starts",
+      "source": "J14_1",
+      "target": "O5"
+    },
+    {
+      "id": "link-106",
+      "type": "belongs",
+      "source": "J14_1",
+      "target": "C14"
+    },
+    {
+      "id": "link-107",
+      "type": "based-on",
+      "source": "C15",
+      "target": "notes"
+    },
+    {
+      "id": "link-108",
+      "type": "starts",
+      "source": "J15_1",
+      "target": "O5"
+    },
+    {
+      "id": "link-109",
+      "type": "belongs",
+      "source": "J15_1",
+      "target": "C15"
+    },
+    {
+      "id": "link-110",
+      "type": "based-on",
+      "source": "C16",
+      "target": "notes"
+    },
+    {
+      "id": "link-111",
+      "type": "starts",
+      "source": "J16_1",
+      "target": "O6"
+    },
+    {
+      "id": "link-112",
+      "type": "belongs",
+      "source": "J16_1",
+      "target": "C16"
+    },
+    {
+      "id": "link-113",
+      "type": "starts",
+      "source": "J16_2",
+      "target": "O6"
+    },
+    {
+      "id": "link-114",
+      "type": "belongs",
+      "source": "J16_2",
+      "target": "C16"
+    },
+    {
+      "id": "link-115",
+      "type": "based-on",
+      "source": "C17",
+      "target": "notes"
+    },
+    {
+      "id": "link-116",
+      "type": "starts",
+      "source": "J17_1",
+      "target": "O6"
+    },
+    {
+      "id": "link-117",
+      "type": "belongs",
+      "source": "J17_1",
+      "target": "C17"
+    },
+    {
+      "id": "link-118",
+      "type": "based-on",
+      "source": "C18",
+      "target": "notes"
+    },
+    {
+      "id": "link-119",
+      "type": "starts",
+      "source": "J18_1",
+      "target": "O6"
+    },
+    {
+      "id": "link-120",
+      "type": "belongs",
+      "source": "J18_1",
+      "target": "C18"
+    }
+  ]
+}

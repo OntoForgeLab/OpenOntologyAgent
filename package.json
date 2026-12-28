@@ -1,0 +1,11 @@
+{
+  "name": "open-ontology-agent",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix web run build",
+    "test": ".venv/bin/python -m pytest agents/tests scripts/test_*.py evaluation/ ontology/tests -q && node --experimental-strip-types --test web/tests/*.test.mjs && web/node_modules/.bin/tsc --noEmit -p web/tsconfig.json",
+    "test:e2e": ".venv/bin/python -m pytest tests/regression -vs --tb=short"
+  }
+}

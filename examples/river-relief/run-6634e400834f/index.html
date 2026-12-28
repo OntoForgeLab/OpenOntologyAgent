@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; img-src data:; object-src 'none'; script-src 'sha256-VmnZczsYPK+MKut0hijG1k6OeUkSCnHRferoKeO6+Ww=' 'sha256-2H4L8xAC5J/HQ4ZpzwO6NOygpUJ/xLNDSxpFeMKOJDk=' 'sha256-IvC5CjcHdsaiLX50niYVmXliXIIFQhEt6bA+mOgpz2Q='; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; font-src https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com data:">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>澜江洪灾跨区转移调度台</title>
+  <style>[hidden] { display: none !important; }
+section[data-app-view] { min-width: 0; overflow: auto; padding: 18px; background: white; border-radius: 12px; }
+.page:has(.ew-nav) { max-width: 1340px; padding-top: 32px; }
+.page-header:has(+ .ew-nav) { border-top: 0; }
+.ew-nav { display: flex; gap: 24px; border-bottom: 1px solid #d4dfe9; margin: 8px 0 20px; }
+.ew-nav button { background: transparent; border: 0; border-radius: 0; border-bottom: 3px solid transparent; padding: 10px 2px; color: #56677b; font-weight: 600; }
+.ew-nav button[aria-pressed="true"] { color: #2057a9; border-bottom-color: #346dcc; }
+.ew-workspace { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1fr); align-items: start; gap: 18px; }
+.ew-main { min-width: 0; display: grid; gap: 16px; }
+.ew-approved { border-left: 4px solid #187457 !important; overflow-wrap: anywhere; }
+.ew-approved p { margin: 5px 0; }
+.ew-approved small { color: #435772; }
+.ew-custom { margin: 12px 0 8px; padding: 10px 14px; background: #edf7f4; color: #23493e; border-radius: 8px; font-size: 14px; }
+.ew-custom-caption, .ew-custom dl, .ew-custom dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 0; }
+.ew-custom-caption strong { color: #16624b; }
+.ew-custom dl { margin-top: 6px; gap: 6px 28px; }
+.ew-custom dl > div { min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+.ew-custom dt { flex: none; color: #47655d; font-size: 13px; }
+.ew-custom dd { min-width: 0; }
+.ew-custom b { margin-left: 5px; font-variant-numeric: tabular-nums; }
+.ew-preview { padding: 12px 16px; border-left: 4px solid #b86400; background: #fff6e5; color: #693f11; }
+.ew-preview p { margin: 4px 0; }
+.ew-assignments { display: grid; grid-template-columns: 1fr 1fr; margin: 12px 0 0; }
+.ew-assignments dt, .ew-assignments dd { margin: 0; padding: 8px; border-top: 1px solid #dce4ee; }
+.ew-assignments dt { font-weight: 600; }
+.ew-block, .ew-lineage { min-width: 0; padding: clamp(16px,2vw,26px); background: white; border: 1px solid #d3dfeb; border-radius: 10px; }
+.ew-block > h2, .ew-lineage > h2 { font-size: 20px; margin: 0 0 6px; color: #183352; }
+.ew-note { color: #53677f; font-size: 14px; margin: 4px 0 16px; }
+.ew-controls { display: flex; flex-flow: row wrap; gap: 8px 16px; }
+.ew-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 8px 0; color: #405874; font-size: 13px; font-weight: 600; }
+.ew-field select { color: #213b5a; max-width: 100%; font-weight: 400; border-color: #b3c4d8; }
+.ew-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: #cddcee; border: 1px solid #cddcee; border-radius: 8px; overflow: hidden; margin: 12px 0; }
+.ew-stats div { background: #eff5fc; padding: 12px; }
+.ew-stats span { display: block; color: #405874; font-size: 13px; }
+.ew-stats strong { display: block; color: #173d69; font-size: clamp(17px, 2vw, 27px); font-variant-numeric: tabular-nums; }
+.ew-finding { font-weight: 600; color: #134d66; margin: 12px 0; }
+.ew-table-wrap { overflow-x: auto; margin-top: 12px; }
+.ew-table-wrap th, .ew-table-wrap td { font-size: 14px; vertical-align: top; padding: 10px 8px; overflow-wrap: anywhere; }
+.ew-table-wrap th { color: #344e70; background: #f3f6fa; }
+.ew-link { border: 0; padding: 1px 0; background: transparent; color: #235caa; text-align: start; }
+.ew-link:hover { background: transparent; text-decoration: underline; }
+.ew-lineage { border-top: 3px solid #4271ad; }
+.ew-lineage h3 { font-size: 18px; margin: 5px 0 12px; overflow-wrap: anywhere; }
+.ew-trail, .ew-trail button { font-size: 12px; color: #4f6987; }
+/* Generated shells may lay out record details with a global dl grid. */
+.ew-lineage .ew-props { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.ew-props > div { display: grid; grid-template-columns: minmax(68px, .8fr) 1.4fr; gap: 8px; padding: 5px 0; }
+.ew-props dt { color: #546981; font-weight: 500; }
+.ew-props dd { margin: 0; }
+.ew-related { border-top: 1px solid #e0e8ef; margin: 6px 0 0; padding: 6px 0; }
+.ew-related summary { cursor: pointer; font-size: 13px; color: #354f6d; }
+.ew-related button { display: block; font-size: 13px; margin: 5px 0 3px 16px; }
+@media (max-width: 780px) {
+  .ew-workspace { grid-template-columns: minmax(0, 1fr); }
+  .ew-stats div { padding: 8px; }
+  .ew-controls > label { width: 100%; }
+}
+.ew-controls .ew-field input { min-width: 0; width: 100%; max-width: 186px; padding: 8px 10px; border: 1px solid #b3c4d8; background: white; border-radius: 6px; font-size: 14px; color: #213b5a; }
+.ew-controls > .ew-link { align-self: end; margin-bottom: 15px; }
+.ew-stats { grid-template-columns: repeat(auto-fit, minmax(min(145px,100%), 1fr)); }
+.ew-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 12px; }
+.ew-groups span { margin: 0 6px 0 0; }
+.ew-groups button { padding: 5px 10px; font-weight: 500; color: #2057a9; background: #fff; border: 1px solid #b7cae0; border-radius: 6px; }
+.ew-groups button:hover, .ew-groups button[aria-pressed=true] { color: #fff; background: #2057a9; }
+
+/* Standalone case applications · no remote fonts, charts or styles. */
+body:has(.op) { background: #f1f5f8; }
+.page.op {
+  --ink: #14283e;
+  --muted: #576a7f;
+  --muted-light: #d6deea;
+  --border: #dbe4ec;
+  --accent: #047568;
+  --tint: #e5f6f1;
+  --bright: #61ebbe;
+  --focus: #2365da;
+  --visual: #0b2337;
+  --shadow: 0 2px 4px #17325305, 0 10px 24px #17325304;
+  font: 14px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  max-width: 1620px;
+  margin: auto;
+  padding: 0 clamp(18px,3vw,52px) 48px;
+}
+.op[data-theme="amber"] { --accent:#a3470b; --tint:#fff0dd; --bright:#ffbb60; --visual:#14243e; }
+.op[data-theme="indigo"] { --accent:#4a51b4; --tint:#ededff; --bright:#9aa5f6; --visual:#122039; }
+.op :where(div,section,aside,label) { min-width:0; }
+.op :where(button,input,select):disabled { opacity:.55; cursor:not-allowed; }
+.op :where(button,input,select):focus-visible, .op [tabindex="0"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.op :where(div,aside,section)[tabindex="-1"] { outline:none; scroll-margin:18px; }
+.op button { font-size: 13px; line-height: 1.4; }
+.op button:not(:disabled):active { transform: translateY(1px); }
+.op button,.op select,.op input { transition: color .16s, background-color .16s,border-color .16s; }
+.op h1,.op h2,.op h3,.op p { margin:0; }
+.op h1 { font-size:clamp(18px,1.6vw,25px); font-weight:720; letter-spacing:-.035em; }
+.op h2 { font-size:17px; font-weight:700; }
+.op h3 { font-size:15px; font-weight:650; }
+.op small,.op-caption,.op-region { color:var(--muted); font-size:12px; line-height:1.55; }
+.op svg { vertical-align:middle; }
+.op-icon { flex:none; }
+.op .page-header { padding:16px 0; margin:0 0 16px; display:flex; gap:24px; align-items:center; border:0; border-bottom:1px solid var(--border); }
+.op-title,.op-actions,.op-inline,.op-btn,.op-caption-title,.op-text-btn,.op-indicator,.op-tag { display:flex; align-items:center; gap:8px; }
+.op-title { gap:12px; }
+.op-mark { display:grid; place-items:center; background:var(--accent); width:38px; height:38px; color:white; border-radius:11px; flex:none; }
+.op-mark svg { width:23px; height:23px; }
+.op .ew-nav { display:flex; flex:none; align-self:stretch; margin:-16px 0 -17px 16px; gap:26px; border:0; }
+.op .ew-nav button { font-size:14px; padding:8px 2px; color:var(--muted); font-weight:500; }
+.op .ew-nav button[aria-pressed=true] { background:transparent; color:var(--accent); border-color:var(--accent); font-weight:660; }
+.op-actions { margin-left:auto; flex:none; }
+.op .op-btn,.op .op-text-btn,.op .op-tag { border-radius:8px; background:white; border:1px solid var(--border); padding:8px 12px; color:var(--ink); justify-content:center; }
+.op .op-text-btn { display:inline-flex; background:none; border:0; padding:4px 0; color:var(--accent); text-align:left; font-weight:600; }
+.op .op-text-btn:hover { text-decoration:underline; text-underline-offset:3px; }
+.op .op-btn .op-icon,.op .op-text-btn .op-icon { height:16px; width:16px; }
+.op .op-btn:hover:not(:disabled) { color:var(--accent); background:var(--tint); border-color:var(--accent); }
+.op .op-primary,.op .op-primary:hover:not(:disabled) { background:var(--accent); border-color:var(--accent); color:white; font-weight:600; }
+.op .op-primary:hover:not(:disabled) { filter:brightness(1.12); }
+.op .op-surface,.op .op-stats,.op .ew-approved,.op .ew-lineage { background:white; border:1px solid var(--border); box-shadow:var(--shadow); border-radius:16px; }
+.op .ew-workspace { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; align-items:start; }
+.op .ew-main:empty { display:none; }
+.op .ew-approved { padding:22px; border:1px solid var(--border)!important; }
+.op .ew-approved p { margin:10px 0; }
+.op .ew-approved small { display:block; margin-bottom:12px; }
+.op .ew-link { color:var(--accent); }
+.op-board { grid-column:1/-1; display:grid; gap:16px; grid-template-columns:minmax(0,1fr); }
+.op-chart-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(378px,100%),1fr)); }
+.op-chart,.op-chart-list { padding:22px; }
+.op-chart>small { color:var(--accent); font-weight:650; }
+.op-chart h2 { margin:8px 0; font-size:18px; }
+.op-chart-items { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:15px; max-height:160px; overflow:auto; }
+.op-cells { max-height:280px; overflow:auto; margin-top:18px; }
+.op .op-chart-button { border:0; display:grid; align-items:center; grid-template-columns:minmax(76px,1fr) minmax(0,2fr) minmax(44px,.55fr); width:100%; gap:10px; padding:8px; background:transparent; color:var(--ink); text-align:left; }
+.op .op-chart-button:hover,.op .op-chart-button[aria-pressed=true] { background:var(--tint); }
+.op-chart-button svg { width:100%; height:24px; fill:var(--accent); color:var(--accent); }
+.op-chart-button b { text-align:right; }
+.op-cells.columns { display:flex; }
+.op .columns .op-chart-button { display:flex; min-width:78px; max-width:155px; padding:9px; flex-direction:column-reverse; justify-content:flex-end; text-align:center; }
+.columns .op-chart-button svg { width:54%; height:154px; }
+.op-toolbar,.op-flex,.op-caption { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.op-toolbar,.op-inline,.op-caption { flex-wrap:wrap; }
+.op-inline { gap:12px; }
+.op-caption { gap:5px 14px; }
+.op-tags,.op-paths { display:flex; flex-wrap:wrap; gap:6px; }
+.op-tags:empty { display:none; }
+.op .op-tag { background:var(--tint); color:var(--accent); border-color:transparent; font-size:12px; padding:5px 9px; }
+.op .op-tag:hover { border-color:var(--accent); }
+.op .ew-field { display:flex; flex-direction:row; align-items:center; gap:9px; font-size:13px; color:var(--muted); font-weight:500; white-space:nowrap; margin:0; }
+.op .ew-field select,.op input[type=search] { margin:0; background:white; color:var(--ink); border:1px solid #cddae5; border-radius:8px; padding:6px 9px; font-size:13px; line-height:1.4; min-height:36px; min-width:0; max-width:min(225px,63vw); }
+.op .ew-field select { cursor:pointer; }
+.op-indicator { font-size:13px; font-weight:640; color:var(--accent); gap:6px; }
+.op-indicator .op-icon { padding:3px; border-radius:50%; color:white; background:var(--accent); width:20px; height:20px; }
+.op-indicator.is-simulated { color:#a35405; }
+.op-indicator.is-simulated .op-icon { background:#b65f0c; }
+.op-region { border-left:1px solid #bbc9d9; padding-left:12px; font-size:13px; }
+.op-stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:17px 0; }
+.op-industry-stats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.op-stat { padding:0 clamp(16px,2vw,32px); }
+.op-stat+.op-stat { border-left:1px solid var(--border); }
+.op-stat>span,.op-stat small { color:var(--muted); font-size:13px; }
+.op-stat>div { display:flex; align-items:baseline; flex-wrap:wrap; gap:1px 7px; line-height:1.33; margin:3px 0; }
+.op-stat strong { font:650 clamp(23px,2.2vw,34px)/1.25 ui-sans-serif,system-ui,sans-serif; letter-spacing:-.04em; overflow-wrap:anywhere; }
+.op-stat p { font-size:12px; color:var(--muted); }
+.op-stat.op-success strong { color:var(--accent); }
+.op-stat.op-warn strong { color:#b45216; }
+.op-grid { display:grid; grid-template-columns:minmax(0,1fr) clamp(330px,29%,408px); align-items:stretch; gap:16px; }
+.op-visual { display:flex; flex-direction:column; overflow:hidden; }
+.op-visual-head { padding:13px 20px; flex-wrap:wrap; }
+.op-switch { display:inline-flex; gap:2px; background:#eff3f7; border-radius:9px; padding:3px; flex-wrap:wrap; }
+.op .op-choice { display:inline-flex; align-items:center; gap:6px; color:var(--muted); padding:6px 10px; font-size:12px; background:transparent; border:0; border-radius:7px; font-weight:540; }
+.op .op-choice:hover { color:var(--accent); }
+.op .op-choice[aria-pressed=true] { color:var(--accent); background:white; box-shadow:0 1px 4px #12243d22; font-weight:650; }
+.op-choice .op-icon { width:15px; height:15px; }
+.op .op-map-frame,.op .op-flows { background:radial-gradient(ellipse at 35% 46%,#27496866,transparent 70%),var(--visual); position:relative; flex:1; display:flex; flex-direction:column; justify-content:center; }
+.op-viewport { overflow:auto; flex:1; display:flex; align-items:center; }
+.op-scale { width:100%; flex:none; }
+.op-scale[data-scale="2"] { width:140%; align-self:start; }
+.op-scale[data-scale="3"] { width:185%; align-self:start; }
+.op-viewport:has(.op-scale:not([data-scale="1"])) { position:absolute; inset:0 0 44px; }
+.op-map-frame:has(.op-scale:not([data-scale="1"])) { min-height:430px; justify-content:flex-end; }
+.op-map { width:100%; display:block; }
+.op-scale[data-scale="1"] .op-map { max-height:clamp(420px,51vh,615px); }
+.op-grid-line { stroke:#b1d4fc18; stroke-width:1; fill:none; }
+.op-dot { fill:#bedfff45; }
+.op-contour { stroke:#8ecff116; fill:none; }
+.op-bank,.op-water,.op-ripple { stroke-width:45; stroke-linejoin:round; stroke:#45749985; }
+.op-water { stroke:#0e4262; stroke-width:42; }
+.op-ripple { stroke:url(#op-bands); stroke-width:38; }
+.op-channel { stroke:#5aa8ce33; stroke-width:4; }
+.op-north { font-weight:650; font-size:15px; fill:#96bbd2; }
+.op-map [role=button],.op-flows [role=button] { cursor:pointer; }
+.op-route { fill:none; }
+.op-route.is-dim { opacity:.14; }
+.op-route .op-hit { stroke:transparent; stroke-width:21; }
+.op-route .op-line { stroke:#8194ae; opacity:.65; stroke-linecap:round; stroke-dasharray:4 7; }
+.op-route.is-used .op-line { stroke:var(--bright); stroke-dasharray:none; opacity:.62; }
+.op-route.is-off .op-line { stroke:#ff8a77; stroke-width:4; stroke-dasharray:6; opacity:.95; }
+.op-route:is(:hover,:focus-visible,.is-hot) .op-line { opacity:1; stroke:#ffc975; }
+.op-flow { stroke:#fff; stroke-opacity:.9; stroke-width:2; stroke-dasharray:3 45; stroke-linecap:round; animation:op-flow 3.5s linear infinite; }
+@keyframes op-flow { to { stroke-dashoffset:-96; } }
+@media(prefers-reduced-motion:reduce) { .op-flow { animation:none; } }
+.op-point { --point:#83beff; text-anchor:middle; }
+.op-point.is-hub { --point:var(--bright); }
+.op-point.is-off { --point:#ff8b78; }
+.op-point .op-halo { fill:var(--point); fill-opacity:.15; }
+.op-site { fill:var(--point); stroke:var(--visual); stroke-width:3; }
+.op-core { fill:var(--visual); }
+.op-stop { stroke:#512323; stroke-width:3; }
+.op-label-bg { fill:#0c2034eb; stroke:#dfeeff20; stroke-width:1.4; }
+.op-label { font-size:17px; fill:#f3f8ff; font-weight:580; }
+.op-count { font-size:16px; font-weight:630; fill:var(--point); }
+.op-point:is(:hover,:focus-visible,.is-selected) .op-label-bg,.op-point:is(:hover,:focus-visible,.is-selected) .op-halo { stroke:var(--point); stroke-width:2; }
+.op-point:is(:hover,:focus-visible,.is-selected) .op-label-bg { fill:#244157; }
+.op-zoom { position:absolute; top:18px; left:18px; display:flex; flex-direction:column; }
+.op .op-zoom-btn { color:white; border:1px solid #42708c; background:#123149ee; padding:6px; border-radius:0; }
+.op .op-zoom-btn:first-child { border-radius:7px 7px 0 0; }
+.op .op-zoom-btn:last-child { border-radius:0 0 7px 7px; border-top:0; }
+.op .op-zoom-btn:hover { background:#26618a; }
+.op-legend { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; padding:12px; gap:6px 24px; background:#071a2d55; color:#e0ecfa; font-size:12px; }
+.op-legend span { display:flex; align-items:center; gap:8px; }
+.op-legend span::before { content:""; display:block; width:10px; height:10px; border-radius:50%; background:#83beff; }
+.op-legend .hub::before { border-radius:2px; background:var(--bright); }
+.op-legend .route::before { height:3px; width:18px; border-radius:2px; background:var(--bright); }
+.op-side { display:flex; flex-direction:column; justify-content:space-between; padding:18px 20px; gap:15px; }
+.op-side>div+div { border-top:1px solid var(--border); padding-top:14px; }
+.op-side .op-flex { flex-wrap:wrap; }
+.op-bars { display:grid; gap:2px; margin-top:8px; }
+.op .op-bar { display:grid; align-items:center; grid-template-columns:minmax(75px,1fr) minmax(60px,1.5fr) 53px; gap:10px; background:none; border:0; padding:6px 4px; margin-inline:-4px; text-align:left; font-weight:500; color:var(--ink); }
+.op .op-bar b { font-size:12px; font-weight:570; text-align:right; }
+.op .op-bar[aria-pressed=true],.op .op-bar:hover,.op .op-gantt:hover,.op .op-gantt[aria-pressed=true] { color:var(--accent); background:var(--tint); }
+.op progress { display:block; border:0; border-radius:5px; width:100%; height:7px; background:#ebf0f6; overflow:hidden; appearance:none; }
+.op progress::-webkit-progress-bar { background:#ebf0f6; }
+.op progress::-webkit-progress-value { background:var(--accent); border-radius:8px; }
+.op progress::-moz-progress-bar { background:var(--accent); border-radius:8px; }
+.op .op-bar.is-off { color:#a14b26; }
+.op-focus { display:grid; gap:8px; }
+.op-focus p { color:var(--muted); font-size:13px; }
+.op-focus p.op-error { color:#a13118; font-weight:600; }
+.op-focus h3 { overflow-wrap:anywhere; }
+.op-focus-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; }
+.op-focus-buttons .ew-field { flex:1; }
+.op-focus-buttons .ew-field select { min-width:90px; width:100%; }
+.op-limits .ew-field { margin-top:8px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px; }
+.op-limits .ew-field select { max-width:100%; }
+.op-parameters { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:10px; }
+.op-range { font-size:12px; display:block; }
+.op-range .op-flex { gap:5px; }
+.op-range output { font-weight:650; color:var(--accent); }
+.op .op-range input { cursor:pointer; padding:0; width:100%; height:22px; min-height:22px; margin:3px 0 0; accent-color:var(--accent); }
+.op-schedule { padding:12px 20px; }
+.op-deadlines { overflow:auto; max-height:480px; }
+.op .op-gantt { color:var(--ink); border:0; background:transparent; padding:5px 2px; width:100%; display:grid; grid-template-columns:minmax(100px,1fr) minmax(75px,3fr) minmax(68px,.6fr); align-items:center; gap:12px; text-align:left; }
+.op-gantt span:last-child { text-align:right; }
+.op-gantt svg { height:24px; width:100%; }
+.op-time-slot { fill:#e4ebf2; }
+.op-time-taken { fill:var(--accent); }
+.op-time-bound { fill:none; stroke:#bc5e14; stroke-width:2; }
+.op-table { padding:18px 20px; }
+.op-data>.ew-table-wrap { margin-top:14px; max-height:435px; overflow:auto; }
+.op-data table { font-size:13px; min-width:670px; white-space:nowrap; }
+.op-data td,.op-data th { padding:9px 10px; border-bottom:1px solid #e6ecf3; }
+.op-data th { position:sticky; top:0; z-index:1; background:#f4f7fa; color:var(--muted); font-weight:560; }
+.op-data tbody tr:hover,.op-data tr.is-active { background:#f5f8fc; }
+.op-data tr.is-changed { background:#fff7e8; }
+.op .op-placed,.op .op-pending { border:none; background:var(--tint); color:var(--accent); padding:5px 9px; font-weight:560; }
+.op .op-pending { background:#fff0de; color:#9f4a0d; }
+.op .op-pending:hover,.op .op-placed:hover { text-decoration:underline; }
+.op-empty { text-align:center; padding:30px 12px; display:grid; gap:12px; justify-content:center; color:var(--muted); }
+.op-visual .op-empty { margin:auto; }
+.op-flowchart { display:block; width:100%; }
+.op-flows { overflow:auto; }
+.op-f-caption { font-size:15px; fill:#b1c5e2; }
+.op-f-start,.op-f-count { fill:white; font-size:20px; font-weight:660; }
+.op-f-total { font-weight:700; font-size:40px; fill:var(--bright); }
+.op-f-label { font-size:17px; fill:#edf4fd; pointer-events:none; }
+.op-f-edge { stroke-width:1; stroke-dasharray:3 5; }
+.op-f-branch { transition:opacity .14s; }
+.op-f-branch.muted { opacity:.28; }
+.op-ribbon { opacity:.62; }
+.op-flowchart:has(.op-f-branch:hover) .op-f-branch:not(:hover) { opacity:.36; }
+.op-f-branch:hover,.op-f-branch:hover .op-ribbon,.op-f-branch:focus-visible .op-ribbon { opacity:1; }
+.op-industry-focus>strong { font-size:22px; font-weight:650; }
+.op-industry-focus .op-primary { justify-self:start; margin-top:4px; }
+.op-assumption { display:grid; gap:9px; }
+.op-assumption b { font-size:22px; color:var(--accent); }
+.op-matrix { max-height:433px; overflow:auto; padding:0 14px 14px; }
+.op-matrix-row { display:flex; min-width:max-content; border-bottom:1px solid #eff3f8; }
+.op-matrix-row:first-child { position:sticky; top:0; z-index:2; background:#f4f7fa; }
+.op-matrix-row:first-child>span { width:144px; padding:9px; align-self:center; }
+.op-matrix-row button { flex:1 0 82px; width:82px; color:var(--ink); background:transparent; border:none; font-size:12px; padding:7px; }
+.op .op-matrix-firm { width:144px; flex:none; text-align:left; }
+.op .op-cell.yes { color:var(--accent); background:var(--tint); }
+.op-matrix-row:hover { background:#f4f7fa; }
+.op-dialog { border:0; border-radius:18px; color:var(--ink); padding:22px; width:min(510px,94vw); box-shadow:0 16px 80px #0a1b3c30; }
+.op-dialog::backdrop { background:#0b1a3980; }
+.op .op-dialog input[type=search] { margin:16px 0; width:100%; min-height:42px; max-width:100%; }
+.op-results { overflow:auto; max-height:min(52vh,480px); }
+.op .op-result { padding:12px 6px; font-size:14px; width:100%; text-align:left; border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; color:var(--ink); display:flex; justify-content:space-between; gap:14px; }
+.op .op-result:hover { background:var(--tint); }
+.op-result span { color:var(--muted); font-size:12px; }
+@media(min-width:1450px) {
+  .op-side { padding:22px 24px; }
+  .op .op-bar { padding:9px 4px; font-size:14px; }
+  .op-side h3 { font-size:16px; }
+  .op-focus p { font-size:14px; }
+}
+@media(max-width:1160px) {
+  .page.op { padding-inline:18px; }
+  .op .page-header { gap:14px; }
+  .op .ew-nav { gap:16px; margin-left:6px; }
+  .op-visual-head { padding:12px; }
+  .op-grid { grid-template-columns:minmax(0,1fr) 304px; gap:12px; }
+  .op-side { padding:16px; }
+  .op-stat { padding-inline:14px; }
+  .op-grid .op-visual-head small { display:none; }
+  .op-parameters { gap:10px; }
+  .op-zoom { top:9px; left:10px; }
+  .op-legend { gap:6px 12px; font-size:11px; }
+}
+@media(max-width:944px) {
+  .op-grid { grid-template-columns:minmax(0,1fr); }
+  .op-side { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+  .op-side .op-focus { grid-row:1; grid-column:2; padding:0; border-top:0; }
+  .op-side .op-industry-focus { grid-column:1; }
+  .op-side .op-assumption { border:0; padding:0; }
+  .op-limits { grid-column:1/-1; }
+  .op-map,.op-flowchart { max-height:480px; }
+  .op-scale:not([data-scale="1"]) .op-map { max-height:none; }
+  .op .op-proof-btn { display:none; }
+  .op-title { gap:8px; }
+  .op .op-stat strong { font-size:22px; }
+}
+@media(max-width:740px) {
+  .page.op { padding-inline:13px; }
+  .op .page-header { display:grid; grid-template-columns:1fr auto; padding-block:14px 0; gap:9px; margin-bottom:12px; }
+  .op-title h1 { font-size:18px; }
+  .op-mark { width:32px; height:32px; border-radius:9px; }
+  .op .ew-nav { margin:0 0 -1px; grid-column:1/-1; grid-row:2; }
+  .op .op-lookup { font-size:12px; padding:7px; }
+  .op .op-proof-btn { display:none; }
+  .op .ew-workspace { grid-template-columns:minmax(0,1fr); }
+  .op .op-stats { display:flex; overflow-x:auto; gap:0; padding-block:14px; }
+  .op-stat { min-width:132px; flex:1; padding-inline:14px; }
+  .op .op-stat strong { font-size:22px; }
+  .op-board { gap:12px; }
+  .op-visual-head { padding:10px 12px; }
+  .op-side { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .op-side .op-focus { grid-column:1; grid-row:1; }
+  .op-side .op-load,.op-side .op-assumption { border-top:1px solid var(--border); padding-top:12px; }
+  .op-table { padding:14px; }
+  .op-flows .op-flowchart { min-width:590px; }
+  .op-viewport .op-scale { min-width:605px; }
+  .op-viewport { max-height:400px; }
+  .op .op-map-frame:has(.op-scale:not([data-scale="1"])) { min-height:400px; }
+  .op-scale[data-scale="2"] { min-width:800px; }
+  .op-scale[data-scale="3"] { min-width:1020px; }
+  .op-zoom { flex-direction:row; top:5px; }
+  .op .op-zoom-btn:first-child,.op .op-zoom-btn:last-child { border:1px solid #42708c; border-radius:6px; padding:4px; }
+  .op .op-legend { justify-content:start; }
+  .op h2 { font-size:16px; }
+  .op-region { font-size:12px; }
+  .op .op-choice { padding:6px 8px; font-size:12px; }
+}
+@media(max-width:410px) {
+  .op-title h1 { font-size:16px; }
+  .op-title .op-mark { display:none; }
+  .op .op-lookup { padding:6px; }
+  .op .op-choice { padding-inline:6px; }
+}
+
+.op-compare-grid {display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,525px),1fr));align-items:start}
+.op-verdict,.op-offer,.op-compare-table {padding:20px 22px;overflow-wrap:anywhere;min-width:0}
+.op-verdict-text {color:var(--muted);line-height:1.7;margin:12px 0 0;max-width:115ch}
+.op-verdict .op-caption {display:block;margin-top:10px}
+.op-source { margin-top:14px; border-top:1px solid var(--border); padding-top:12px; font-size:13px; }
+.op-source summary { color:var(--ink); font-weight:600; cursor:pointer; }
+.op-source p { line-height:1.7; margin:7px 0 0; }
+.op-verdict .op-btn {white-space:nowrap}
+.op-verdict .op-flex {flex-wrap:wrap;gap:10px}
+.op-vote {color:var(--accent);letter-spacing:2px}
+.op-offer {display:flex;flex-direction:column;gap:14px}
+.op-offer .op-flex strong {color:var(--accent)}
+.op .op-offer.is-base {border-color:var(--accent)}
+.op-ribbon {padding:4px 10px;border-radius:6px;background:#f0f4f8;color:var(--muted);font-size:12px}
+.is-base .op-ribbon {background:var(--tint);color:var(--accent)}
+.op-offer .op-btn {margin-top:auto;align-self:flex-start}
+.op-offer-line {display:grid;gap:10px;grid-template-columns:34px 1fr}
+.op-offer-line b {font-weight:500;color:var(--muted)}
+.op-compare-table .ew-table-wrap {margin:12px 0 6px}
+.op-compare-table table {width:100%}
+.op-compare-table th,.op-compare-table td {padding:10px;font-size:13px;white-space:nowrap}
+.op-compare-table td b {color:var(--accent)}
+.op-compare-table .op-text-btn {padding:0}
+.op-compare-table small {color:var(--muted)}
+.op .page-header {flex-wrap:wrap}
+.op .ew-nav {max-width:100%;overflow:auto;white-space:nowrap}
+.op .op-actions {margin-left:auto}
+@media(max-width:994px){
+ .op .page-header {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding-block:12px 0}
+ .op .ew-nav {margin:0 0 -1px;grid-row:2;grid-column:1/-1;gap:clamp(10px,3vw,22px)}
+ .op .ew-nav button {padding:10px 1px}
+ .op-title h1 {overflow-wrap:anywhere}
+ .op-verdict,.op-offer,.op-compare-table {padding:16px}
+}
+@media(max-width:410px) {
+ .op .ew-nav {justify-content:space-between;gap:8px}
+ .op .ew-nav button {font-size:13px}
+}
+
+:root {
+  --bg-body: #f4f6f9;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --border-color: #d0d5dd;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --warning: #d97706;
+  --warning-hover: #b45309;
+  --secondary: #64748b;
+  --secondary-hover: #475569;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --highlight: #fef3c7;
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.4);
+  --radius: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg-body); color: var(--text-primary); line-height: 1.5; padding: 20px; min-width: 1140px; }
+.page-header { background: var(--bg-card); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; border-left: 4px solid var(--primary); }
+#app-title { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+#app-description { font-size: 14px; color: var(--text-secondary); }
+.toolbar { background: var(--bg-card); padding: 12px 16px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.toolbar-controls { display: flex; gap: 10px; align-items: center; }
+.btn { padding: 8px 14px; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-warning { background: var(--warning); color: #fff; }
+.btn-warning:hover { background: var(--warning-hover); }
+.btn-secondary { background: var(--secondary); color: #fff; }
+.btn-secondary:hover { background: var(--secondary-hover); }
+.toggle-label { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; user-select: none; }
+.toggle-label input { width: 16px; height: 16px; cursor: pointer; }
+#summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.metric { background: var(--bg-card); padding: 12px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; border: 1px solid var(--border-color); }
+.metric span { display: block; font-size: 18px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.workspace { display: grid; grid-template-columns: 1fr 380px; gap: 16px; }
+@media (max-width: 1400px) { .workspace { grid-template-columns: 1fr; } }
+.plan-table-container, .detail-panel { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; overflow: hidden; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th, .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
+.data-table th { background: #f8fafc; font-weight: 600; color: var(--text-secondary); position: sticky; top: 0; }
+.data-table tr:hover { background: #f1f5f9; }
+.data-table tr.highlight { background: var(--highlight); }
+.status-badge { padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+.status-assigned { background: #dcfce7; color: #166534; }
+.status-pending { background: #fee2e2; color: #991b1b; }
+.btn-sm { padding: 4px 8px; font-size: 12px; }
+.detail-tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+.tab-btn { background: none; border: none; padding: 6px 12px; cursor: pointer; font-size: 14px; color: var(--text-secondary); border-bottom: 2px solid transparent; }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.tab-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.detail-content { min-height: 200px; font-size: 14px; color: var(--text-secondary); }
+.diff-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border-color); }
+.diff-label { font-weight: 500; }
+.diff-value { color: var(--text-primary); }
+.reason-tag { display: inline-block; padding: 2px 6px; background: #e2e8f0; border-radius: 4px; font-size: 12px; margin-right: 4px; margin-bottom: 4px; }
+.version-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.version-item { padding: 8px; background: #f8fafc; border-radius: 4px; }
+.version-item strong { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 2px; }
+.hidden { display: none !important; }
+
+
+/* platform overflow floor */
+.workspace, .workspace * { min-width: 0; }
+.workspace select, .workspace input, .workspace textarea, .workspace button, .workspace img { max-width: 100%; }
+.workspace pre, .workspace code { overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <header class="page-header">
+    <h1 id="app-title">澜江洪灾跨区转移调度台</h1>
+    <p id="app-description">沿江社区高优先级优先调度方案 | 演练估值 | 单程转移</p>
+  </header>
+
+  <div id="filter-bar" class="toolbar">
+    <div class="toolbar-controls"></div>
+  </div>
+
+  <section id="summary" class="summary-panel">
+    <div class="metric">可用容量: <span>43</span></div>
+    <div class="metric">需求总量: <span>53</span></div>
+    <div class="metric">预算: <span>1250元</span></div>
+    <div class="metric">已分配: <span>43人</span></div>
+    <div class="metric">待分配: <span>10人</span></div>
+    <div class="metric">当前费用: <span>1049元</span></div>
+    <div class="metric">最长时长: <span>66分钟</span></div>
+  </section>
+
+  <main class="workspace">
+    <section id="result-list" class="plan-table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>户主</th><th>出发地</th><th>线路</th><th>目的地</th><th>同行人数</th><th>优先级</th><th>状态</th><th>费用</th><th>排放</th><th>时长</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="result-detail" class="detail-panel">
+    </section>
+  </main>
+
+  <script type="application/json" id="scene-snapshot">{"scene": {"delivery": {"capability": "resource-dispatch", "specialty": "delta-coordination", "requirement": "给沿江社区做转移调度台。按家庭生成去向，能模拟关闭安置点和道路、调整延误，查看待安置名单、原因与新旧方案差异。", "acceptance": ["逐项可追溯到出发地、线路和目的地", "改动可用条件能重新试算且可还原", "按发布版本核对容量、预算、匹配条件和时限"], "team": {"agent_ids": ["product", "architect", "developer", "tester", "delta-expert", "metrics", "source-review"], "id": "team-delta", "name": "沿江转移调度团队"}, "agents": [{"id": "delta-expert", "instructions": "读取场景发布的分配规则、任务条件和可行路线，结合本轮需求给出可核算方案，说明取舍及未满足事项。", "name": "社区安置专家", "outputs": ["DomainContract"], "specialties": ["delta-coordination"], "tools": ["ontology_get_snapshot", "ontology_query_objects", "ontology_get_related"]}], "discussion": {"topic": "多处接收能力受限时如何安排家庭转移", "criteria": "只接受通过发布规则的分配。说明完成量、优先级、费用与耗时之间的取舍。"}, "validation": {"function": {"code": "dispatch", "revision": "5548ffedc5b27bf982bf18ee961bbbd2f69f59914722b0554f7fa670c337b8e9"}}, "dispatch": {"item": "家庭", "destination": "安置点", "unit": "人", "demand": "people", "capacity": "beds", "priority": "priority", "deadline": "deadline", "group": "batch", "together": true, "reserve": 1, "budget": 1250, "fill": true, "checks": [{"name": "需要无障碍通行", "demand": "accessible", "operator": "requires", "supply": "step_free"}, {"name": "需要陪护区", "demand": "care", "operator": "requires", "supply": "companion"}]}, "experience": {"theme": "teal", "title": "澜江 · 转移安置", "region": "澜江流域示范区", "caption": "全部地点、线路、时间与数值均为虚构演练数据。图为相对位置示意，不用于实际导航或现场调度。", "water": [[426, 0], [460, 85], [430, 145], [396, 194], [420, 264], [508, 320], [514, 390], [479, 468], [532, 550], [527, 600]], "roles": [{"id": "dispatch", "name": "转移调度员", "focus": "按家庭与集合点说明去向、时间窗和无法追加的原因。", "questions": ["哪些家庭还在等候，受什么限制？", "哪个集合点的转移压力最大？"]}, {"id": "services", "name": "社区联络员", "focus": "按社区核对同行家庭，解释场地条件和未安置情况，注意数据为演练。", "questions": ["哪些家庭需要无障碍通行？", "哪些安置点还有床位，为什么还有人等待？"]}, {"id": "audit", "name": "复核员", "focus": "复核床位预留、最高用时、经费与优先级，说明数据来源和局限。", "questions": ["哪户的时间最紧？", "预算还剩多少，哪些地方预留了床位？"]}]}}, "id": "river-relief", "kind": "resource-dispatch", "name": "澜江洪灾跨区转移", "summary": "沿江六个社区需跨区协同，在通行延误、临时停用和场地条件变化时重排转移名单。", "business_rules": "默认整户同行。核对无障碍通行、陪护区、床位、时限和预算，按每位同行成员的需要选址。匹配条件和合并口径以本场景发布的分配规则为准。线路为单程，排放为演练估值。", "business_rules_source": "scene", "model_ids": ["delta-relief"], "data_snapshot": "dataset-84219d4f96282a9d09e2aae6", "revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18", "metric_ids": ["delta-group-n", "delta-lane-n", "delta-people-sum", "delta-beds-sum"], "team_id": "team-delta", "template_id": "delta-relief", "template_revision": "ea4d79814d5f77120742b281d86fcd5ddfd193769841128e839ed6d4b847800e"}, "models": [{"summary": "沿江六个社区需跨区协同，在通行延误、临时停用和场地条件变化时重排转移名单。", "business_rules": "默认整户同行。核对无障碍通行、陪护区、床位、时限和预算，按每位同行成员的需要选址。匹配条件和合并口径以本场景发布的分配规则为准。线路为单程，排放为演练估值。", "id": "delta-relief", "name": "沿江应急转移", "revision": "v1", "objects": [{"id": "source-document", "name": "来源资料", "description": "来源资料", "color": "#335CFF", "fields": [{"name": "reference", "type": "string", "required": true, "label": "演练资料编号"}, {"name": "publisher", "type": "string", "required": false, "label": "发布机构"}, {"name": "origin", "type": "string", "required": true, "label": "资料来源"}, {"name": "detail", "type": "string", "required": false, "label": "资料说明"}]}, {"id": "origin", "name": "集合点", "description": "集合点", "color": "#317BEA", "fields": [{"name": "x", "type": "number", "required": true, "label": "示意图横坐标"}, {"name": "y", "type": "number", "required": true, "label": "示意图纵坐标"}]}, {"id": "hub", "name": "安置点", "description": "安置点", "color": "#049584", "fields": [{"name": "x", "type": "number", "required": true, "label": "示意图横坐标"}, {"name": "y", "type": "number", "required": true, "label": "示意图纵坐标"}, {"name": "beds", "type": "number", "required": true, "label": "可用床位"}, {"name": "night_beds", "type": "number", "required": true, "label": "夜间开放床位"}, {"name": "step_free", "type": "boolean", "required": true, "label": "无障碍通行"}, {"name": "companion", "type": "boolean", "required": true, "label": "陪护区"}]}, {"id": "group", "name": "家庭", "description": "家庭", "color": "#8D6AD9", "fields": [{"name": "reference", "type": "string", "required": true, "label": "家庭登记码"}]}, {"id": "job", "name": "成员", "description": "成员", "color": "#C87B28", "fields": [{"name": "batch", "type": "string", "required": true, "label": "家庭编码"}, {"name": "people", "type": "number", "required": true, "label": "同行人数"}, {"name": "priority", "type": "number", "required": true, "label": "登记优先级"}, {"name": "deadline", "type": "number", "required": true, "label": "最迟抵达（分钟）"}, {"name": "accessible", "type": "boolean", "required": true, "label": "需要无障碍通行"}, {"name": "care", "type": "boolean", "required": true, "label": "需要陪护区"}]}, {"id": "lane", "name": "转运线路", "description": "转运线路", "color": "#3868AC", "fields": [{"name": "minutes", "type": "number", "required": true, "label": "单程耗时（分钟）"}, {"name": "rate", "type": "number", "required": true, "label": "每人费用（元）"}, {"name": "carbon", "type": "number", "required": true, "label": "每人估计排放（kg）"}]}], "links": [{"id": "starts", "name": "出发地", "source": "job", "target": "origin", "cardinality": "N:1"}, {"id": "departs", "name": "线路起点", "source": "lane", "target": "origin", "cardinality": "N:1"}, {"id": "arrives", "name": "线路终点", "source": "lane", "target": "hub", "cardinality": "N:1"}, {"id": "belongs", "name": "归属家庭", "source": "job", "target": "group", "cardinality": "N:1"}, {"id": "based-on", "name": "演练依据", "source": "group", "target": "source-document", "cardinality": "N:1"}]}], "objects": [{"id": "notes", "scene_id": "river-relief", "type": "source-document", "name": "澜江跨区协同桌面演练", "properties": {"detail": "全部地点、线路、时间与数值均为虚构演练数据。图为相对位置示意，不用于实际导航或现场调度。", "origin": "澜江跨区协同桌面演练", "publisher": "场景设计组", "reference": "river-relief/notes"}, "visibility": null}, {"id": "O1", "scene_id": "river-relief", "type": "origin", "name": "新桥社区", "properties": {"x": 130, "y": 124}, "visibility": null}, {"id": "O2", "scene_id": "river-relief", "type": "origin", "name": "柳湾里", "properties": {"x": 292, "y": 244}, "visibility": null}, {"id": "O3", "scene_id": "river-relief", "type": "origin", "name": "南圩村", "properties": {"x": 167, "y": 400}, "visibility": null}, {"id": "O4", "scene_id": "river-relief", "type": "origin", "name": "陶家埠", "properties": {"x": 365, "y": 487}, "visibility": null}, {"id": "O5", "scene_id": "river-relief", "type": "origin", "name": "滨江坊", "properties": {"x": 556, "y": 205}, "visibility": null}, {"id": "O6", "scene_id": "river-relief", "type": "origin", "name": "青洲村", "properties": {"x": 632, "y": 402}, "visibility": null}, {"id": "H1", "scene_id": "river-relief", "type": "hub", "name": "北岭中学", "properties": {"beds": 10, "companion": false, "night_beds": 7, "step_free": true, "x": 298, "y": 83}, "visibility": null}, {"id": "H2", "scene_id": "river-relief", "type": "hub", "name": "西城会堂", "properties": {"beds": 10, "companion": true, "night_beds": 7, "step_free": false, "x": 84, "y": 268}, "visibility": null}, {"id": "H3", "scene_id": "river-relief", "type": "hub", "name": "高新体育馆", "properties": {"beds": 11, "companion": true, "night_beds": 8, "step_free": true, "x": 662, "y": 93}, "visibility": null}, {"id": "H4", "scene_id": "river-relief", "type": "hub", "name": "东湖书院", "properties": {"beds": 8, "companion": false, "night_beds": 5, "step_free": false, "x": 814, "y": 275}, "visibility": null}, {"id": "H5", "scene_id": "river-relief", "type": "hub", "name": "江南中心", "properties": {"beds": 9, "companion": true, "night_beds": 8, "step_free": true, "x": 759, "y": 500}, "visibility": null}, {"id": "L11", "scene_id": "river-relief", "type": "lane", "name": "新桥社区 → 北岭中学", "properties": {"carbon": 2, "minutes": 25, "rate": 14}, "visibility": null}, {"id": "L12", "scene_id": "river-relief", "type": "lane", "name": "新桥社区 → 西城会堂", "properties": {"carbon": 6, "minutes": 28, "rate": 27}, "visibility": null}, {"id": "L13", "scene_id": "river-relief", "type": "lane", "name": "新桥社区 → 高新体育馆", "properties": {"carbon": 6, "minutes": 71, "rate": 38}, "visibility": null}, {"id": "L14", "scene_id": "river-relief", "type": "lane", "name": "新桥社区 → 东湖书院", "properties": {"carbon": 12, "minutes": 79, "rate": 41}, "visibility": null}, {"id": "L21", "scene_id": "river-relief", "type": "lane", "name": "柳湾里 → 北岭中学", "properties": {"carbon": 5, "minutes": 26, "rate": 21}, "visibility": null}, {"id": "L22", "scene_id": "river-relief", "type": "lane", "name": "柳湾里 → 西城会堂", "properties": {"carbon": 3, "minutes": 36, "rate": 20}, "visibility": null}, {"id": "L23", "scene_id": "river-relief", "type": "lane", "name": "柳湾里 → 高新体育馆", "properties": {"carbon": 8, "minutes": 60, "rate": 24}, "visibility": null}, {"id": "L24", "scene_id": "river-relief", "type": "lane", "name": "柳湾里 → 东湖书院", "properties": {"carbon": 6, "minutes": 63, "rate": 41}, "visibility": null}, {"id": "L25", "scene_id": "river-relief", "type": "lane", "name": "柳湾里 → 江南中心", "properties": {"carbon": 10, "minutes": 69, "rate": 39}, "visibility": null}, {"id": "L31", "scene_id": "river-relief", "type": "lane", "name": "南圩村 → 北岭中学", "properties": {"carbon": 10, "minutes": 46, "rate": 35}, "visibility": null}, {"id": "L32", "scene_id": "river-relief", "type": "lane", "name": "南圩村 → 西城会堂", "properties": {"carbon": 5, "minutes": 33, "rate": 25}, "visibility": null}, {"id": "L33", "scene_id": "river-relief", "type": "lane", "name": "南圩村 → 高新体育馆", "properties": {"carbon": 6, "minutes": 66, "rate": 38}, "visibility": null}, {"id": "L35", "scene_id": "river-relief", "type": "lane", "name": "南圩村 → 江南中心", "properties": {"carbon": 7, "minutes": 78, "rate": 32}, "visibility": null}, {"id": "L41", "scene_id": "river-relief", "type": "lane", "name": "陶家埠 → 北岭中学", "properties": {"carbon": 6, "minutes": 55, "rate": 28}, "visibility": null}, {"id": "L42", "scene_id": "river-relief", "type": "lane", "name": "陶家埠 → 西城会堂", "properties": {"carbon": 10, "minutes": 55, "rate": 23}, "visibility": null}, {"id": "L43", "scene_id": "river-relief", "type": "lane", "name": "陶家埠 → 高新体育馆", "properties": {"carbon": 8, "minutes": 59, "rate": 41}, "visibility": null}, {"id": "L44", "scene_id": "river-relief", "type": "lane", "name": "陶家埠 → 东湖书院", "properties": {"carbon": 5, "minutes": 65, "rate": 38}, "visibility": null}, {"id": "L45", "scene_id": "river-relief", "type": "lane", "name": "陶家埠 → 江南中心", "properties": {"carbon": 8, "minutes": 59, "rate": 32}, "visibility": null}, {"id": "L51", "scene_id": "river-relief", "type": "lane", "name": "滨江坊 → 北岭中学", "properties": {"carbon": 8, "minutes": 45, "rate": 31}, "visibility": null}, {"id": "L52", "scene_id": "river-relief", "type": "lane", "name": "滨江坊 → 西城会堂", "properties": {"carbon": 7, "minutes": 69, "rate": 35}, "visibility": null}, {"id": "L53", "scene_id": "river-relief", "type": "lane", "name": "滨江坊 → 高新体育馆", "properties": {"carbon": 8, "minutes": 27, "rate": 20}, "visibility": null}, {"id": "L54", "scene_id": "river-relief", "type": "lane", "name": "滨江坊 → 东湖书院", "properties": {"carbon": 6, "minutes": 44, "rate": 21}, "visibility": null}, {"id": "L55", "scene_id": "river-relief", "type": "lane", "name": "滨江坊 → 江南中心", "properties": {"carbon": 4, "minutes": 44, "rate": 21}, "visibility": null}, {"id": "L62", "scene_id": "river-relief", "type": "lane", "name": "青洲村 → 西城会堂", "properties": {"carbon": 11, "minutes": 65, "rate": 29}, "visibility": null}, {"id": "L63", "scene_id": "river-relief", "type": "lane", "name": "青洲村 → 高新体育馆", "properties": {"carbon": 6, "minutes": 45, "rate": 32}, "visibility": null}, {"id": "L64", "scene_id": "river-relief", "type": "lane", "name": "青洲村 → 东湖书院", "properties": {"carbon": 9, "minutes": 41, "rate": 26}, "visibility": null}, {"id": "L65", "scene_id": "river-relief", "type": "lane", "name": "青洲村 → 江南中心", "properties": {"carbon": 5, "minutes": 26, "rate": 21}, "visibility": null}, {"id": "F01", "scene_id": "river-relief", "type": "group", "name": "新桥社区 F01", "properties": {"reference": "F01"}, "visibility": null}, {"id": "J01_1", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F01 成员1", "properties": {"accessible": true, "batch": "F01", "care": false, "deadline": 61, "people": 1, "priority": 5}, "visibility": null}, {"id": "J01_2", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F01 成员2", "properties": {"accessible": false, "batch": "F01", "care": false, "deadline": 61, "people": 1, "priority": 5}, "visibility": null}, {"id": "J01_3", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F01 成员3", "properties": {"accessible": false, "batch": "F01", "care": false, "deadline": 61, "people": 1, "priority": 5}, "visibility": null}, {"id": "J01_4", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F01 成员4", "properties": {"accessible": false, "batch": "F01", "care": false, "deadline": 61, "people": 1, "priority": 5}, "visibility": null}, {"id": "F02", "scene_id": "river-relief", "type": "group", "name": "新桥社区 F02", "properties": {"reference": "F02"}, "visibility": null}, {"id": "J02_1", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F02 成员1", "properties": {"accessible": false, "batch": "F02", "care": false, "deadline": 56, "people": 1, "priority": 2}, "visibility": null}, {"id": "J02_2", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F02 成员2", "properties": {"accessible": false, "batch": "F02", "care": false, "deadline": 56, "people": 1, "priority": 2}, "visibility": null}, {"id": "J02_3", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F02 成员3", "properties": {"accessible": false, "batch": "F02", "care": false, "deadline": 56, "people": 1, "priority": 2}, "visibility": null}, {"id": "F03", "scene_id": "river-relief", "type": "group", "name": "新桥社区 F03", "properties": {"reference": "F03"}, "visibility": null}, {"id": "J03_1", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F03 成员1", "properties": {"accessible": false, "batch": "F03", "care": false, "deadline": 76, "people": 1, "priority": 3}, "visibility": null}, {"id": "J03_2", "scene_id": "river-relief", "type": "job", "name": "新桥社区 F03 成员2", "properties": {"accessible": false, "batch": "F03", "care": true, "deadline": 76, "people": 1, "priority": 3}, "visibility": null}, {"id": "F04", "scene_id": "river-relief", "type": "group", "name": "柳湾里 F04", "properties": {"reference": "F04"}, "visibility": null}, {"id": "J04_1", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F04 成员1", "properties": {"accessible": true, "batch": "F04", "care": false, "deadline": 58, "people": 1, "priority": 4}, "visibility": null}, {"id": "J04_2", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F04 成员2", "properties": {"accessible": false, "batch": "F04", "care": false, "deadline": 58, "people": 1, "priority": 4}, "visibility": null}, {"id": "J04_3", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F04 成员3", "properties": {"accessible": false, "batch": "F04", "care": false, "deadline": 58, "people": 1, "priority": 4}, "visibility": null}, {"id": "F05", "scene_id": "river-relief", "type": "group", "name": "柳湾里 F05", "properties": {"reference": "F05"}, "visibility": null}, {"id": "J05_1", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F05 成员1", "properties": {"accessible": false, "batch": "F05", "care": false, "deadline": 70, "people": 1, "priority": 3}, "visibility": null}, {"id": "J05_2", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F05 成员2", "properties": {"accessible": false, "batch": "F05", "care": false, "deadline": 70, "people": 1, "priority": 3}, "visibility": null}, {"id": "J05_3", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F05 成员3", "properties": {"accessible": false, "batch": "F05", "care": false, "deadline": 70, "people": 1, "priority": 3}, "visibility": null}, {"id": "J05_4", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F05 成员4", "properties": {"accessible": false, "batch": "F05", "care": false, "deadline": 70, "people": 1, "priority": 3}, "visibility": null}, {"id": "F06", "scene_id": "river-relief", "type": "group", "name": "柳湾里 F06", "properties": {"reference": "F06"}, "visibility": null}, {"id": "J06_1", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F06 成员1", "properties": {"accessible": false, "batch": "F06", "care": false, "deadline": 66, "people": 1, "priority": 1}, "visibility": null}, {"id": "J06_2", "scene_id": "river-relief", "type": "job", "name": "柳湾里 F06 成员2", "properties": {"accessible": false, "batch": "F06", "care": false, "deadline": 66, "people": 1, "priority": 1}, "visibility": null}, {"id": "F07", "scene_id": "river-relief", "type": "group", "name": "南圩村 F07", "properties": {"reference": "F07"}, "visibility": null}, {"id": "J07_1", "scene_id": "river-relief", "type": "job", "name": "南圩村 F07 成员1", "properties": {"accessible": true, "batch": "F07", "care": false, "deadline": 71, "people": 1, "priority": 4}, "visibility": null}, {"id": "J07_2", "scene_id": "river-relief", "type": "job", "name": "南圩村 F07 成员2", "properties": {"accessible": false, "batch": "F07", "care": false, "deadline": 71, "people": 1, "priority": 4}, "visibility": null}, {"id": "J07_3", "scene_id": "river-relief", "type": "job", "name": "南圩村 F07 成员3", "properties": {"accessible": false, "batch": "F07", "care": true, "deadline": 71, "people": 1, "priority": 4}, "visibility": null}, {"id": "F08", "scene_id": "river-relief", "type": "group", "name": "南圩村 F08", "properties": {"reference": "F08"}, "visibility": null}, {"id": "J08_1", "scene_id": "river-relief", "type": "job", "name": "南圩村 F08 成员1", "properties": {"accessible": false, "batch": "F08", "care": false, "deadline": 70, "people": 1, "priority": 2}, "visibility": null}, {"id": "J08_2", "scene_id": "river-relief", "type": "job", "name": "南圩村 F08 成员2", "properties": {"accessible": false, "batch": "F08", "care": false, "deadline": 70, "people": 1, "priority": 2}, "visibility": null}, {"id": "F09", "scene_id": "river-relief", "type": "group", "name": "南圩村 F09", "properties": {"reference": "F09"}, "visibility": null}, {"id": "J09_1", "scene_id": "river-relief", "type": "job", "name": "南圩村 F09 成员1", "properties": {"accessible": false, "batch": "F09", "care": false, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "J09_2", "scene_id": "river-relief", "type": "job", "name": "南圩村 F09 成员2", "properties": {"accessible": false, "batch": "F09", "care": false, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "J09_3", "scene_id": "river-relief", "type": "job", "name": "南圩村 F09 成员3", "properties": {"accessible": false, "batch": "F09", "care": false, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "J09_4", "scene_id": "river-relief", "type": "job", "name": "南圩村 F09 成员4", "properties": {"accessible": false, "batch": "F09", "care": true, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "F10", "scene_id": "river-relief", "type": "group", "name": "陶家埠 F10", "properties": {"reference": "F10"}, "visibility": null}, {"id": "J10_1", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F10 成员1", "properties": {"accessible": true, "batch": "F10", "care": false, "deadline": 60, "people": 1, "priority": 5}, "visibility": null}, {"id": "J10_2", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F10 成员2", "properties": {"accessible": false, "batch": "F10", "care": false, "deadline": 60, "people": 1, "priority": 5}, "visibility": null}, {"id": "J10_3", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F10 成员3", "properties": {"accessible": false, "batch": "F10", "care": true, "deadline": 60, "people": 1, "priority": 5}, "visibility": null}, {"id": "F11", "scene_id": "river-relief", "type": "group", "name": "陶家埠 F11", "properties": {"reference": "F11"}, "visibility": null}, {"id": "J11_1", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F11 成员1", "properties": {"accessible": false, "batch": "F11", "care": false, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "J11_2", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F11 成员2", "properties": {"accessible": false, "batch": "F11", "care": false, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "J11_3", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F11 成员3", "properties": {"accessible": false, "batch": "F11", "care": false, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "J11_4", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F11 成员4", "properties": {"accessible": false, "batch": "F11", "care": false, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "F12", "scene_id": "river-relief", "type": "group", "name": "陶家埠 F12", "properties": {"reference": "F12"}, "visibility": null}, {"id": "J12_1", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F12 成员1", "properties": {"accessible": false, "batch": "F12", "care": false, "deadline": 68, "people": 1, "priority": 1}, "visibility": null}, {"id": "J12_2", "scene_id": "river-relief", "type": "job", "name": "陶家埠 F12 成员2", "properties": {"accessible": false, "batch": "F12", "care": false, "deadline": 68, "people": 1, "priority": 1}, "visibility": null}, {"id": "F13", "scene_id": "river-relief", "type": "group", "name": "滨江坊 F13", "properties": {"reference": "F13"}, "visibility": null}, {"id": "J13_1", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F13 成员1", "properties": {"accessible": true, "batch": "F13", "care": false, "deadline": 56, "people": 1, "priority": 4}, "visibility": null}, {"id": "J13_2", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F13 成员2", "properties": {"accessible": false, "batch": "F13", "care": false, "deadline": 56, "people": 1, "priority": 4}, "visibility": null}, {"id": "F14", "scene_id": "river-relief", "type": "group", "name": "滨江坊 F14", "properties": {"reference": "F14"}, "visibility": null}, {"id": "J14_1", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F14 成员1", "properties": {"accessible": false, "batch": "F14", "care": false, "deadline": 60, "people": 1, "priority": 2}, "visibility": null}, {"id": "J14_2", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F14 成员2", "properties": {"accessible": false, "batch": "F14", "care": false, "deadline": 60, "people": 1, "priority": 2}, "visibility": null}, {"id": "J14_3", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F14 成员3", "properties": {"accessible": false, "batch": "F14", "care": true, "deadline": 60, "people": 1, "priority": 2}, "visibility": null}, {"id": "F15", "scene_id": "river-relief", "type": "group", "name": "滨江坊 F15", "properties": {"reference": "F15"}, "visibility": null}, {"id": "J15_1", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F15 成员1", "properties": {"accessible": false, "batch": "F15", "care": false, "deadline": 62, "people": 1, "priority": 4}, "visibility": null}, {"id": "J15_2", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F15 成员2", "properties": {"accessible": false, "batch": "F15", "care": false, "deadline": 62, "people": 1, "priority": 4}, "visibility": null}, {"id": "J15_3", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F15 成员3", "properties": {"accessible": false, "batch": "F15", "care": false, "deadline": 62, "people": 1, "priority": 4}, "visibility": null}, {"id": "J15_4", "scene_id": "river-relief", "type": "job", "name": "滨江坊 F15 成员4", "properties": {"accessible": false, "batch": "F15", "care": false, "deadline": 62, "people": 1, "priority": 4}, "visibility": null}, {"id": "F16", "scene_id": "river-relief", "type": "group", "name": "青洲村 F16", "properties": {"reference": "F16"}, "visibility": null}, {"id": "J16_1", "scene_id": "river-relief", "type": "job", "name": "青洲村 F16 成员1", "properties": {"accessible": true, "batch": "F16", "care": false, "deadline": 58, "people": 1, "priority": 5}, "visibility": null}, {"id": "J16_2", "scene_id": "river-relief", "type": "job", "name": "青洲村 F16 成员2", "properties": {"accessible": false, "batch": "F16", "care": false, "deadline": 58, "people": 1, "priority": 5}, "visibility": null}, {"id": "J16_3", "scene_id": "river-relief", "type": "job", "name": "青洲村 F16 成员3", "properties": {"accessible": false, "batch": "F16", "care": true, "deadline": 58, "people": 1, "priority": 5}, "visibility": null}, {"id": "F17", "scene_id": "river-relief", "type": "group", "name": "青洲村 F17", "properties": {"reference": "F17"}, "visibility": null}, {"id": "J17_1", "scene_id": "river-relief", "type": "job", "name": "青洲村 F17 成员1", "properties": {"accessible": false, "batch": "F17", "care": false, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "J17_2", "scene_id": "river-relief", "type": "job", "name": "青洲村 F17 成员2", "properties": {"accessible": false, "batch": "F17", "care": true, "deadline": 64, "people": 1, "priority": 3}, "visibility": null}, {"id": "F18", "scene_id": "river-relief", "type": "group", "name": "青洲村 F18", "properties": {"reference": "F18"}, "visibility": null}, {"id": "J18_1", "scene_id": "river-relief", "type": "job", "name": "青洲村 F18 成员1", "properties": {"accessible": false, "batch": "F18", "care": false, "deadline": 67, "people": 1, "priority": 2}, "visibility": null}, {"id": "J18_2", "scene_id": "river-relief", "type": "job", "name": "青洲村 F18 成员2", "properties": {"accessible": false, "batch": "F18", "care": false, "deadline": 67, "people": 1, "priority": 2}, "visibility": null}, {"id": "J18_3", "scene_id": "river-relief", "type": "job", "name": "青洲村 F18 成员3", "properties": {"accessible": false, "batch": "F18", "care": false, "deadline": 67, "people": 1, "priority": 2}, "visibility": null}], "links": [{"id": "link-1", "scene_id": "river-relief", "type": "departs", "source": "L11", "target": "O1"}, {"id": "link-2", "scene_id": "river-relief", "type": "arrives", "source": "L11", "target": "H1"}, {"id": "link-3", "scene_id": "river-relief", "type": "departs", "source": "L12", "target": "O1"}, {"id": "link-4", "scene_id": "river-relief", "type": "arrives", "source": "L12", "target": "H2"}, {"id": "link-5", "scene_id": "river-relief", "type": "departs", "source": "L13", "target": "O1"}, {"id": "link-6", "scene_id": "river-relief", "type": "arrives", "source": "L13", "target": "H3"}, {"id": "link-7", "scene_id": "river-relief", "type": "departs", "source": "L14", "target": "O1"}, {"id": "link-8", "scene_id": "river-relief", "type": "arrives", "source": "L14", "target": "H4"}, {"id": "link-9", "scene_id": "river-relief", "type": "departs", "source": "L21", "target": "O2"}, {"id": "link-10", "scene_id": "river-relief", "type": "arrives", "source": "L21", "target": "H1"}, {"id": "link-11", "scene_id": "river-relief", "type": "departs", "source": "L22", "target": "O2"}, {"id": "link-12", "scene_id": "river-relief", "type": "arrives", "source": "L22", "target": "H2"}, {"id": "link-13", "scene_id": "river-relief", "type": "departs", "source": "L23", "target": "O2"}, {"id": "link-14", "scene_id": "river-relief", "type": "arrives", "source": "L23", "target": "H3"}, {"id": "link-15", "scene_id": "river-relief", "type": "departs", "source": "L24", "target": "O2"}, {"id": "link-16", "scene_id": "river-relief", "type": "arrives", "source": "L24", "target": "H4"}, {"id": "link-17", "scene_id": "river-relief", "type": "departs", "source": "L25", "target": "O2"}, {"id": "link-18", "scene_id": "river-relief", "type": "arrives", "source": "L25", "target": "H5"}, {"id": "link-19", "scene_id": "river-relief", "type": "departs", "source": "L31", "target": "O3"}, {"id": "link-20", "scene_id": "river-relief", "type": "arrives", "source": "L31", "target": "H1"}, {"id": "link-21", "scene_id": "river-relief", "type": "departs", "source": "L32", "target": "O3"}, {"id": "link-22", "scene_id": "river-relief", "type": "arrives", "source": "L32", "target": "H2"}, {"id": "link-23", "scene_id": "river-relief", "type": "departs", "source": "L33", "target": "O3"}, {"id": "link-24", "scene_id": "river-relief", "type": "arrives", "source": "L33", "target": "H3"}, {"id": "link-25", "scene_id": "river-relief", "type": "departs", "source": "L35", "target": "O3"}, {"id": "link-26", "scene_id": "river-relief", "type": "arrives", "source": "L35", "target": "H5"}, {"id": "link-27", "scene_id": "river-relief", "type": "departs", "source": "L41", "target": "O4"}, {"id": "link-28", "scene_id": "river-relief", "type": "arrives", "source": "L41", "target": "H1"}, {"id": "link-29", "scene_id": "river-relief", "type": "departs", "source": "L42", "target": "O4"}, {"id": "link-30", "scene_id": "river-relief", "type": "arrives", "source": "L42", "target": "H2"}, {"id": "link-31", "scene_id": "river-relief", "type": "departs", "source": "L43", "target": "O4"}, {"id": "link-32", "scene_id": "river-relief", "type": "arrives", "source": "L43", "target": "H3"}, {"id": "link-33", "scene_id": "river-relief", "type": "departs", "source": "L44", "target": "O4"}, {"id": "link-34", "scene_id": "river-relief", "type": "arrives", "source": "L44", "target": "H4"}, {"id": "link-35", "scene_id": "river-relief", "type": "departs", "source": "L45", "target": "O4"}, {"id": "link-36", "scene_id": "river-relief", "type": "arrives", "source": "L45", "target": "H5"}, {"id": "link-37", "scene_id": "river-relief", "type": "departs", "source": "L51", "target": "O5"}, {"id": "link-38", "scene_id": "river-relief", "type": "arrives", "source": "L51", "target": "H1"}, {"id": "link-39", "scene_id": "river-relief", "type": "departs", "source": "L52", "target": "O5"}, {"id": "link-40", "scene_id": "river-relief", "type": "arrives", "source": "L52", "target": "H2"}, {"id": "link-41", "scene_id": "river-relief", "type": "departs", "source": "L53", "target": "O5"}, {"id": "link-42", "scene_id": "river-relief", "type": "arrives", "source": "L53", "target": "H3"}, {"id": "link-43", "scene_id": "river-relief", "type": "departs", "source": "L54", "target": "O5"}, {"id": "link-44", "scene_id": "river-relief", "type": "arrives", "source": "L54", "target": "H4"}, {"id": "link-45", "scene_id": "river-relief", "type": "departs", "source": "L55", "target": "O5"}, {"id": "link-46", "scene_id": "river-relief", "type": "arrives", "source": "L55", "target": "H5"}, {"id": "link-47", "scene_id": "river-relief", "type": "departs", "source": "L62", "target": "O6"}, {"id": "link-48", "scene_id": "river-relief", "type": "arrives", "source": "L62", "target": "H2"}, {"id": "link-49", "scene_id": "river-relief", "type": "departs", "source": "L63", "target": "O6"}, {"id": "link-50", "scene_id": "river-relief", "type": "arrives", "source": "L63", "target": "H3"}, {"id": "link-51", "scene_id": "river-relief", "type": "departs", "source": "L64", "target": "O6"}, {"id": "link-52", "scene_id": "river-relief", "type": "arrives", "source": "L64", "target": "H4"}, {"id": "link-53", "scene_id": "river-relief", "type": "departs", "source": "L65", "target": "O6"}, {"id": "link-54", "scene_id": "river-relief", "type": "arrives", "source": "L65", "target": "H5"}, {"id": "link-55", "scene_id": "river-relief", "type": "based-on", "source": "F01", "target": "notes"}, {"id": "link-56", "scene_id": "river-relief", "type": "starts", "source": "J01_1", "target": "O1"}, {"id": "link-57", "scene_id": "river-relief", "type": "belongs", "source": "J01_1", "target": "F01"}, {"id": "link-58", "scene_id": "river-relief", "type": "starts", "source": "J01_2", "target": "O1"}, {"id": "link-59", "scene_id": "river-relief", "type": "belongs", "source": "J01_2", "target": "F01"}, {"id": "link-60", "scene_id": "river-relief", "type": "starts", "source": "J01_3", "target": "O1"}, {"id": "link-61", "scene_id": "river-relief", "type": "belongs", "source": "J01_3", "target": "F01"}, {"id": "link-62", "scene_id": "river-relief", "type": "starts", "source": "J01_4", "target": "O1"}, {"id": "link-63", "scene_id": "river-relief", "type": "belongs", "source": "J01_4", "target": "F01"}, {"id": "link-64", "scene_id": "river-relief", "type": "based-on", "source": "F02", "target": "notes"}, {"id": "link-65", "scene_id": "river-relief", "type": "starts", "source": "J02_1", "target": "O1"}, {"id": "link-66", "scene_id": "river-relief", "type": "belongs", "source": "J02_1", "target": "F02"}, {"id": "link-67", "scene_id": "river-relief", "type": "starts", "source": "J02_2", "target": "O1"}, {"id": "link-68", "scene_id": "river-relief", "type": "belongs", "source": "J02_2", "target": "F02"}, {"id": "link-69", "scene_id": "river-relief", "type": "starts", "source": "J02_3", "target": "O1"}, {"id": "link-70", "scene_id": "river-relief", "type": "belongs", "source": "J02_3", "target": "F02"}, {"id": "link-71", "scene_id": "river-relief", "type": "based-on", "source": "F03", "target": "notes"}, {"id": "link-72", "scene_id": "river-relief", "type": "starts", "source": "J03_1", "target": "O1"}, {"id": "link-73", "scene_id": "river-relief", "type": "belongs", "source": "J03_1", "target": "F03"}, {"id": "link-74", "scene_id": "river-relief", "type": "starts", "source": "J03_2", "target": "O1"}, {"id": "link-75", "scene_id": "river-relief", "type": "belongs", "source": "J03_2", "target": "F03"}, {"id": "link-76", "scene_id": "river-relief", "type": "based-on", "source": "F04", "target": "notes"}, {"id": "link-77", "scene_id": "river-relief", "type": "starts", "source": "J04_1", "target": "O2"}, {"id": "link-78", "scene_id": "river-relief", "type": "belongs", "source": "J04_1", "target": "F04"}, {"id": "link-79", "scene_id": "river-relief", "type": "starts", "source": "J04_2", "target": "O2"}, {"id": "link-80", "scene_id": "river-relief", "type": "belongs", "source": "J04_2", "target": "F04"}, {"id": "link-81", "scene_id": "river-relief", "type": "starts", "source": "J04_3", "target": "O2"}, {"id": "link-82", "scene_id": "river-relief", "type": "belongs", "source": "J04_3", "target": "F04"}, {"id": "link-83", "scene_id": "river-relief", "type": "based-on", "source": "F05", "target": "notes"}, {"id": "link-84", "scene_id": "river-relief", "type": "starts", "source": "J05_1", "target": "O2"}, {"id": "link-85", "scene_id": "river-relief", "type": "belongs", "source": "J05_1", "target": "F05"}, {"id": "link-86", "scene_id": "river-relief", "type": "starts", "source": "J05_2", "target": "O2"}, {"id": "link-87", "scene_id": "river-relief", "type": "belongs", "source": "J05_2", "target": "F05"}, {"id": "link-88", "scene_id": "river-relief", "type": "starts", "source": "J05_3", "target": "O2"}, {"id": "link-89", "scene_id": "river-relief", "type": "belongs", "source": "J05_3", "target": "F05"}, {"id": "link-90", "scene_id": "river-relief", "type": "starts", "source": "J05_4", "target": "O2"}, {"id": "link-91", "scene_id": "river-relief", "type": "belongs", "source": "J05_4", "target": "F05"}, {"id": "link-92", "scene_id": "river-relief", "type": "based-on", "source": "F06", "target": "notes"}, {"id": "link-93", "scene_id": "river-relief", "type": "starts", "source": "J06_1", "target": "O2"}, {"id": "link-94", "scene_id": "river-relief", "type": "belongs", "source": "J06_1", "target": "F06"}, {"id": "link-95", "scene_id": "river-relief", "type": "starts", "source": "J06_2", "target": "O2"}, {"id": "link-96", "scene_id": "river-relief", "type": "belongs", "source": "J06_2", "target": "F06"}, {"id": "link-97", "scene_id": "river-relief", "type": "based-on", "source": "F07", "target": "notes"}, {"id": "link-98", "scene_id": "river-relief", "type": "starts", "source": "J07_1", "target": "O3"}, {"id": "link-99", "scene_id": "river-relief", "type": "belongs", "source": "J07_1", "target": "F07"}, {"id": "link-100", "scene_id": "river-relief", "type": "starts", "source": "J07_2", "target": "O3"}, {"id": "link-101", "scene_id": "river-relief", "type": "belongs", "source": "J07_2", "target": "F07"}, {"id": "link-102", "scene_id": "river-relief", "type": "starts", "source": "J07_3", "target": "O3"}, {"id": "link-103", "scene_id": "river-relief", "type": "belongs", "source": "J07_3", "target": "F07"}, {"id": "link-104", "scene_id": "river-relief", "type": "based-on", "source": "F08", "target": "notes"}, {"id": "link-105", "scene_id": "river-relief", "type": "starts", "source": "J08_1", "target": "O3"}, {"id": "link-106", "scene_id": "river-relief", "type": "belongs", "source": "J08_1", "target": "F08"}, {"id": "link-107", "scene_id": "river-relief", "type": "starts", "source": "J08_2", "target": "O3"}, {"id": "link-108", "scene_id": "river-relief", "type": "belongs", "source": "J08_2", "target": "F08"}, {"id": "link-109", "scene_id": "river-relief", "type": "based-on", "source": "F09", "target": "notes"}, {"id": "link-110", "scene_id": "river-relief", "type": "starts", "source": "J09_1", "target": "O3"}, {"id": "link-111", "scene_id": "river-relief", "type": "belongs", "source": "J09_1", "target": "F09"}, {"id": "link-112", "scene_id": "river-relief", "type": "starts", "source": "J09_2", "target": "O3"}, {"id": "link-113", "scene_id": "river-relief", "type": "belongs", "source": "J09_2", "target": "F09"}, {"id": "link-114", "scene_id": "river-relief", "type": "starts", "source": "J09_3", "target": "O3"}, {"id": "link-115", "scene_id": "river-relief", "type": "belongs", "source": "J09_3", "target": "F09"}, {"id": "link-116", "scene_id": "river-relief", "type": "starts", "source": "J09_4", "target": "O3"}, {"id": "link-117", "scene_id": "river-relief", "type": "belongs", "source": "J09_4", "target": "F09"}, {"id": "link-118", "scene_id": "river-relief", "type": "based-on", "source": "F10", "target": "notes"}, {"id": "link-119", "scene_id": "river-relief", "type": "starts", "source": "J10_1", "target": "O4"}, {"id": "link-120", "scene_id": "river-relief", "type": "belongs", "source": "J10_1", "target": "F10"}, {"id": "link-121", "scene_id": "river-relief", "type": "starts", "source": "J10_2", "target": "O4"}, {"id": "link-122", "scene_id": "river-relief", "type": "belongs", "source": "J10_2", "target": "F10"}, {"id": "link-123", "scene_id": "river-relief", "type": "starts", "source": "J10_3", "target": "O4"}, {"id": "link-124", "scene_id": "river-relief", "type": "belongs", "source": "J10_3", "target": "F10"}, {"id": "link-125", "scene_id": "river-relief", "type": "based-on", "source": "F11", "target": "notes"}, {"id": "link-126", "scene_id": "river-relief", "type": "starts", "source": "J11_1", "target": "O4"}, {"id": "link-127", "scene_id": "river-relief", "type": "belongs", "source": "J11_1", "target": "F11"}, {"id": "link-128", "scene_id": "river-relief", "type": "starts", "source": "J11_2", "target": "O4"}, {"id": "link-129", "scene_id": "river-relief", "type": "belongs", "source": "J11_2", "target": "F11"}, {"id": "link-130", "scene_id": "river-relief", "type": "starts", "source": "J11_3", "target": "O4"}, {"id": "link-131", "scene_id": "river-relief", "type": "belongs", "source": "J11_3", "target": "F11"}, {"id": "link-132", "scene_id": "river-relief", "type": "starts", "source": "J11_4", "target": "O4"}, {"id": "link-133", "scene_id": "river-relief", "type": "belongs", "source": "J11_4", "target": "F11"}, {"id": "link-134", "scene_id": "river-relief", "type": "based-on", "source": "F12", "target": "notes"}, {"id": "link-135", "scene_id": "river-relief", "type": "starts", "source": "J12_1", "target": "O4"}, {"id": "link-136", "scene_id": "river-relief", "type": "belongs", "source": "J12_1", "target": "F12"}, {"id": "link-137", "scene_id": "river-relief", "type": "starts", "source": "J12_2", "target": "O4"}, {"id": "link-138", "scene_id": "river-relief", "type": "belongs", "source": "J12_2", "target": "F12"}, {"id": "link-139", "scene_id": "river-relief", "type": "based-on", "source": "F13", "target": "notes"}, {"id": "link-140", "scene_id": "river-relief", "type": "starts", "source": "J13_1", "target": "O5"}, {"id": "link-141", "scene_id": "river-relief", "type": "belongs", "source": "J13_1", "target": "F13"}, {"id": "link-142", "scene_id": "river-relief", "type": "starts", "source": "J13_2", "target": "O5"}, {"id": "link-143", "scene_id": "river-relief", "type": "belongs", "source": "J13_2", "target": "F13"}, {"id": "link-144", "scene_id": "river-relief", "type": "based-on", "source": "F14", "target": "notes"}, {"id": "link-145", "scene_id": "river-relief", "type": "starts", "source": "J14_1", "target": "O5"}, {"id": "link-146", "scene_id": "river-relief", "type": "belongs", "source": "J14_1", "target": "F14"}, {"id": "link-147", "scene_id": "river-relief", "type": "starts", "source": "J14_2", "target": "O5"}, {"id": "link-148", "scene_id": "river-relief", "type": "belongs", "source": "J14_2", "target": "F14"}, {"id": "link-149", "scene_id": "river-relief", "type": "starts", "source": "J14_3", "target": "O5"}, {"id": "link-150", "scene_id": "river-relief", "type": "belongs", "source": "J14_3", "target": "F14"}, {"id": "link-151", "scene_id": "river-relief", "type": "based-on", "source": "F15", "target": "notes"}, {"id": "link-152", "scene_id": "river-relief", "type": "starts", "source": "J15_1", "target": "O5"}, {"id": "link-153", "scene_id": "river-relief", "type": "belongs", "source": "J15_1", "target": "F15"}, {"id": "link-154", "scene_id": "river-relief", "type": "starts", "source": "J15_2", "target": "O5"}, {"id": "link-155", "scene_id": "river-relief", "type": "belongs", "source": "J15_2", "target": "F15"}, {"id": "link-156", "scene_id": "river-relief", "type": "starts", "source": "J15_3", "target": "O5"}, {"id": "link-157", "scene_id": "river-relief", "type": "belongs", "source": "J15_3", "target": "F15"}, {"id": "link-158", "scene_id": "river-relief", "type": "starts", "source": "J15_4", "target": "O5"}, {"id": "link-159", "scene_id": "river-relief", "type": "belongs", "source": "J15_4", "target": "F15"}, {"id": "link-160", "scene_id": "river-relief", "type": "based-on", "source": "F16", "target": "notes"}, {"id": "link-161", "scene_id": "river-relief", "type": "starts", "source": "J16_1", "target": "O6"}, {"id": "link-162", "scene_id": "river-relief", "type": "belongs", "source": "J16_1", "target": "F16"}, {"id": "link-163", "scene_id": "river-relief", "type": "starts", "source": "J16_2", "target": "O6"}, {"id": "link-164", "scene_id": "river-relief", "type": "belongs", "source": "J16_2", "target": "F16"}, {"id": "link-165", "scene_id": "river-relief", "type": "starts", "source": "J16_3", "target": "O6"}, {"id": "link-166", "scene_id": "river-relief", "type": "belongs", "source": "J16_3", "target": "F16"}, {"id": "link-167", "scene_id": "river-relief", "type": "based-on", "source": "F17", "target": "notes"}, {"id": "link-168", "scene_id": "river-relief", "type": "starts", "source": "J17_1", "target": "O6"}, {"id": "link-169", "scene_id": "river-relief", "type": "belongs", "source": "J17_1", "target": "F17"}, {"id": "link-170", "scene_id": "river-relief", "type": "starts", "source": "J17_2", "target": "O6"}, {"id": "link-171", "scene_id": "river-relief", "type": "belongs", "source": "J17_2", "target": "F17"}, {"id": "link-172", "scene_id": "river-relief", "type": "based-on", "source": "F18", "target": "notes"}, {"id": "link-173", "scene_id": "river-relief", "type": "starts", "source": "J18_1", "target": "O6"}, {"id": "link-174", "scene_id": "river-relief", "type": "belongs", "source": "J18_1", "target": "F18"}, {"id": "link-175", "scene_id": "river-relief", "type": "starts", "source": "J18_2", "target": "O6"}, {"id": "link-176", "scene_id": "river-relief", "type": "belongs", "source": "J18_2", "target": "F18"}, {"id": "link-177", "scene_id": "river-relief", "type": "starts", "source": "J18_3", "target": "O6"}, {"id": "link-178", "scene_id": "river-relief", "type": "belongs", "source": "J18_3", "target": "F18"}], "metrics": [{"id": "delta-group-n", "scene_id": "river-relief", "name": "家庭数", "kind": "count", "object_type": "group", "unit": "户"}, {"id": "delta-lane-n", "scene_id": "river-relief", "name": "线路数量", "kind": "count", "object_type": "lane", "unit": "条"}, {"id": "delta-people-sum", "scene_id": "river-relief", "name": "总需求量", "kind": "sum", "object_type": "job", "field": "people", "unit": "人"}, {"id": "delta-beds-sum", "scene_id": "river-relief", "name": "可用床位合计", "kind": "sum", "object_type": "hub", "field": "beds", "unit": "人"}], "metric_results": {"delta-beds-sum": {"data_snapshot": "dataset-84219d4f96282a9d09e2aae6", "engine": "cube", "group_object_id": "", "metric_id": "delta-beds-sum", "model_revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18", "name": "可用床位合计", "object_refs": ["H1", "H2", "H3", "H4", "H5"], "sample_count": 5, "unit": "人", "value": 48}, "delta-group-n": {"data_snapshot": "dataset-84219d4f96282a9d09e2aae6", "engine": "cube", "group_object_id": "", "metric_id": "delta-group-n", "model_revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18", "name": "家庭数", "object_refs": ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18"], "sample_count": 18, "unit": "户", "value": 18}, "delta-lane-n": {"data_snapshot": "dataset-84219d4f96282a9d09e2aae6", "engine": "cube", "group_object_id": "", "metric_id": "delta-lane-n", "model_revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18", "name": "线路数量", "object_refs": ["L11", "L12", "L13", "L14", "L21", "L22", "L23", "L24", "L25", "L31", "L32", "L33", "L35", "L41", "L42", "L43", "L44", "L45", "L51", "L52", "L53", "L54", "L55", "L62", "L63", "L64", "L65"], "sample_count": 27, "unit": "条", "value": 27}, "delta-people-sum": {"data_snapshot": "dataset-84219d4f96282a9d09e2aae6", "engine": "cube", "group_object_id": "", "metric_id": "delta-people-sum", "model_revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18", "name": "总需求量", "object_refs": ["J01_1", "J01_2", "J01_3", "J01_4", "J02_1", "J02_2", "J02_3", "J03_1", "J03_2", "J04_1", "J04_2", "J04_3", "J05_1", "J05_2", "J05_3", "J05_4", "J06_1", "J06_2", "J07_1", "J07_2", "J07_3", "J08_1", "J08_2", "J09_1", "J09_2", "J09_3", "J09_4", "J10_1", "J10_2", "J10_3", "J11_1", "J11_2", "J11_3", "J11_4", "J12_1", "J12_2", "J13_1", "J13_2", "J14_1", "J14_2", "J14_3", "J15_1", "J15_2", "J15_3", "J15_4", "J16_1", "J16_2", "J16_3", "J17_1", "J17_2", "J18_1", "J18_2", "J18_3"], "sample_count": 53, "unit": "人", "value": 53}}, "record_view": {"object_type": "group", "count": 18}, "verified_delivery": {"function": {"code": "dispatch", "revision": "5548ffedc5b27bf982bf18ee961bbbd2f69f59914722b0554f7fa670c337b8e9"}, "inputs": {}, "scene_revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18", "candidate": {"title": "沿江社区高优先级优先调度方案", "rationale": "我倾向于保障高优先级家庭的及时安置，愿意承担部分低优先级家庭待分配的风险。该方案在容量和预算内实现了较高的优先级加权完成量，且最长用时可控。", "risk": "部分低优先级家庭可能因容量限制未能安排，需后续补充安置点或调整线路以覆盖剩余需求。", "objective": "在满足时限与预算前提下，优先保障高优先级家庭的安置完成量", "assignments": {"F01": "H1", "F02": "H2", "F03": "H2", "F04": "H1", "F06": "H1", "F07": "H3", "F08": "H3", "F09": "H2", "F10": "H5", "F13": "H3", "F14": "H3", "F15": "H4", "F16": "H5", "F17": "H5", "F18": "H4"}, "rows": [{"destination": "北岭中学", "dimensions": {"优先级": "5", "出发地": "新桥社区", "分配状态": "已分配", "去向": "北岭中学"}, "id": "F01", "measures": {"已分配量（人）": 4, "待分配量（人）": 0, "排放（kg）": 8, "费用（元）": 56, "需求量（人）": 4}, "name": "新桥社区 F01"}, {"destination": "西城会堂", "dimensions": {"优先级": "2", "出发地": "新桥社区", "分配状态": "已分配", "去向": "西城会堂"}, "id": "F02", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 18, "费用（元）": 81, "需求量（人）": 3}, "name": "新桥社区 F02"}, {"destination": "西城会堂", "dimensions": {"优先级": "3", "出发地": "新桥社区", "分配状态": "已分配", "去向": "西城会堂"}, "id": "F03", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 12, "费用（元）": 54, "需求量（人）": 2}, "name": "新桥社区 F03"}, {"destination": "北岭中学", "dimensions": {"优先级": "4", "出发地": "柳湾里", "分配状态": "已分配", "去向": "北岭中学"}, "id": "F04", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 15, "费用（元）": 63, "需求量（人）": 3}, "name": "柳湾里 F04"}, {"destination": "待分配", "dimensions": {"优先级": "3", "出发地": "柳湾里", "分配状态": "待分配", "去向": "待分配"}, "id": "F05", "measures": {"已分配量（人）": 0, "待分配量（人）": 4, "排放（kg）": 0, "费用（元）": 0, "需求量（人）": 4}, "name": "柳湾里 F05"}, {"destination": "北岭中学", "dimensions": {"优先级": "1", "出发地": "柳湾里", "分配状态": "已分配", "去向": "北岭中学"}, "id": "F06", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 10, "费用（元）": 42, "需求量（人）": 2}, "name": "柳湾里 F06"}, {"destination": "高新体育馆", "dimensions": {"优先级": "4", "出发地": "南圩村", "分配状态": "已分配", "去向": "高新体育馆"}, "id": "F07", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 18, "费用（元）": 114, "需求量（人）": 3}, "name": "南圩村 F07"}, {"destination": "高新体育馆", "dimensions": {"优先级": "2", "出发地": "南圩村", "分配状态": "已分配", "去向": "高新体育馆"}, "id": "F08", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 12, "费用（元）": 76, "需求量（人）": 2}, "name": "南圩村 F08"}, {"destination": "西城会堂", "dimensions": {"优先级": "3", "出发地": "南圩村", "分配状态": "已分配", "去向": "西城会堂"}, "id": "F09", "measures": {"已分配量（人）": 4, "待分配量（人）": 0, "排放（kg）": 20, "费用（元）": 100, "需求量（人）": 4}, "name": "南圩村 F09"}, {"destination": "江南中心", "dimensions": {"优先级": "5", "出发地": "陶家埠", "分配状态": "已分配", "去向": "江南中心"}, "id": "F10", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 24, "费用（元）": 96, "需求量（人）": 3}, "name": "陶家埠 F10"}, {"destination": "待分配", "dimensions": {"优先级": "3", "出发地": "陶家埠", "分配状态": "待分配", "去向": "待分配"}, "id": "F11", "measures": {"已分配量（人）": 0, "待分配量（人）": 4, "排放（kg）": 0, "费用（元）": 0, "需求量（人）": 4}, "name": "陶家埠 F11"}, {"destination": "待分配", "dimensions": {"优先级": "1", "出发地": "陶家埠", "分配状态": "待分配", "去向": "待分配"}, "id": "F12", "measures": {"已分配量（人）": 0, "待分配量（人）": 2, "排放（kg）": 0, "费用（元）": 0, "需求量（人）": 2}, "name": "陶家埠 F12"}, {"destination": "高新体育馆", "dimensions": {"优先级": "4", "出发地": "滨江坊", "分配状态": "已分配", "去向": "高新体育馆"}, "id": "F13", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 16, "费用（元）": 40, "需求量（人）": 2}, "name": "滨江坊 F13"}, {"destination": "高新体育馆", "dimensions": {"优先级": "2", "出发地": "滨江坊", "分配状态": "已分配", "去向": "高新体育馆"}, "id": "F14", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 24, "费用（元）": 60, "需求量（人）": 3}, "name": "滨江坊 F14"}, {"destination": "东湖书院", "dimensions": {"优先级": "4", "出发地": "滨江坊", "分配状态": "已分配", "去向": "东湖书院"}, "id": "F15", "measures": {"已分配量（人）": 4, "待分配量（人）": 0, "排放（kg）": 24, "费用（元）": 84, "需求量（人）": 4}, "name": "滨江坊 F15"}, {"destination": "江南中心", "dimensions": {"优先级": "5", "出发地": "青洲村", "分配状态": "已分配", "去向": "江南中心"}, "id": "F16", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 15, "费用（元）": 63, "需求量（人）": 3}, "name": "青洲村 F16"}, {"destination": "江南中心", "dimensions": {"优先级": "3", "出发地": "青洲村", "分配状态": "已分配", "去向": "江南中心"}, "id": "F17", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 10, "费用（元）": 42, "需求量（人）": 2}, "name": "青洲村 F17"}, {"destination": "东湖书院", "dimensions": {"优先级": "2", "出发地": "青洲村", "分配状态": "已分配", "去向": "东湖书院"}, "id": "F18", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 27, "费用（元）": 78, "需求量（人）": 3}, "name": "青洲村 F18"}], "served": 43, "summary": "已分配 43 人，待分配 10 人。费用 1049 元，最长 66 分钟。", "verified": {"优先级加权量": 146, "完成量": 43, "待分配量": 10, "排放（kg）": 253, "最长用时（分钟）": 66, "费用（元）": 1049}, "waiting": ["柳湾里 F05", "陶家埠 F11", "陶家埠 F12"], "assignment_ref": "P1", "id": "metric_plan", "producer": "metrics", "proposer": "指标建模专家"}, "network": {"blocked": [], "budget": 1250, "closed": [], "delay": 0, "hubs": {"H1": {"capacity": 9, "name": "北岭中学", "total": 10, "x": 298, "y": 83}, "H2": {"capacity": 9, "name": "西城会堂", "total": 10, "x": 84, "y": 268}, "H3": {"capacity": 10, "name": "高新体育馆", "total": 11, "x": 662, "y": 93}, "H4": {"capacity": 7, "name": "东湖书院", "total": 8, "x": 814, "y": 275}, "H5": {"capacity": 8, "name": "江南中心", "total": 9, "x": 759, "y": 500}}, "jobs": {"F01": {"deadline": 61, "members": ["J01_1", "J01_2", "J01_3", "J01_4"], "name": "新桥社区 F01", "origin": "O1", "priority": 5, "qty": 4, "rejected": {"H2": ["需要无障碍通行"], "H4": ["需要无障碍通行"], "H5": ["无直达线路"]}, "routes": {"H1": "L11", "H3": "L13"}}, "F02": {"deadline": 56, "members": ["J02_1", "J02_2", "J02_3"], "name": "新桥社区 F02", "origin": "O1", "priority": 2, "qty": 3, "rejected": {"H5": ["无直达线路"]}, "routes": {"H1": "L11", "H2": "L12", "H3": "L13", "H4": "L14"}}, "F03": {"deadline": 76, "members": ["J03_1", "J03_2"], "name": "新桥社区 F03", "origin": "O1", "priority": 3, "qty": 2, "rejected": {"H1": ["需要陪护区"], "H4": ["需要陪护区"], "H5": ["无直达线路"]}, "routes": {"H2": "L12", "H3": "L13"}}, "F04": {"deadline": 58, "members": ["J04_1", "J04_2", "J04_3"], "name": "柳湾里 F04", "origin": "O2", "priority": 4, "qty": 3, "rejected": {"H2": ["需要无障碍通行"], "H4": ["需要无障碍通行"]}, "routes": {"H1": "L21", "H3": "L23", "H5": "L25"}}, "F05": {"deadline": 70, "members": ["J05_1", "J05_2", "J05_3", "J05_4"], "name": "柳湾里 F05", "origin": "O2", "priority": 3, "qty": 4, "rejected": {}, "routes": {"H1": "L21", "H2": "L22", "H3": "L23", "H4": "L24", "H5": "L25"}}, "F06": {"deadline": 66, "members": ["J06_1", "J06_2"], "name": "柳湾里 F06", "origin": "O2", "priority": 1, "qty": 2, "rejected": {}, "routes": {"H1": "L21", "H2": "L22", "H3": "L23", "H4": "L24", "H5": "L25"}}, "F07": {"deadline": 71, "members": ["J07_1", "J07_2", "J07_3"], "name": "南圩村 F07", "origin": "O3", "priority": 4, "qty": 3, "rejected": {"H1": ["需要陪护区"], "H2": ["需要无障碍通行"], "H4": ["需要无障碍通行", "需要陪护区", "无直达线路"]}, "routes": {"H3": "L33", "H5": "L35"}}, "F08": {"deadline": 70, "members": ["J08_1", "J08_2"], "name": "南圩村 F08", "origin": "O3", "priority": 2, "qty": 2, "rejected": {"H4": ["无直达线路"]}, "routes": {"H1": "L31", "H2": "L32", "H3": "L33", "H5": "L35"}}, "F09": {"deadline": 64, "members": ["J09_1", "J09_2", "J09_3", "J09_4"], "name": "南圩村 F09", "origin": "O3", "priority": 3, "qty": 4, "rejected": {"H1": ["需要陪护区"], "H4": ["需要陪护区", "无直达线路"]}, "routes": {"H2": "L32", "H3": "L33", "H5": "L35"}}, "F10": {"deadline": 60, "members": ["J10_1", "J10_2", "J10_3"], "name": "陶家埠 F10", "origin": "O4", "priority": 5, "qty": 3, "rejected": {"H1": ["需要陪护区"], "H2": ["需要无障碍通行"], "H4": ["需要无障碍通行", "需要陪护区"]}, "routes": {"H3": "L43", "H5": "L45"}}, "F11": {"deadline": 64, "members": ["J11_1", "J11_2", "J11_3", "J11_4"], "name": "陶家埠 F11", "origin": "O4", "priority": 3, "qty": 4, "rejected": {}, "routes": {"H1": "L41", "H2": "L42", "H3": "L43", "H4": "L44", "H5": "L45"}}, "F12": {"deadline": 68, "members": ["J12_1", "J12_2"], "name": "陶家埠 F12", "origin": "O4", "priority": 1, "qty": 2, "rejected": {}, "routes": {"H1": "L41", "H2": "L42", "H3": "L43", "H4": "L44", "H5": "L45"}}, "F13": {"deadline": 56, "members": ["J13_1", "J13_2"], "name": "滨江坊 F13", "origin": "O5", "priority": 4, "qty": 2, "rejected": {"H2": ["需要无障碍通行"], "H4": ["需要无障碍通行"]}, "routes": {"H1": "L51", "H3": "L53", "H5": "L55"}}, "F14": {"deadline": 60, "members": ["J14_1", "J14_2", "J14_3"], "name": "滨江坊 F14", "origin": "O5", "priority": 2, "qty": 3, "rejected": {"H1": ["需要陪护区"], "H4": ["需要陪护区"]}, "routes": {"H2": "L52", "H3": "L53", "H5": "L55"}}, "F15": {"deadline": 62, "members": ["J15_1", "J15_2", "J15_3", "J15_4"], "name": "滨江坊 F15", "origin": "O5", "priority": 4, "qty": 4, "rejected": {}, "routes": {"H1": "L51", "H2": "L52", "H3": "L53", "H4": "L54", "H5": "L55"}}, "F16": {"deadline": 58, "members": ["J16_1", "J16_2", "J16_3"], "name": "青洲村 F16", "origin": "O6", "priority": 5, "qty": 3, "rejected": {"H1": ["需要陪护区", "无直达线路"], "H2": ["需要无障碍通行"], "H4": ["需要无障碍通行", "需要陪护区"]}, "routes": {"H3": "L63", "H5": "L65"}}, "F17": {"deadline": 64, "members": ["J17_1", "J17_2"], "name": "青洲村 F17", "origin": "O6", "priority": 3, "qty": 2, "rejected": {"H1": ["需要陪护区", "无直达线路"], "H4": ["需要陪护区"]}, "routes": {"H2": "L62", "H3": "L63", "H5": "L65"}}, "F18": {"deadline": 67, "members": ["J18_1", "J18_2", "J18_3"], "name": "青洲村 F18", "origin": "O6", "priority": 2, "qty": 3, "rejected": {"H1": ["无直达线路"]}, "routes": {"H2": "L62", "H3": "L63", "H4": "L64", "H5": "L65"}}}, "lanes": {"L11": {"carbon": 2, "hub": "H1", "minutes": 25, "name": "新桥社区 → 北岭中学", "origin": "O1", "rate": 14}, "L12": {"carbon": 6, "hub": "H2", "minutes": 28, "name": "新桥社区 → 西城会堂", "origin": "O1", "rate": 27}, "L13": {"carbon": 6, "hub": "H3", "minutes": 71, "name": "新桥社区 → 高新体育馆", "origin": "O1", "rate": 38}, "L14": {"carbon": 12, "hub": "H4", "minutes": 79, "name": "新桥社区 → 东湖书院", "origin": "O1", "rate": 41}, "L21": {"carbon": 5, "hub": "H1", "minutes": 26, "name": "柳湾里 → 北岭中学", "origin": "O2", "rate": 21}, "L22": {"carbon": 3, "hub": "H2", "minutes": 36, "name": "柳湾里 → 西城会堂", "origin": "O2", "rate": 20}, "L23": {"carbon": 8, "hub": "H3", "minutes": 60, "name": "柳湾里 → 高新体育馆", "origin": "O2", "rate": 24}, "L24": {"carbon": 6, "hub": "H4", "minutes": 63, "name": "柳湾里 → 东湖书院", "origin": "O2", "rate": 41}, "L25": {"carbon": 10, "hub": "H5", "minutes": 69, "name": "柳湾里 → 江南中心", "origin": "O2", "rate": 39}, "L31": {"carbon": 10, "hub": "H1", "minutes": 46, "name": "南圩村 → 北岭中学", "origin": "O3", "rate": 35}, "L32": {"carbon": 5, "hub": "H2", "minutes": 33, "name": "南圩村 → 西城会堂", "origin": "O3", "rate": 25}, "L33": {"carbon": 6, "hub": "H3", "minutes": 66, "name": "南圩村 → 高新体育馆", "origin": "O3", "rate": 38}, "L35": {"carbon": 7, "hub": "H5", "minutes": 78, "name": "南圩村 → 江南中心", "origin": "O3", "rate": 32}, "L41": {"carbon": 6, "hub": "H1", "minutes": 55, "name": "陶家埠 → 北岭中学", "origin": "O4", "rate": 28}, "L42": {"carbon": 10, "hub": "H2", "minutes": 55, "name": "陶家埠 → 西城会堂", "origin": "O4", "rate": 23}, "L43": {"carbon": 8, "hub": "H3", "minutes": 59, "name": "陶家埠 → 高新体育馆", "origin": "O4", "rate": 41}, "L44": {"carbon": 5, "hub": "H4", "minutes": 65, "name": "陶家埠 → 东湖书院", "origin": "O4", "rate": 38}, "L45": {"carbon": 8, "hub": "H5", "minutes": 59, "name": "陶家埠 → 江南中心", "origin": "O4", "rate": 32}, "L51": {"carbon": 8, "hub": "H1", "minutes": 45, "name": "滨江坊 → 北岭中学", "origin": "O5", "rate": 31}, "L52": {"carbon": 7, "hub": "H2", "minutes": 69, "name": "滨江坊 → 西城会堂", "origin": "O5", "rate": 35}, "L53": {"carbon": 8, "hub": "H3", "minutes": 27, "name": "滨江坊 → 高新体育馆", "origin": "O5", "rate": 20}, "L54": {"carbon": 6, "hub": "H4", "minutes": 44, "name": "滨江坊 → 东湖书院", "origin": "O5", "rate": 21}, "L55": {"carbon": 4, "hub": "H5", "minutes": 44, "name": "滨江坊 → 江南中心", "origin": "O5", "rate": 21}, "L62": {"carbon": 11, "hub": "H2", "minutes": 65, "name": "青洲村 → 西城会堂", "origin": "O6", "rate": 29}, "L63": {"carbon": 6, "hub": "H3", "minutes": 45, "name": "青洲村 → 高新体育馆", "origin": "O6", "rate": 32}, "L64": {"carbon": 9, "hub": "H4", "minutes": 41, "name": "青洲村 → 东湖书院", "origin": "O6", "rate": 26}, "L65": {"carbon": 5, "hub": "H5", "minutes": 26, "name": "青洲村 → 江南中心", "origin": "O6", "rate": 21}}, "locked": {}, "origins": {"O1": {"name": "新桥社区", "x": 130, "y": 124}, "O2": {"name": "柳湾里", "x": 292, "y": 244}, "O3": {"name": "南圩村", "x": 167, "y": 400}, "O4": {"name": "陶家埠", "x": 365, "y": 487}, "O5": {"name": "滨江坊", "x": 556, "y": 205}, "O6": {"name": "青洲村", "x": 632, "y": 402}}}}, "case_comparison": {"decision": {"option_id": "metric_plan", "operator": "local-user", "rationale": "自动化验收通过人工裁决接口选择架构师推荐的方案，继续交付。"}, "plans": [{"id": "domain_plan", "proposer": "社区安置专家", "title": "沿江社区高优先级优先转移方案", "objective": "在满足时限与预算的前提下，优先保障高优先级家庭的转移，并尽量提升整体安置完成量。", "rationale": "我倾向于保障高优先级家庭的及时安置，愿意承担部分低优先级家庭待分配的风险，以换取整体调度效率。", "risk": "部分低优先级家庭可能因容量或线路限制无法在本轮完成安置，需后续补充调度。", "verified": {"优先级加权量": 150, "完成量": 41, "待分配量": 12, "排放（kg）": 235, "最长用时（分钟）": 71, "费用（元）": 1086}, "assignments": {"F01": "H1", "F03": "H3", "F04": "H1", "F05": "H2", "F07": "H3", "F08": "H1", "F09": "H2", "F10": "H5", "F11": "H3", "F13": "H5", "F15": "H4", "F16": "H5", "F18": "H4"}, "assignment_ref": "P2"}, {"id": "metric_plan", "proposer": "指标建模专家", "title": "沿江社区高优先级优先调度方案", "objective": "在满足时限与预算前提下，优先保障高优先级家庭的安置完成量", "rationale": "我倾向于保障高优先级家庭的及时安置，愿意承担部分低优先级家庭待分配的风险。该方案在容量和预算内实现了较高的优先级加权完成量，且最长用时可控。", "risk": "部分低优先级家庭可能因容量限制未能安排，需后续补充安置点或调整线路以覆盖剩余需求。", "verified": {"优先级加权量": 146, "完成量": 43, "待分配量": 10, "排放（kg）": 253, "最长用时（分钟）": 66, "费用（元）": 1049}, "assignments": {"F01": "H1", "F02": "H2", "F03": "H2", "F04": "H1", "F06": "H1", "F07": "H3", "F08": "H3", "F09": "H2", "F10": "H5", "F13": "H3", "F14": "H3", "F15": "H4", "F16": "H5", "F17": "H5", "F18": "H4"}, "assignment_ref": "P1"}], "votes": {}}, "analysis_charts": [{"axis": "G3", "measure": "M1", "style": "columns", "sort": "desc", "dimension": "采用方案 · 分配状态", "metric": "已分配量（人）", "title": "按分配状态查看已分配量（人）", "rows": [{"label": "已分配", "value": 43, "ids": ["F01", "F02", "F03", "F04", "F06", "F07", "F08", "F09", "F10", "F13", "F14", "F15", "F16", "F17", "F18"]}, {"label": "待分配", "value": 0, "ids": ["F05", "F11", "F12"]}]}, {"axis": "G4", "measure": "M1", "style": "bars", "sort": "desc", "dimension": "采用方案 · 去向", "metric": "已分配量（人）", "title": "按去向查看已分配量（人）", "rows": [{"label": "高新体育馆", "value": 10, "ids": ["F07", "F08", "F13", "F14"]}, {"label": "北岭中学", "value": 9, "ids": ["F01", "F04", "F06"]}, {"label": "西城会堂", "value": 9, "ids": ["F02", "F03", "F09"]}, {"label": "江南中心", "value": 8, "ids": ["F10", "F16", "F17"]}, {"label": "东湖书院", "value": 7, "ids": ["F15", "F18"]}, {"label": "待分配", "value": 0, "ids": ["F05", "F11", "F12"]}]}], "dispatch_decision": {"carry_forward": {"closed_hubs": [], "closed_lanes": [], "locked_assignments": {}}, "可用容量": 43, "需求总量": 53, "预算（元）": 1250, "title": "沿江社区高优先级优先调度方案", "rationale": "我倾向于保障高优先级家庭的及时安置，愿意承担部分低优先级家庭待分配的风险。该方案在容量和预算内实现了较高的优先级加权完成量，且最长用时可控。", "risk": "部分低优先级家庭可能因容量限制未能安排，需后续补充安置点或调整线路以覆盖剩余需求。", "objective": "在满足时限与预算前提下，优先保障高优先级家庭的安置完成量", "assignments": {"F01": "H1", "F02": "H2", "F03": "H2", "F04": "H1", "F06": "H1", "F07": "H3", "F08": "H3", "F09": "H2", "F10": "H5", "F13": "H3", "F14": "H3", "F15": "H4", "F16": "H5", "F17": "H5", "F18": "H4"}, "rows": [{"destination": "北岭中学", "dimensions": {"优先级": "5", "出发地": "新桥社区", "分配状态": "已分配", "去向": "北岭中学"}, "id": "F01", "measures": {"已分配量（人）": 4, "待分配量（人）": 0, "排放（kg）": 8, "费用（元）": 56, "需求量（人）": 4}, "name": "新桥社区 F01"}, {"destination": "西城会堂", "dimensions": {"优先级": "2", "出发地": "新桥社区", "分配状态": "已分配", "去向": "西城会堂"}, "id": "F02", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 18, "费用（元）": 81, "需求量（人）": 3}, "name": "新桥社区 F02"}, {"destination": "西城会堂", "dimensions": {"优先级": "3", "出发地": "新桥社区", "分配状态": "已分配", "去向": "西城会堂"}, "id": "F03", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 12, "费用（元）": 54, "需求量（人）": 2}, "name": "新桥社区 F03"}, {"destination": "北岭中学", "dimensions": {"优先级": "4", "出发地": "柳湾里", "分配状态": "已分配", "去向": "北岭中学"}, "id": "F04", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 15, "费用（元）": 63, "需求量（人）": 3}, "name": "柳湾里 F04"}, {"destination": "待分配", "dimensions": {"优先级": "3", "出发地": "柳湾里", "分配状态": "待分配", "去向": "待分配"}, "id": "F05", "measures": {"已分配量（人）": 0, "待分配量（人）": 4, "排放（kg）": 0, "费用（元）": 0, "需求量（人）": 4}, "name": "柳湾里 F05"}, {"destination": "北岭中学", "dimensions": {"优先级": "1", "出发地": "柳湾里", "分配状态": "已分配", "去向": "北岭中学"}, "id": "F06", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 10, "费用（元）": 42, "需求量（人）": 2}, "name": "柳湾里 F06"}, {"destination": "高新体育馆", "dimensions": {"优先级": "4", "出发地": "南圩村", "分配状态": "已分配", "去向": "高新体育馆"}, "id": "F07", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 18, "费用（元）": 114, "需求量（人）": 3}, "name": "南圩村 F07"}, {"destination": "高新体育馆", "dimensions": {"优先级": "2", "出发地": "南圩村", "分配状态": "已分配", "去向": "高新体育馆"}, "id": "F08", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 12, "费用（元）": 76, "需求量（人）": 2}, "name": "南圩村 F08"}, {"destination": "西城会堂", "dimensions": {"优先级": "3", "出发地": "南圩村", "分配状态": "已分配", "去向": "西城会堂"}, "id": "F09", "measures": {"已分配量（人）": 4, "待分配量（人）": 0, "排放（kg）": 20, "费用（元）": 100, "需求量（人）": 4}, "name": "南圩村 F09"}, {"destination": "江南中心", "dimensions": {"优先级": "5", "出发地": "陶家埠", "分配状态": "已分配", "去向": "江南中心"}, "id": "F10", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 24, "费用（元）": 96, "需求量（人）": 3}, "name": "陶家埠 F10"}, {"destination": "待分配", "dimensions": {"优先级": "3", "出发地": "陶家埠", "分配状态": "待分配", "去向": "待分配"}, "id": "F11", "measures": {"已分配量（人）": 0, "待分配量（人）": 4, "排放（kg）": 0, "费用（元）": 0, "需求量（人）": 4}, "name": "陶家埠 F11"}, {"destination": "待分配", "dimensions": {"优先级": "1", "出发地": "陶家埠", "分配状态": "待分配", "去向": "待分配"}, "id": "F12", "measures": {"已分配量（人）": 0, "待分配量（人）": 2, "排放（kg）": 0, "费用（元）": 0, "需求量（人）": 2}, "name": "陶家埠 F12"}, {"destination": "高新体育馆", "dimensions": {"优先级": "4", "出发地": "滨江坊", "分配状态": "已分配", "去向": "高新体育馆"}, "id": "F13", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 16, "费用（元）": 40, "需求量（人）": 2}, "name": "滨江坊 F13"}, {"destination": "高新体育馆", "dimensions": {"优先级": "2", "出发地": "滨江坊", "分配状态": "已分配", "去向": "高新体育馆"}, "id": "F14", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 24, "费用（元）": 60, "需求量（人）": 3}, "name": "滨江坊 F14"}, {"destination": "东湖书院", "dimensions": {"优先级": "4", "出发地": "滨江坊", "分配状态": "已分配", "去向": "东湖书院"}, "id": "F15", "measures": {"已分配量（人）": 4, "待分配量（人）": 0, "排放（kg）": 24, "费用（元）": 84, "需求量（人）": 4}, "name": "滨江坊 F15"}, {"destination": "江南中心", "dimensions": {"优先级": "5", "出发地": "青洲村", "分配状态": "已分配", "去向": "江南中心"}, "id": "F16", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 15, "费用（元）": 63, "需求量（人）": 3}, "name": "青洲村 F16"}, {"destination": "江南中心", "dimensions": {"优先级": "3", "出发地": "青洲村", "分配状态": "已分配", "去向": "江南中心"}, "id": "F17", "measures": {"已分配量（人）": 2, "待分配量（人）": 0, "排放（kg）": 10, "费用（元）": 42, "需求量（人）": 2}, "name": "青洲村 F17"}, {"destination": "东湖书院", "dimensions": {"优先级": "2", "出发地": "青洲村", "分配状态": "已分配", "去向": "东湖书院"}, "id": "F18", "measures": {"已分配量（人）": 3, "待分配量（人）": 0, "排放（kg）": 27, "费用（元）": 78, "需求量（人）": 3}, "name": "青洲村 F18"}], "served": 43, "summary": "已分配 43 人，待分配 10 人。费用 1049 元，最长 66 分钟。", "verified": {"优先级加权量": 146, "完成量": 43, "待分配量": 10, "排放（kg）": 253, "最长用时（分钟）": 66, "费用（元）": 1049}, "waiting": ["柳湾里 F05", "陶家埠 F11", "陶家埠 F12"], "assignment_ref": "P1", "id": "metric_plan", "producer": "metrics", "proposer": "指标建模专家"}}</script>
+  <script>(function () {
+  var snap = JSON.parse(document.getElementById('scene-snapshot').textContent);
+  var objType = snap.record_view.object_type;
+  var total = snap.record_view.count;
+  var objs = snap.objects || [];
+  var links = snap.links || [];
+  var byId = {};
+  for (var i = 0; i < objs.length; i++) byId[objs[i].id] = objs[i];
+
+  var mains = objs.filter(function (o) { return o.type === objType; });
+  var mainIds = mains.map(function (o) { return o.id; });
+
+  var rel = { out: {}, inn: {} };
+  for (var j = 0; j < links.length; j++) {
+    var l = links[j];
+    if (!rel.out[l.source]) rel.out[l.source] = [];
+    rel.out[l.source].push(l);
+    if (!rel.inn[l.target]) rel.inn[l.target] = [];
+    rel.inn[l.target].push(l);
+  }
+
+  var titleEl = document.getElementById('app-title');
+  var descEl = document.getElementById('app-description');
+  if (titleEl && !titleEl.textContent.trim()) titleEl.textContent = '澜江洪灾跨区转移 · 原始记录';
+  if (descEl && !descEl.textContent.trim()) descEl.textContent = '按家庭生成去向，模拟关闭安置点与道路，查看待安置名单与新旧方案差异。';
+
+  var filterBar = document.getElementById('filter-bar');
+  var summary = document.getElementById('summary');
+  var list = document.getElementById('result-list');
+  var detail = document.getElementById('result-detail');
+
+  var sel = document.createElement('select');
+  sel.setAttribute('data-test', 'primary-filter');
+  var optAll = document.createElement('option');
+  optAll.value = 'all';
+  optAll.textContent = '全部（' + mains.length + '）';
+  sel.appendChild(optAll);
+  mains.forEach(function (o) {
+    var op = document.createElement('option');
+    op.value = o.id;
+    op.textContent = o.name;
+    sel.appendChild(op);
+  });
+  filterBar.appendChild(sel);
+
+  function render() {
+    var v = sel.value;
+    var rows = v === 'all' ? mains : mains.filter(function (o) { return o.id === v; });
+    list.textContent = '';
+    rows.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-test', 'result');
+      b.setAttribute('data-id', o.id);
+      b.textContent = o.name;
+      b.addEventListener('click', function () { showDetail(o); });
+      list.appendChild(b);
+    });
+    summary.textContent = '当前筛选：' + (v === 'all' ? '全部' : (byId[v] ? byId[v].name : v)) + '，共 ' + rows.length + ' / ' + mains.length + ' 条记录';
+  }
+
+  function showDetail(o) {
+    detail.textContent = '';
+    var h = document.createElement('h3');
+    h.textContent = o.name;
+    detail.appendChild(h);
+    var p = o.properties || {};
+    var keys = Object.keys(p);
+    if (keys.length) {
+      var ul = document.createElement('ul');
+      keys.forEach(function (k) {
+        var li = document.createElement('li');
+        li.textContent = k + '：' + p[k];
+        ul.appendChild(li);
+      });
+      detail.appendChild(ul);
+    }
+    var outs = rel.out[o.id] || [];
+    if (outs.length) {
+      var h2 = document.createElement('h4');
+      h2.textContent = '关联对象';
+      detail.appendChild(h2);
+      var ul2 = document.createElement('ul');
+      outs.forEach(function (l) {
+        var t = byId[l.target];
+        var li = document.createElement('li');
+        li.textContent = l.type + ' → ' + (t ? t.name : l.target);
+        ul2.appendChild(li);
+      });
+      detail.appendChild(ul2);
+    }
+    var src = (p.reference || o.id);
+    var a = document.createElement('a');
+    a.href = '#/source/' + src;
+    a.textContent = '查看来源：' + src;
+    detail.appendChild(a);
+  }
+
+  sel.addEventListener('change', render);
+  render();
+
+  var cand = snap.verified_delivery && snap.verified_delivery.candidate;
+  if (cand && cand.assignments) {
+    var ws = document.querySelector('.workspace');
+    var sec = document.createElement('section');
+    sec.setAttribute('data-test', 'plan');
+    var th = document.createElement('h3');
+    th.textContent = cand.title || '转移方案';
+    sec.appendChild(th);
+    var asg = cand.assignments;
+    Object.keys(asg).forEach(function (srcId) {
+      var dstId = asg[srcId];
+      var s = byId[srcId], d = byId[dstId];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-test', 'assignment');
+      b.setAttribute('data-item', srcId);
+      b.setAttribute('data-destination', dstId);
+      b.textContent = (s ? s.name : srcId) + ' → ' + (d ? d.name : dstId);
+      sec.appendChild(b);
+    });
+    ws.appendChild(sec);
+  }
+})();
+</script>
+<script>(() => {
+"use strict";
+/* Trusted offline controls. Snapshot strings are only text or typed SVG values. */
+function operations(env) {
+  const {snapshot, delivery, kind, heading, nav, workspace, content, lineage, node, button, inspect, objects, types, number} = env;
+  const experience = snapshot.scene.delivery.experience || {};
+  const application = heading.closest(".page, main") || heading.parentElement;
+  const isDispatch = kind === "resource-dispatch";
+  document.title = experience.title || snapshot.scene.name;
+  // A custom shell owns the visual structure; shared views still need one mount.
+  application.classList.add("page", "op");
+  application.dataset.theme = experience.theme || "teal";
+
+  function svg(tag, attributes, text) {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    if (text != null) element.textContent = text;
+    return element;
+  }
+  function interactive(element, title, onClick) {
+    element.setAttribute("role", "button");
+    element.setAttribute("aria-label", title);
+    element.setAttribute("tabindex", "0");
+    element.append(svg("title", {}, title));
+    element.addEventListener("click", onClick);
+    element.addEventListener("keydown", e => {
+      if (!["Enter"," "].includes(e.key)) return;
+      e.preventDefault();
+      onClick();
+    });
+    return element;
+  }
+  const symbols = {
+    map: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15",
+    network: "M5 7a2 2 0 1 0 0-4 2 2 0 1 0 0 4zm14 6a2 2 0 1 0 0-4 2 2 0 1 0 0 4zM7 21a2 2 0 1 0 0-4 2 2 0 1 0 0 4zM7 6l10 4m0 2L9 18M5 7l2 10",
+    clock: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0zM12 6v6l4 2",
+    check: "M3 12l6 6L21 5",
+    refresh: "M3 4v6h6M4 9a9 9 0 1 1 0 7",
+    search: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zM16 16l6 6",
+    tune: "M2 7h5m4 0h11M2 17h11m4 0h5M7 4h4v6H7zM13 14h4v6h-4z",
+    evidence: "M6 2h9l4 4v16H5V2h1m8 0v6h5M9 12h6m-6 4h4",
+    arrow: "M4 12h16M14 6l6 6-6 6",
+    close: "M5 5l14 14M19 5L5 19",
+    more: "M6 9l6 6 6-6",
+    plus: "M5 12h14m-7-7v14",
+    minus: "M5 12h14"
+  };
+  function icon(name) {
+    const graphic = svg("svg", {class:"op-icon",width:18,height:18,viewBox:"0 0 24 24",stroke:"currentColor",fill:"none",
+      "stroke-width":"1.85","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":true});
+    graphic.append(svg("path", {d:symbols[name]}));
+    return graphic;
+  }
+  function box(classes, ...children) {
+    const div = node("div", null, classes);
+    div.append(...children.filter(child => child != null));
+    return div;
+  }
+  function action(label, iconName, fn, cls="op-btn") {
+    const b = button(label, fn, cls);
+    if (iconName) b.prepend(icon(iconName));
+    return b;
+  }
+  function switcher(options, value, onChange, label) {
+    const root = box("op-switch");
+    root.setAttribute("role","group");
+    root.setAttribute("aria-label",label);
+    for (const [id, name, glyph] of options) {
+      const b = action(name, glyph, () => onChange(id), "op-choice");
+      b.dataset.choice = id;
+      b.setAttribute("aria-pressed", String(id === value));
+      root.append(b);
+    }
+    return root;
+  }
+  function stat(label, value, unit, hint, cls="") {
+    const item = box("op-stat "+cls, node("span", label), box("",node("strong",typeof value === "number" ? number(value) : value),node("small",unit)));
+    if (hint) item.append(node("p", hint));
+    return item;
+  }
+  function range(label, key, value, min, max, suffix, change, disabled = false) {
+    const control = node("label", null, "op-range");
+    const output = node("output", number(value) + suffix);
+    const slider = node("input");
+    slider.type = "range";
+    slider.setAttribute("aria-label", label);
+    slider.min = min;
+    slider.max = max;
+    slider.value = value;
+    slider.disabled = disabled;
+    slider.dataset.control = key;
+    slider.addEventListener("input", () => { output.value = number(slider.valueAsNumber) + suffix; });
+    slider.addEventListener("change", () => change(slider.valueAsNumber));
+    control.append(box("op-flex", node("span", label), output),slider);
+    return control;
+  }
+  function scrollTo(el) {
+    el.scrollIntoView({block:"start"});
+    el.tabIndex = -1;
+    el.focus({preventScroll:true});
+  }
+  function locate(obj) {
+    if (!obj) return;
+    inspect(obj, true);
+    scrollTo(lineage);
+  }
+  // Keep the original node, its selections and listeners when replacing the header.
+  const original = document.querySelector("#filter-bar");
+  if (!original) throw new Error("页面外壳缺少元素 id=filter-bar");
+  if (heading.contains(original)) heading.after(original);
+  const originalTitle = box("op-generated-title", ...heading.children);
+  const headingText = box("op-title", box("op-mark",icon(isDispatch ? "map":"network")),
+    node("h1",document.title));
+  const look = action("查找数据", "search", () => {
+    lookup.showModal();
+    search.focus();
+  }, "op-btn op-lookup");
+  const proof = action("方案依据","evidence", () => {
+    env.showView(true);
+    changeTab("board");
+    scrollTo(content.querySelector(".ew-approved") || lineage);
+  }, "op-btn op-proof-btn");
+  heading.replaceChildren(headingText, nav, box("op-actions",look,proof));
+  original.before(originalTitle);
+  originalTitle.hidden = true;
+  const board = box("op-board");
+  workspace.prepend(board);
+  const charts = snapshot.analysis_charts;
+  const comparison = snapshot.case_comparison;
+  let topic, comparisonPanel, boardView={}, chartSelection={};
+  function changeTab(tab) {
+    board.hidden=tab!=="board" || !board.childElementCount;
+    originalTitle.hidden=env.recordsButton.getAttribute("aria-pressed") !== "true";
+    if (topic) {
+      topic.hidden=tab!=="analysis";
+      topicButton.setAttribute("aria-pressed",String(!topic.hidden));
+    }
+    if(comparisonPanel) {
+      comparisonPanel.hidden=tab!=="compare";
+      compareButton.setAttribute("aria-pressed",String(!comparisonPanel.hidden));
+    }
+    nav.firstElementChild.setAttribute("aria-pressed",String(!workspace.hidden&&tab==="board"));
+    context(workspace.hidden?{}:tab==="board"?boardView:tab==="analysis"?chartSelection:{comparison:true});
+  }
+  const topicButton = button("专题分析",()=>env.showView(true));
+  const compareButton = button("方案对照",()=>env.showView(true));
+  if (comparison) {
+    compareButton.dataset.control="comparison";
+    nav.lastElementChild.before(compareButton);
+    comparisonPanel=box("op-board op-comparison");
+    comparisonPanel.hidden=true;
+    board.after(comparisonPanel);
+  }
+  if (charts?.length) {
+    topicButton.dataset.control="analysis";
+    nav.lastElementChild.before(topicButton);
+    topic=box("op-board op-topics");
+    topic.hidden=true;
+    board.after(topic);
+  }
+  nav.addEventListener("click", e => {
+    const tab = e.target.closest("button");
+    if(tab) changeTab(tab===topicButton?"analysis":tab===compareButton?"compare":"board");
+  });
+  const detail = content.querySelector(".ew-approved");
+  if (detail) {
+    detail.querySelector("h2").textContent = "本次交付依据";
+    if (delivery.candidate.rationale && delivery.candidate.rationale !== delivery.candidate.summary) {
+      detail.append(node("p",delivery.candidate.rationale));
+    }
+    if (delivery.candidate.risk) detail.append(node("p","需关注 · "+delivery.candidate.risk));
+    detail.append(node("p",experience.caption || snapshot.scene.summary,"op-caption"));
+    const provenance=node("details",null,"op-source");
+    provenance.append(node("summary","这份应用如何生成？"));
+    if (comparison) {
+      const choices=comparison.plans.map(p=>p.proposer+(p.assignment_ref?"引用了本轮可行名单 "+p.assignment_ref:
+        p.assignments?"提交了自拟去向":"提交了分析提案"));
+      provenance.append(node("p",choices.join("，")+"。最终选择和理由见方案对照。"));
+    }
+    if (charts?.length) provenance.append(node("p","架构 Agent 选择专题图的维度和指标。平台按交付快照复算图表数值，点击分组可查成员。"));
+    provenance.append(node("p","开发 Agent 编写原始记录视图的交互脚本，平台提供"+
+      (isDispatch?"调度示意图和重排组件。地图按场景坐标绘制，连线取自去向和线路记录。":
+        "流向图和矩阵组件。连接关系来自快照中的产品和经营路径。")));
+    detail.append(provenance);
+  }
+  const lookup = node("dialog", null, "op-dialog");
+  lookup.setAttribute("aria-label", "查找本地数据");
+  const search = node("input");
+  search.type = "search";
+  search.placeholder = "名称、编码或字段值";
+  search.setAttribute("aria-label","查找名称、编码或字段值");
+  const results = box("op-results");
+  const close = action("关闭","close", () => lookup.close(), "op-btn");
+  lookup.append(box("op-flex",node("h2","查找本地数据"),close),search,results);
+  application.append(lookup);
+  function find() {
+    const term = search.value.trim().toLowerCase();
+    const matches = [...objects.values()].filter(obj =>
+      [obj.id, obj.name, types.get(obj.type)?.name, ...Object.values(obj.properties || {})]
+        .join(" ").toLowerCase().includes(term));
+    results.replaceChildren(node("small", "固定快照 · 共 "+matches.length+" 条匹配记录"));
+    for (const obj of matches) {
+      const item = button(obj.name, () => {
+        lookup.close();
+        env.showView(true);
+        changeTab("board");
+        if (current) current.select(obj.id);
+        else context({selected:obj.id});
+        locate(obj);
+      }, "op-result");
+      item.append(node("span", (types.get(obj.type)?.name || obj.type) + " / " + obj.id));
+      results.append(item);
+    }
+  }
+  search.addEventListener("input",find);
+  find();
+  // The sandbox can suggest public object identifiers and proposed conditions
+  // to its parent. It has no model key and cannot submit or authorize a query.
+  let last;
+  function context(view) {
+    last = {type:"workbench-view-v1", revision:snapshot.scene.revision, view};
+    if (window !== window.parent) window.parent.postMessage(last, "*");
+  }
+  window.addEventListener("message", e => {
+    if (window !== window.parent && e.source === window.parent && e.data?.type === "workbench-ready-v1" && last) {
+      window.parent.postMessage(last, "*");
+    }
+  });
+  const ui = {...env, experience, board, action, box, svg, interactive, icon, switcher, stat, range, scrollTo, locate,
+    context(view) { boardView=view;context(view); },
+    chartContext(view) {chartSelection=view;if(!topic.hidden)context(view);}};
+  const current = isDispatch ? dispatchBoard(ui) : kind==="supply-impact"?industryBoard(ui):null;
+  if(!current) board.hidden=true;
+  if (comparisonPanel) comparisonView(ui,comparisonPanel,comparison,current,plan=>{
+    if(plan)current.preview(plan);else current.reset();
+    changeTab("board");
+    scrollTo(board);
+  });
+  if (topic) chartView(ui,topic,charts);
+}
+
+// The architect returns validated dimensions, measures, questions and styles.
+// Bars are drawn from independently compiled groups and link back to every id.
+function chartView(ui, topic, charts) {
+  const {box, node, button, objects, action, icon, number, locate, svg, inspect} = ui;
+  const details=box("op-surface op-chart-list");
+  const group=box("op-chart-grid");
+  const choices=[];
+  topic.append(box("op-toolbar",box("op-inline",icon("network"),node("h2","本轮专题分析")),
+    node("small","架构 Agent 选择维度和指标 · 数值来自交付时的固定快照，不随本地试算变化")),group,details);
+  function view(btn,chart,row) {
+    choices.forEach(el=>el.setAttribute("aria-pressed",String(el===btn)));
+    const items=box("op-chart-items");
+    for(const key of row.ids) {
+      const obj=objects.get(key);
+      const link=button(obj.name,()=>locate(obj),"op-text-btn");
+      link.dataset.member=key;
+      items.append(link);
+    }
+    details.replaceChildren(box("op-flex",node("h3",row.label+" · "+chart.metric+" "+number(row.value)),
+      node("small","可查看 "+row.ids.length+" 条依据")),items);
+    ui.chartContext({chart:{axis:chart.axis,row:chart.rows.indexOf(row)}});
+    if(row.ids.length && !topic.hidden) inspect(objects.get(row.ids[0]),true);
+  }
+  charts.forEach((chart,i)=>{
+    const cells=box("op-cells "+chart.style);
+    const panel=box("op-surface op-chart",node("small","专题 "+(i+1)+" / "+chart.metric),node("h2",chart.title),
+      node("p",chart.dimension.split(" · ")[0]+" · "+(chart.sort==="desc"?"由高到低":"由低到高")+" · 选择图形查看明细","op-caption"),cells);
+    panel.dataset.axis=chart.axis;
+    const max=Math.max(1,...chart.rows.map(row=>row.value));
+    for (const row of chart.rows) {
+      const btn=button("",()=>view(btn,chart,row),"op-chart-button");
+      btn.append(node("span",row.label));
+      const ratio=row.value/max;
+      const bar=svg("svg",{viewBox:"0 0 200 26",preserveAspectRatio:"none","aria-hidden":"true"});
+      if(chart.style==="columns") {
+        bar.setAttribute("viewBox","0 0 42 116");
+        bar.append(svg("rect",{x:4,y:116-116*ratio,width:34,height:116*ratio,rx:4}));
+      } else if (chart.style==="dots") {
+        bar.append(svg("line",{x1:6,y1:13,x2:6+188*ratio,y2:13,stroke:"currentColor","stroke-width":2}),
+          svg("circle",{cx:6+188*ratio,cy:13,r:5}));
+      } else {
+        bar.append(svg("rect",{x:0,y:6,width:200*ratio,height:14,rx:4}));
+      }
+      btn.append(bar,node("b",number(row.value)));
+      choices.push(btn);
+      cells.append(btn);
+    }
+    group.append(panel);
+  });
+  if(choices.length) choices[0].click();
+}
+
+// No hidden agent context is included. Each public offer is independently
+// validated for the same revision and task conditions before this view exists.
+function comparisonView(ui, target, record, board, activate) {
+  const {delivery, box, node, button, icon, action, objects, number, rowsTable, locate} = ui;
+  const {plans, votes, decision} = record;
+  const adopted = delivery.candidate;
+  const modes={"delegated":"受托裁决","local-user":"人工裁决","automated-test":"测试裁决",
+    "agent-vote":"专家表决","model-review":"评审推荐",consensus:"专家共识"};
+  const option=plans.find(p=>p.id===decision.option_id);
+  const based=plans.find(p=>p.id===decision.based_on);
+  const verdict=option?"采用"+option.proposer+"方案":based?"在"+based.proposer+"方案上调整":adopted.title;
+  const tally=plans.map(p=>votes[p.id]);
+  const voting=tally.every(Number.isInteger);
+  const title=box("op-inline",box("op-indicator",icon("check"),modes[decision.operator]||"已裁决"),
+    node("h2",verdict));
+  if(voting) title.append(node("strong",tally.join(" ∶ "),"op-vote"));
+  const result=box("op-flex",title);
+  if(board?.reset && delivery.network) {
+    const back=action("查看最终方案","map",()=>activate(null),"op-btn op-primary");
+    back.dataset.final="true";
+    result.append(back);
+  }
+  const note=node("p",decision.rationale,"op-verdict-text");
+  const summary=box("op-surface op-verdict",result,note);
+  if(delivery.network)summary.append(node("small","专家可以引用本轮本体函数算出的可行名单，也可以自行填写去向。两种方式均逐项核验。","op-caption"));
+  const grid=box("op-chart-grid");
+  target.append(summary,grid);
+  for(const plan of plans) {
+    const status=option===plan?"已采用":based===plan?"调整基础":voting?votes[plan.id]+" 票":"备选提案";
+    const badge=node("span",voting&&option===plan?votes[plan.id]+" 票 · "+status:status,"op-ribbon");
+    const header=box("op-flex",node("strong",plan.proposer),badge);
+    const body=box("op-surface op-offer",header,node("h2",plan.title));
+    if(delivery.network)body.append(node("small",plan.assignment_ref?"引用本轮可行名单 "+plan.assignment_ref:"专家自拟名单","op-caption"));
+    body.dataset.offer=plan.id;
+    if(plan===option || plan===based) body.classList.add("is-base");
+    for(const [label,key] of [["目标","objective"],["理由","rationale"],["风险","risk"]]) {
+      if(plan[key])body.append(box("op-offer-line",node("b",label),node("span",plan[key])));
+    }
+    if(board?.preview && delivery.network && !delivery.custom && plan.assignments) {
+      const preview=action("在图上查看这份提案","map",()=>activate(plan),"op-btn");
+      preview.dataset.inspectOffer=plan.id;
+      body.append(preview);
+    }
+    grid.append(body);
+  }
+  if(!delivery.network)return;
+  const unit=ui.snapshot.scene.delivery.dispatch.unit;
+  const indicators=Object.keys(adopted.verified);
+  const metrics=indicators.map(key=>{
+    const label=["完成量","待分配量"].includes(key)?key+"（"+unit+"）":key;
+    return [label,...plans.map(p=>number(p.verified[key])),node("b",number(adopted.verified[key]))];
+  });
+  const name=id=>objects.get(id)?.name || "待分配";
+  const jobs=Object.keys(delivery.network.jobs);
+  const changed=jobs.filter(key=>plans.some(p=>p.assignments[key]!==adopted.assignments[key]));
+  const byPerson=changed.map(key=>{
+    const link=button(name(key),()=>locate(objects.get(key)),"op-text-btn");
+    link.dataset.diff=key;
+    return [link,...plans.map(p=>name(p.assignments[key])),node("b",name(adopted.assignments[key]))];
+  });
+  const columns=plans.map(p=>p.proposer).concat("最终方案");
+  const checks=box("op-surface op-compare-table",node("h3","同一条件下的核验结果"),
+    rowsTable(["指标",...columns],metrics),
+    node("small","优先级加权量为各项用量乘登记优先级后求和。只核对可行性，不宣称全局最优。"));
+  const differences=box("op-surface op-compare-table",node("h3","去向不同的记录 · "+changed.length+" 项"),
+    changed.length?rowsTable(["对象",...columns],byPerson):node("p","两份建议与最终方案的去向一致。"));
+  target.append(box("op-compare-grid",checks,differences),
+    node("small","显示交付时的完整提案。切换提案或查看最终方案会还原本页试算，不会改写任务、裁决或本体。","op-caption"));
+}
+
+/* The published result stays immutable. Local what-if calculations use only
+ * vetted eligibility edges and keep mandatory locks. No routing service. */
+function dispatchBoard(ui) {
+  const {snapshot, delivery, objects, board, experience, node, box, button, action, icon, svg, interactive,
+    field, range, switcher, stat, number, rowsTable, inspect, locate, context, scrollTo} = ui;
+  const policy = snapshot.scene.delivery.dispatch;
+  const graph = delivery.network;
+  const {jobs, hubs, origins, lanes, locked} = graph;
+  const entries = Object.entries;
+  const keys = Object.keys;
+  const all = keys(jobs);
+  const baseline = delivery.candidate.assignments;
+  const unit = policy.unit;
+  const total = all.reduce((n,key) => n+jobs[key].qty,0);
+  const quantity = n => number(n) + " " + unit;
+  const name = key => objects.get(key)?.name || "待分配";
+  const title = policy.together ? policy.item : ui.types.get("job").name;
+  const controlsDisabled = Boolean(delivery.custom);
+  const data = () => ({closed:new Set(graph.closed), blocked:new Set(graph.blocked), budget:graph.budget,
+    delay:graph.delay, preference:"stable", pinned:{}, simulated:false, plan:{...baseline}});
+  let state = data(), focus = "", tab = "map", filter = "all", query = "", notice = "";
+  let viewScale = 1;
+  const sum = (ids, fn) => ids.reduce((n,k) => n+fn(k), 0);
+  const laneOf = (id, dest) => jobs[id].routes[dest];
+  function track(plan) {
+    const used = Object.fromEntries(keys(hubs).map(k => [k,0]));
+    const traffic = {};
+    let cost=0, carbon=0, assigned=0, duration=0, weight=0, changes=0;
+    for (const [k,target] of entries(plan)) {
+      const lane = laneOf(k,target);
+      const route = lanes[lane], q=jobs[k].qty;
+      cost += q*route.rate;
+      carbon += q*route.carbon;
+      assigned += q;
+      weight += jobs[k].priority*q;
+      duration = Math.max(duration,route.minutes+state.delay);
+      used[target] += q;
+      traffic[lane] = (traffic[lane] || 0)+q;
+      if (baseline[k]!==target) changes++;
+    }
+    return {used, traffic, cost, carbon, assigned, weight, duration, changes};
+  }
+  const original = track(baseline);
+  const capacity = key => state.closed.has(key) ? 0 : hubs[key].capacity;
+  const fixed = () => ({...locked,...state.pinned});
+  function rejected(id, dest, stats) {
+    const row = jobs[id];
+    if (state.closed.has(dest)) return "已停用";
+    const lane = row.routes[dest];
+    if (!lane) return row.rejected[dest].join("、");
+    if (state.blocked.has(lane)) return "线路中断";
+    const route = lanes[lane];
+    if (route.minutes+state.delay > row.deadline) return "超时 "+(route.minutes+state.delay-row.deadline)+" 分钟";
+    if (capacity(dest)-stats.used[dest]<row.qty) return "容量差 "+quantity(row.qty+stats.used[dest]-capacity(dest));
+    if (stats.cost+row.qty*route.rate>state.budget) return "预算差 "+number(stats.cost+row.qty*route.rate-state.budget)+" 元";
+    return "";
+  }
+  function fill() {
+    const pins = fixed(), seed = track(pins);
+    for (const [id,dest] of entries(pins)) {
+      const reason = rejected(id,dest,{used:{[dest]:seed.used[dest]-jobs[id].qty},
+        cost:seed.cost-jobs[id].qty*lanes[laneOf(id,dest)].rate});
+      if (reason) return name(id)+" 已固定到"+name(dest)+"，"+reason+"。请先解除试算固定或更改条件。";
+    }
+    // Compare whole feasible lists, not a single arbitrary sort. The heuristic
+    // deliberately makes no global optimality claim.
+    const available = new Map(all.map(k => [k, keys(jobs[k].routes).filter(dest => !rejected(k,dest,seed))]));
+    let best, score;
+    const cmp = (left,right) => {
+      for (let i=0; i<left.length; i++) if (left[i]!==right[i]) return left[i]-right[i];
+      return 0;
+    };
+    for (const primary of ["original","priority","size","deadline","scarce","count"]) {
+      const rank = k => {
+        const row=jobs[k];
+        return [{original: baseline[k] ? 0:1, priority:-row.priority, size:-row.qty, deadline:row.deadline,
+          scarce:available.get(k).length, count:row.qty}[primary],-row.priority,-row.qty];
+      };
+      const sorted = all.filter(k => !pins[k]).sort((a,b)=>cmp(rank(a),rank(b)) || a.localeCompare(b));
+      for (const mode of ["original","rate","time","space","carbon"]) {
+        const plan={...pins}, stats=track(plan);
+        for (const k of sorted) {
+          const row=jobs[k];
+          const pricing = dest => {
+            const lane=lanes[laneOf(k,dest)];
+            return [{original:baseline[k]===dest ? -1:lane.minutes, rate:lane.rate, time:lane.minutes,
+              space:capacity(dest)-stats.used[dest], carbon:lane.carbon}[mode],lane.rate,lane.minutes];
+          };
+          const dest=available.get(k).filter(d=>!rejected(k,d,stats)).sort((a,b)=>cmp(pricing(a),pricing(b)))[0];
+          if (!dest) continue;
+          plan[k]=dest;
+          stats.cost += row.qty*lanes[laneOf(k,dest)].rate;
+          stats.used[dest] += row.qty;
+        }
+        const s=track(plan);
+        const kept=sum(keys(baseline),k=>plan[k]===baseline[k] ? jobs[k].qty:0);
+        const rankScore={stable:[-kept,-s.assigned,-s.weight,s.cost], coverage:[-s.assigned,-s.weight,s.cost],
+          priority:[-s.weight,-s.assigned,s.cost], economical:[-s.assigned,s.cost,s.carbon]}[state.preference];
+        if (!best || cmp(rankScore,score)<0) {score=rankScore;best=plan;}
+      }
+    }
+    state.plan=best;
+    return "";
+  }
+
+  function change(fn, nextFocus=focus) {
+    if (controlsDisabled) return;
+    const previous=state;
+    state={...state,closed:new Set(state.closed),blocked:new Set(state.blocked),pinned:{...state.pinned},simulated:true};
+    state.previewName="";
+    fn(state);
+    notice=fill();
+    if (notice) state=previous;
+    focus=nextFocus;
+    draw();
+  }
+  function toggle(key, set) {
+    change(s=>s[set].has(key) ? s[set].delete(key) : s[set].add(key),key);
+  }
+  function select(id) {
+    focus=id;
+    notice="";
+    draw();
+  }
+  function reset() {
+    state=data();tab="map";focus="";filter="all";query="";notice="";viewScale=1;
+    draw();
+  }
+  function differences() { return all.filter(k=>state.plan[k]!==baseline[k]); }
+  function delta(val, before, suffix="") {
+    const diff=val-before;
+    return diff ? "较交付 "+(diff>0?"+":"−")+number(Math.abs(diff))+suffix : "与交付一致";
+  }
+  function statistics(s) {
+    const changed = state.simulated;
+    const stats = box("op-stats",
+      stat("已分配", s.assigned, "/ "+quantity(total),changed?delta(s.assigned,original.assigned):"完成率 "+(100*s.assigned/total).toFixed(1)+"%","op-success"),
+      stat("待分配", total-s.assigned,unit,all.length-keys(state.plan).length+" 项待处理",total>s.assigned?"op-warn":""),
+      stat("运输费用","¥"+number(s.cost),"",changed?delta(s.cost,original.cost," 元"):"预算余量 ¥"+number(state.budget-s.cost)),
+      stat("预估排放",s.carbon,"kg",changed?delta(s.carbon,original.carbon," kg"):"按分配量与线路累计"),
+      stat("最长用时",s.duration,"分钟",changed?delta(s.duration,original.duration," 分钟"):keys(s.traffic).length+" 条线路在用"));
+    stats.setAttribute("aria-label","当前方案指标");
+    stats.querySelector("strong").dataset.total=String(s.assigned);
+    return stats;
+  }
+  function background(canvas) {
+    const defs=svg("defs",{});
+    const grid=svg("pattern",{id:"op-grid",width:40,height:40,patternUnits:"userSpaceOnUse"});
+    grid.append(svg("path",{d:"M40 0H0V40",class:"op-grid-line"}),svg("circle",{cx:0,cy:0,r:1,class:"op-dot"}));
+    const bands=svg("pattern",{id:"op-bands",width:16,height:16,patternTransform:"rotate(28)",patternUnits:"userSpaceOnUse"});
+    bands.append(svg("path",{d:"M0 0V16",class:"op-channel"}));
+    defs.append(grid,bands);
+    canvas.append(defs,svg("rect",{x:-10,y:-10,width:980,height:620,fill:"url(#op-grid)"}));
+    // Decorative contours have no geographic or route semantics.
+    for (const [x,y] of [[28,580],[950,18]]) {
+      for(let i=0;i<11;i++) canvas.append(svg("ellipse",{cx:x,cy:y,rx:40+13*i,ry:50+9*i,
+        transform:"rotate(-36 "+x+" "+y+")",class:"op-contour"}));
+    }
+    if (experience.water?.length>1) {
+      const path = experience.water.map(p=>p.join(",")).join(" ");
+      for (const cls of ["op-bank","op-water","op-ripple"]) canvas.append(svg("polyline",{points:path,class:cls,fill:"none"}));
+    }
+    const north=svg("g",{transform:"translate(911 45)",class:"op-north","aria-hidden":true});
+    north.append(svg("text",{x:0,y:-9,"text-anchor":"middle"},"N"),svg("path",{d:"M0 -2L-8 21L0 15L8 21Z"}));
+    canvas.append(north);
+  }
+  function networkMap(stats) {
+    const scene=svg("svg",{viewBox:"0 0 960 600",class:"op-map",role:"group","aria-label":(experience.region||"线路")+"相对位置示意图"});
+    background(scene);
+    const highlight = new Set();
+    for (const [k, lane] of entries(lanes)) {
+      if ([k,lane.origin,lane.hub].includes(focus) || (jobs[focus]&&state.plan[focus]&&laneOf(focus,state.plan[focus])===k)) highlight.add(k);
+    }
+    const ordered=keys(lanes).sort((a,b)=>+(!!stats.traffic[a])-(+!!stats.traffic[b]) || (+highlight.has(a))-(+highlight.has(b)));
+    for(const k of ordered) {
+      const lane=lanes[k], a=origins[lane.origin], b=hubs[lane.hub], count=stats.traffic[k]||0;
+      const hot=highlight.has(k), off=state.blocked.has(k), dim=highlight.size&&!hot;
+      if(!count&&!off&&!hot) continue;
+      const d=`M${a.x} ${a.y} Q${(a.x+b.x)/2+(b.y-a.y)*.15} ${(a.y+b.y)/2-(b.x-a.x)*.15} ${b.x} ${b.y}`;
+      const g=interactive(svg("g",{class:"op-route"+(dim?" is-dim":"")+(off?" is-off":count?" is-used":"")+(hot?" is-hot":""),
+          "data-lane":k}),lane.name+" · "+quantity(count)+" · "+(lane.minutes+state.delay)+" 分钟", ()=>select(k));
+      const width=Math.min(10,2+Math.sqrt(count)*1.45);
+      g.append(svg("path",{d,class:"op-hit"}),svg("path",{d,class:"op-line","stroke-width":count?width:2}));
+      if(count&&!dim) g.append(svg("path",{d,class:"op-flow"}));
+      scene.append(g);
+    }
+    for (const [id,p] of entries({...origins,...hubs})) {
+      const hub=hubs[id], closed=state.closed.has(id);
+      const people=all.filter(k=>jobs[k].origin===id);
+      const amount=hub?stats.used[id]:sum(people.filter(k=>state.plan[k]),k=>jobs[k].qty);
+      const capacityLabel=hub?capacity(id):sum(people,k=>jobs[k].qty);
+      const label=closed?"停用":amount+" / "+capacityLabel;
+      const short=p.name.length>8?p.name.slice(0,7)+"…":p.name;
+      const selected=focus===id || (jobs[focus] && [state.plan[focus],jobs[focus].origin].includes(id))
+        || (lanes[focus] && [lanes[focus].hub,lanes[focus].origin].includes(id));
+      const g=interactive(svg("g",{transform:`translate(${p.x} ${p.y})`,
+        class:"op-point "+(hub?"is-hub":"is-origin")+(closed?" is-off":"")+(selected?" is-selected":""),
+        "data-node":id}),p.name+" · "+label+" "+unit,()=>select(id));
+      const size=Math.max(90,short.length*19+14);
+      const shift=Math.max(size/2+3-p.x,Math.min(957-size/2-p.x,0));
+      const offset=p.y>526?-74:22;
+      g.append(svg("circle",{cx:0,cy:0,r:23,class:"op-halo"}),
+        hub?svg("rect",{x:-12,y:-12,width:24,height:24,rx:6,class:"op-site"}):svg("circle",{r:11,class:"op-site"}),
+        closed?svg("path",{d:"M-5 -5L5 5M-5 5L5 -5",class:"op-stop"}):svg("circle",{r:4,class:"op-core"}),
+        svg("rect",{x:shift-size/2,y:offset,width:size,height:52,rx:9,class:"op-label-bg"}),
+        svg("text",{x:shift,y:offset+20,class:"op-label"},short),
+        svg("text",{x:shift,y:offset+42,class:"op-count"},label));
+      scene.append(g);
+    }
+    const inner=box("op-scale",scene);
+    inner.dataset.scale=viewScale;
+    const viewport=box("op-viewport",inner);
+    const zoom=box("op-zoom", ...[["放大","plus",1],["缩小","minus",-1]].map(([label,glyph,delta])=>{
+      const b=action("",glyph,()=>{viewScale=Math.max(1,Math.min(3,viewScale+delta)); inner.dataset.scale=viewScale;},
+        "op-zoom-btn");
+      b.setAttribute("aria-label",label+"线路图");
+      b.title=label;
+      return b;
+    }));
+    const legend=box("op-legend",node("span",ui.types.get("origin").name+" · 已发 / 需求","origin"),
+      node("span",policy.destination+" · 已用 / 容量","hub"),node("span","线宽表示运量","route"));
+    return box("op-map-frame",viewport,zoom,legend);
+  }
+  function schedule() {
+    const rows=box("op-deadlines");
+    const max=Math.max(...all.map(k=>jobs[k].deadline));
+    for (const k of [...all].sort((a,b)=>jobs[a].deadline-jobs[b].deadline)) {
+      const row=jobs[k], dest=state.plan[k], minute=dest?lanes[laneOf(k,dest)].minutes+state.delay:0;
+      const b=button("",()=>select(k),"op-gantt");
+      const bar=svg("svg",{viewBox:"0 0 500 24",preserveAspectRatio:"none","aria-hidden":"true"});
+      bar.append(svg("rect",{x:0,y:6,width:500*row.deadline/max,height:12,rx:3,class:"op-time-slot"}),
+        svg("rect",{x:0,y:6,width:500*minute/max,height:12,rx:3,class:"op-time-taken"}),
+        svg("path",{d:`M${500*row.deadline/max} 2v20`,class:"op-time-bound"}));
+      b.append(node("span",row.name),bar,node("span",(minute||"待定")+" / "+row.deadline));
+      b.dataset.jobTime=k;
+      b.setAttribute("aria-pressed",String(k===focus));
+      rows.append(b);
+    }
+    return box("op-schedule",node("p","按抵达时限升序 · 实际用时 / 时限（分钟）","op-caption"),rows);
+  }
+
+  function capacityChart(stats) {
+    const rows=box("op-bars");
+    for (const [key,hub] of entries(hubs)) {
+      const stopped=state.closed.has(key), used=stats.used[key], qty=capacity(key);
+      const bar=node("progress");
+      bar.max=Math.max(1,qty);
+      bar.value=used;
+      bar.setAttribute("aria-label",hub.name+"已用量");
+      const b=button("",()=>select(key),"op-bar"+(stopped?" is-off":used===qty?" is-full":""));
+      b.title=stopped ? hub.name+"已停用" : hub.name+" · 总量 "+quantity(hub.total)+" · 预留 "+quantity(policy.reserve)
+        +" · 已用 "+quantity(used)+" · 余量 "+quantity(qty-used);
+      b.setAttribute("aria-label",b.title);
+      b.setAttribute("aria-pressed",String(focus===key));
+      b.dataset.hub=key;
+      b.append(node("span",hub.name),bar,node("b",stopped?"停用":used+" / "+qty));
+      rows.append(b);
+    }
+    return box("op-load",box("op-flex",node("h3",policy.destination+"负荷"),
+      node("small","每处预留 "+quantity(policy.reserve))),rows);
+  }
+  function limits() {
+    const input = field("线路", [["","选择一条线路"], ...entries(lanes).map(([id,l])=>[id,(state.blocked.has(id)?"已中断 · ":"")+l.name])],
+      lanes[focus]?focus:"",select,"route");
+    const controls=box("op-parameters",
+      range("统一延误","delay",state.delay,0,Math.max(90,graph.delay), " 分钟",d=>change(s=>s.delay=d),controlsDisabled),
+      range("可用预算","budget",state.budget,0,Math.min(100000000,Math.max(100,Math.ceil(graph.budget*1.4),policy.budget)), " 元",
+        n=>change(s=>s.budget=n),controlsDisabled));
+    return box("op-limits",box("op-flex",box("op-caption-title",icon("tune"),node("h3","推演条件")),
+      node("small","限本页 · 不写回")),controls,input);
+  }
+  function synopsis(stats) {
+    const header=box("op-flex");
+    const frame=box("op-focus",header);
+    const back = action("全部","refresh",()=>select(""),"op-text-btn");
+    const actionRow=box("op-focus-buttons");
+    const source=action("依据","evidence",()=>locate(objects.get(focus)),"op-text-btn");
+    if (!focus || !objects.has(focus)) {
+      const active=keys(hubs).filter(key=>!state.closed.has(key)&&!Object.values(fixed()).includes(key));
+      const top=active.sort((a,b)=>stats.used[b]-stats.used[a])[0];
+      const waiting=all.filter(k=>!state.plan[k]);
+      header.append(node("h3","调度观察"),node("small", waiting.length+" 项未分配"));
+      const busiest=top&&stats.used[top];
+      const hint=top&&busiest ? name(top)+"当前承接 "+quantity(stats.used[top])+"，可模拟停用并查看改派。"
+        : "点选节点或线路查看约束与流向。";
+      frame.append(node("p",hint));
+      if(top&&!controlsDisabled) {
+        const trigger=action("模拟停用"+name(top),"minus",()=>toggle(top,"closed"),"op-btn op-primary");
+        trigger.dataset.action="disrupt";
+        actionRow.append(trigger);
+      }
+      if(waiting.length) actionRow.append(button("查看待分配",()=>{filter="waiting";query="";draw();scrollTo(board.querySelector(".op-table"));},"op-text-btn"));
+    } else if (hubs[focus] || lanes[focus]) {
+      const hub=hubs[focus],lane=lanes[focus];
+      const set=hub?"closed":"blocked", off=state[set].has(focus);
+      const count=hub?stats.used[focus]:stats.traffic[focus]||0;
+      const meta=hub?(off ? "已停用，本轮不接收，容量和预留均不计入。"
+        : "总量 "+quantity(hub.total)+" · 预留 "+quantity(policy.reserve)+" · 已用 "+quantity(count)+" · 余量 "+quantity(capacity(focus)-count))
+        :("承运 "+quantity(count)+" · "+(lane.minutes+state.delay)+" 分钟 · 每"+unit+" ¥"+lane.rate+" / "+lane.carbon+" kg");
+      header.append(node("h3",name(focus)),back);
+      frame.append(node("p",meta));
+      if(hub) {
+        const fields=ui.types.get("hub").fields;
+        const details=(policy.checks||[]).map(rule=>{
+          const raw=objects.get(focus).properties[rule.supply];
+          return fields.find(f=>f.name===rule.supply).label+" "+(typeof raw==="boolean"?(raw?"有":"无"):raw);
+        });
+        if (details.length) frame.append(node("p",details.join(" · ")));
+      }
+      if(!controlsDisabled) {
+        const trigger=action(off?"恢复使用":(hub?"停用"+policy.destination:"中断线路"),
+          off?"plus":"minus",()=>toggle(focus,set),"op-btn op-primary");
+        trigger.dataset.action=hub?"toggle-hub":"toggle-lane";
+        actionRow.append(trigger);
+      }
+      actionRow.append(source);
+    } else if(jobs[focus]) {
+      const job=jobs[focus], dest=state.plan[focus];
+      header.append(node("h3",job.name),back);
+      frame.append(node("p",quantity(job.qty)+" · 最迟 "+job.deadline+" 分钟 · "+name(job.origin)+" → "+name(dest)));
+      const memberRows=job.members.map(k=>objects.get(k));
+      const features=(policy.checks||[]).map(rule=>{
+        const values = [...new Set(memberRows.map(m=>m.properties[rule.demand]))];
+        const label=ui.types.get("job").fields.find(f=>f.name===rule.demand).label;
+        return rule.operator==="requires" ? (values.includes(true)?label:null) : label+" "+values.join(" / ");
+      }).filter(Boolean);
+      if(features.length) frame.append(node("p",features.join(" · ")));
+      if (!dest) {
+        frame.append(node("p",keys(hubs).map(k=>name(k)+" · "+(rejected(focus,k,stats)||"可追加")).join("，"),"op-reasons"));
+      }
+      if(!controlsDisabled&&!locked[focus]) {
+        const pins={...fixed()};delete pins[focus];
+        const fixedStats=track(pins);
+        const destPick=field("试算固定",[["","自动安排"],...keys(hubs).filter(d=>!rejected(focus,d,fixedStats)).map(d=>[d,name(d)])],
+          state.pinned[focus]||"", val=>change(s=>{if(val) s.pinned[focus]=val;else delete s.pinned[focus];}),"pin");
+        actionRow.append(destPick);
+      }
+      if(locked[focus]) actionRow.append(node("span","本轮已锁定"));
+      actionRow.append(source);
+    } else {
+      header.append(node("h3",name(focus)),back);
+      const items=all.filter(k=>jobs[k].origin===focus);
+      if(items.length) frame.append(node("p","总需求 "+quantity(sum(items,k=>jobs[k].qty))+" · 待分配 "+
+        quantity(sum(items.filter(k=>!state.plan[k]),k=>jobs[k].qty))));
+      actionRow.append(source);
+    }
+    frame.append(actionRow);
+    if(notice) {
+      const msg=node("p",notice,"op-error");
+      msg.setAttribute("role","alert");
+      frame.append(msg);
+    }
+    return frame;
+  }
+  function rollup(stats) {
+    const amount=sum(keys(hubs),capacity);
+    const status=state.simulated?(state.previewName||"本地试算")+" · "+differences().length+" 项变化":"交付方案";
+    const flag=box("op-indicator"+(state.simulated?" is-simulated":""),icon(state.simulated?"tune":"check"),node("span",status));
+    flag.setAttribute("role","status");
+    const resetBtn=action("还原","refresh",reset,"op-btn");
+    resetBtn.dataset.action="reset";
+    resetBtn.disabled=!state.simulated&&!notice;
+    const strategy=field("重排偏好", [["stable","尽量保留原安排"],["coverage","提高覆盖量"],["priority","优先级加权"],["economical","同覆盖量省费用"]],
+      state.preference,val=>change(s=>s.preference=val),"strategy");
+    strategy.querySelector("select").disabled=controlsDisabled;
+    const controlHeader=box("op-toolbar",box("op-inline",flag,node("span",experience.region||snapshot.scene.name,"op-region")),
+      box("op-inline",strategy,resetBtn));
+    const visual=box("op-surface op-visual",
+      box("op-flex op-visual-head",box("op-inline",node("h2",tab==="map"?"线路分布":"抵达时限"),
+        node("small","容量 "+quantity(amount)+" · 已用 "+quantity(stats.assigned))),
+      switcher([["map","示意图","map"],["time","时限","clock"]],tab,value=>{tab=value;draw();},"图表切换")),
+      tab==="map"?networkMap(stats):schedule());
+    const side=box("op-surface op-side",capacityChart(stats),synopsis(stats),limits());
+    const grid=box("op-grid",visual,side);
+    const hint=box("op-caption",node("span",experience.caption || "示意图仅供桌面演练。"),
+      node("span",controlsDisabled?"含自定义核验函数，请在平台发起重算。":
+        "采用方案由本体核验。试算从多组可行排序中比较，不保证全局最优。"));
+    const tags=box("op-tags");
+    for(const [set,label] of [["closed","停用"],["blocked","中断"]]) {
+      for(const k of state[set]) {
+        const t=button(label+" · "+name(k)+" ×",()=>toggle(k,set),"op-tag");
+        t.disabled=controlsDisabled;
+        tags.append(t);
+      }
+    }
+    for(const [key,target] of entries(state.pinned)) {
+      tags.append(button("固定 · "+name(key)+" → "+name(target)+" ×",()=>change(s=>{delete s.pinned[key];},key),"op-tag"));
+    }
+    return [controlHeader,statistics(stats),tags,grid,hint];
+  }
+  function detailTable() {
+    const header=box("op-toolbar",box("op-inline",node("h2",title+"明细"),node("small",all.length+" 项")));
+    const matchesFocus=k=>!focus||[k,jobs[k].origin,state.plan[k],laneOf(k,state.plan[k])].includes(focus);
+    const items=all.filter(k=>({waiting:!state.plan[k],changed:state.plan[k]!==baseline[k],current:matchesFocus(k),all:true})[filter]);
+    const selector=switcher([["all","全部"],["waiting","待分配 "+(all.length-keys(state.plan).length)],
+      ["changed","有变化 "+differences().length],["current","所选关联"]],filter,val=>{filter=val;draw();},"明细范围");
+    const find=node("input");
+    find.type="search";
+    find.value=query;
+    find.placeholder="查找"+title+"或地点";
+    find.setAttribute("aria-label",find.placeholder);
+    header.append(box("op-inline",selector,find));
+    const list=box("op-data");
+    function renderList() {
+      const rows=items.filter(k=> [k,name(k),name(jobs[k].origin),name(state.plan[k])].join(" ").toLowerCase().includes(query.toLowerCase()));
+      const table=rowsTable([title,"起点","用量","优先级","原去向","当前去向","用时 / 时限","费用","排放"],rows.map(k=>{
+        const dest=state.plan[k], row=jobs[k], lane=lanes[laneOf(k,dest)];
+        const link=button(row.name,()=>{select(k);scrollTo(board.querySelector(".op-focus"));},"op-text-btn");
+        link.dataset.job=k;
+        const placement=button((fixed()[k]?"已固定 · ":"")+name(dest),()=>{
+          select(k);scrollTo(board.querySelector(".op-focus"));
+        },dest?"op-placed":"op-pending");
+        placement.dataset.destination=dest||"";
+        return [link,name(row.origin),quantity(row.qty),row.priority,name(baseline[k]),placement,
+          (lane?lane.minutes+state.delay:"—")+" / "+row.deadline+" 分",lane?"¥"+number(lane.rate*row.qty):"—",lane?lane.carbon*row.qty+" kg":"—"];
+      }));
+      table.querySelectorAll("tbody tr").forEach((tr,i)=>{
+        const key=rows[i];
+        if(state.plan[key]!==baseline[key]) tr.classList.add("is-changed");
+        if(focus===key) tr.classList.add("is-active");
+      });
+      list.replaceChildren(rows.length?table:node("p","当前筛选下没有匹配的记录。","op-empty"));
+    }
+    find.addEventListener("input",()=>{query=find.value.trim();renderList();});
+    renderList();
+    return box("op-surface op-table",header,list);
+  }
+  function draw() {
+    const active=document.activeElement?.dataset;
+    const stats=track(state.plan);
+    if(filter==="current"&&!focus)filter="all";
+    board.replaceChildren(...rollup(stats),detailTable());
+    if(focus) inspect(objects.get(focus),true);
+    else inspect(objects.get(all[0]),true);
+    for(const attr of ["control","node","lane","hub","action","choice","jobTime"]) {
+      if(!active?.[attr])continue;
+      [...board.querySelectorAll("[data-"+attr.replace(/[A-Z]/g,c=>"-"+c.toLowerCase())+"]")].find(el=>el.dataset[attr]===active[attr])?.focus({preventScroll:true});
+      break;
+    }
+    context({selected:focus, ...(state.simulated?{simulation:{closed_hubs:[...state.closed],closed_lanes:[...state.blocked],
+      delay_minutes:state.delay,budget:state.budget,assignments:state.plan}}:{})});
+  }
+  draw();
+  function preview(plan) {
+    // Use the exact validated proposal. Re-ranking happens only after the
+    // next interactive edit. Leave the adopted plan immutable.
+    state={...data(),plan:{...plan.assignments},simulated:true,previewName:plan.proposer+"提案"};
+    focus="";query="";notice="";tab="map";filter="all";viewScale=1;
+    draw();
+  }
+  return {select,preview,reset};
+}
+
+/* Paths are traversed from the selected product. A company can have multiple
+ * paths. Keep paths separate from distinct company counts at every level. */
+function industryBoard(ui) {
+  const {snapshot, objects, board, experience, node, box, button, action, field, svg, interactive, walk,
+    byType, switcher, stat, rowsTable, inspect, locate, context, scrollTo} = ui;
+  const products=byType("product");
+  const event=byType("industry-event")[0];
+  const source=walk(event,"subject")[0] || products[0];
+  let product=source, branch="", company="", view="flows", term="", multi=false, change=10, share=25;
+  function derive() {
+    const children=walk(product,"downstream").map(child=>({child,companies:walk(child,"operates",true)}))
+      .sort((a,b)=>b.companies.length-a.companies.length || a.child.id.localeCompare(b.child.id));
+    const paths=new Map();
+    for(const {child,companies} of children) {
+      for(const firm of companies) {
+        if(!paths.has(firm))paths.set(firm,[]);
+        paths.get(firm).push(child);
+      }
+    }
+    const all=[...paths].sort((a,b)=>b[1].length-a[1].length || a[0].name.localeCompare(b[0].name,"zh-CN"));
+    const count=all.reduce((n,[,via])=>n+via.length,0);
+    const overlap=all.filter(([,via])=>via.length>1);
+    const shown=all.filter(([firm,via])=>(!multi || via.length>1)&&(!branch||via.some(item=>item.id===branch))&&
+      [firm.id,firm.name,...via.map(v=>v.name)].join(" ").toLowerCase().includes(term.trim().toLowerCase()));
+    return {children, paths, count, all, overlap, shown};
+  }
+  function select(key) {
+    const obj=objects.get(key);
+    if(obj?.type==="company") {
+      company=key;
+      inspect(obj,true);
+      if(!derive().paths.get(obj)?.some(p=>p.id===branch)) branch="";
+    } else if(obj?.type==="product") {
+      if(derive().children.some(row=>row.child===obj)) {
+        branch=key===branch?"":key;
+      } else {
+        product=obj;branch="";
+      }
+      company="";multi=false;term="";
+      inspect(obj,true);
+    }
+    draw();
+  }
+  function reset() {
+    branch="";company="";term="";multi=false;product=source;change=10;share=25;view="flows";
+    draw();
+  }
+  function flowGraph(data) {
+    const {children,paths,count}=data;
+    if(!children.length) return box("op-empty","当前样例中该产品没有直接下游经营路径。",button("返回事件主体",reset,"op-btn"));
+    const height=Math.max(425,children.length*68+65);
+    const graph=svg("svg",{class:"op-flowchart",viewBox:"0 0 900 "+height,role:"group","aria-label":"下游产品与经营企业的路径分布"});
+    const top=39, span=(height-top-16)/children.length;
+    const defs=svg("defs",{});
+    const pattern=svg("pattern",{id:"i-grid",width:22,height:22,patternUnits:"userSpaceOnUse"});
+    pattern.append(svg("circle",{cx:1,cy:1,r:1,fill:"#384366"}));
+    defs.append(pattern);
+    graph.append(defs,svg("rect",{width:900,height,fill:"url(#i-grid)"}));
+    const text=(x,y,str,cls,anchor="start")=>svg("text",{x,y,class:cls,"text-anchor":anchor},str);
+    graph.append(text(34,34,product===source?"事件主体":"所选产品","op-f-caption"),
+      text(385,34,"直接下游","op-f-caption"),text(792,34,"关联企业","op-f-caption","middle"));
+    const mid=height/2+16;
+    let cursor=mid-Math.min(166,count*4)/2;
+    const colors=["#71E0CD","#8CABFF","#EDBA76","#AB9DFF","#7CC6FC","#E79CCE"];
+    const via=paths.get(objects.get(company)) || [];
+    const max=Math.max(1,...children.map(row=>row.companies.length));
+    children.forEach(({child,companies},i)=>{
+      const n=companies.length, y=top+span*(i+.5), c=colors[i%colors.length];
+      const width=Math.max(1,Math.min(166,count*4)*n/Math.max(count,1));
+      const half=Math.max(1,Math.min(span*.32,n*2));
+      const start=cursor;cursor+=width;
+      const hot=branch?branch===child.id:!company||via.includes(child);
+      const path=`M215 ${start} C296 ${start} 296 ${y-half} 365 ${y-half} L365 ${y+half} C296 ${y+half} 296 ${cursor} 215 ${cursor} Z`;
+      const g=interactive(svg("g",{class:"op-f-branch"+(hot?"":" muted")}),
+        child.name+" · "+n+" 家关联企业",()=>select(child.id));
+      g.append(svg("path",{d:path,fill:c,class:"op-ribbon"}),
+        svg("rect",{"data-branch":child.id,x:364,y:y-22,width:195,height:44,rx:9,fill:"#1E304B",stroke:branch===child.id?c:"#384F70"}),
+        svg("rect",{x:364,y:y-18,width:5,height:36,rx:3,fill:c}),
+        text(382,y+6,child.name.length>10?child.name.slice(0,9)+"…":child.name,"op-f-label"),
+        svg("path",{d:`M559 ${y} H748`,class:"op-f-edge",stroke:c}),
+        svg("rect",{x:580,y:y-6,width:n/max*153,height:12,rx:6,fill:c}),
+        text(791,y+7,n+" 家","op-f-count","middle"));
+      graph.append(g);
+    });
+    const hub=interactive(svg("g",{"data-start":product.id}),product.name,()=>{branch="";company="";draw();});
+    hub.append(svg("rect",{x:29,y:mid-87,width:188,height:174,rx:16,fill:"#1B2C49",stroke:"#495F89"}),
+      text(123,mid-40,product.name.length>10?product.name.slice(0,9)+"…":product.name,"op-f-start","middle"),
+      text(123,mid+11,count,"op-f-total","middle"),text(123,mid+44,"经营路径","op-f-caption","middle"));
+    graph.append(hub);
+    return box("op-flows",graph);
+  }
+  function matrix(data) {
+    const rows=box("op-matrix");
+    const labels=box("op-matrix-row",node("span","业务主档"));
+    for(const {child} of data.children) labels.append(button(child.name,()=>select(child.id),"op-matrix-head"));
+    rows.append(labels);
+    if(!data.all.length) rows.append(node("p","当前没有企业路径","op-caption"));
+    for (const [firm,via] of data.all) {
+      const row=box("op-matrix-row",button(firm.name,()=>select(firm.id),"op-matrix-firm"));
+      for (const {child} of data.children) {
+        const present=via.includes(child);
+        const cell=button(present?"●":"·",()=>select(firm.id),"op-cell"+(present?" yes":""));
+        cell.setAttribute("aria-label",firm.name+(present?" 经营 ":" 无已知路径 ")+child.name);
+        cell.disabled=!present;
+        row.append(cell);
+      }
+      rows.append(row);
+    }
+    return rows;
+  }
+  function detail(data) {
+    const selected=objects.get(company)||objects.get(branch)||product;
+    const group=data.children.find(e=>e.child===selected);
+    const affected=group?.companies||[];
+    const via=data.paths.get(selected);
+    const title=via?"企业经营路径":group?"下游产品":"覆盖范围";
+    const panel=box("op-focus op-industry-focus",box("op-flex",node("h3",title),
+      action("查看依据","evidence",()=>locate(selected),"op-text-btn")),node("strong",selected.name));
+    if(via) {
+      const flow=box("op-paths");
+      for(const child of via) flow.append(button(product.name+" → "+child.name,()=>select(child.id),"op-tag"));
+      panel.append(flow,node("p","该企业按编码计 1 家，沿 "+via.length+" 条经营路径关联。"));
+    } else if(group) {
+      const common=affected.filter(f=>data.paths.get(f).length>1);
+      panel.append(node("p",affected.length+" 家关联企业，其中 "+common.length+" 家还经营其他下游产品。"),
+        box("op-tags",...affected.slice(0,3).map(f=>button(f.name,()=>select(f.id),"op-tag"))));
+    } else {
+      const leader=data.children[0];
+      panel.append(node("p",leader?leader.child.name+"关联 "+leader.companies.length+" 家。多条经营路径可以指向同一家企业，汇总按企业编码去重。":"样例中没有下游关联。"));
+    }
+    if(data.all.length) panel.append(action("定位企业清单","arrow",()=>scrollTo(board.querySelector(".op-table")),"op-btn op-primary"));
+    return panel;
+  }
+  function whatIf() {
+    const body=box("op-assumption",box("op-flex",node("h3","成本敏感性"),node("small","假设试算")));
+    const delta=node("b");
+    const bar=node("progress");bar.max=50;bar.setAttribute("aria-label","单位成本增幅");
+    function update() {
+      delta.textContent="+"+(change*share/100).toFixed(2)+"%";
+      bar.value=change*share/100;
+      sendContext();
+    }
+    const slider=(label,id,value,max,setter)=>{
+      const slider=ui.range(label,id,value,0,max,"%",setter);
+      slider.querySelector("input").addEventListener("input",e=>setter(e.target.valueAsNumber));
+      return slider;
+    };
+    body.append(slider("原材料涨幅","price",change,50,n=>{change=n;update();}),
+      slider("该原料成本占比","share",share,100,n=>{share=n;update();}),
+      box("op-flex",node("span","单位成本增幅"),delta),bar,
+      node("p","涨幅 × 占比，假设用量与其他成本不变。参数为手动假设，未使用企业财报。","op-caption"));
+    update();
+    return body;
+  }
+  function ledger() {
+    const search=node("input");
+    search.type="search";
+    search.placeholder="企业名称或编码";
+    search.setAttribute("aria-label",search.placeholder);
+    search.value=term;
+    const total=node("small");
+    const list=box("op-data");
+    function show() {
+      const {shown}=derive();
+      total.textContent=shown.length+" 家"+(branch?" · "+objects.get(branch).name:"");
+      const table=rowsTable(["企业名称","企业编码","关联的下游产品","路径数","核查"],shown.map(([firm,via])=>{
+        const link=button(firm.name,()=>{
+          select(firm.id);
+          scrollTo(board.querySelector(".op-industry-focus"));
+        },"op-text-btn");
+        link.dataset.object=firm.id;
+        return [link,firm.id,box("op-inline",...via.map(p=>button(p.name,()=>select(p.id),"op-tag"))),via.length,
+          button("原始依据",()=>locate(firm),"op-text-btn")];
+      }));
+      list.replaceChildren(shown.length?table:node("p","没有匹配的候选企业。","op-empty"));
+    }
+    search.addEventListener("input",()=>{term=search.value;show();});
+    const seg=switcher([["all","全部路径"],["multi","跨产品经营"]],multi?"multi":"all",value=>{
+      multi=value==="multi";draw();
+    },"核查范围");
+    const left=box("op-inline",node("h2","候选企业"),total);
+    if(branch) left.append(button("清除产品筛选 ×",()=>select(branch),"op-tag"));
+    show();
+    return box("op-surface op-table",box("op-toolbar",left,box("op-inline",seg,search)),list);
+  }
+  function sendContext() {
+    context({subject:product.id,branch,selected:company||branch||product.id,assumptions:{price_change:change,cost_share:share}});
+  }
+  function draw() {
+    const data=derive();
+    const picker=field("起始产品",products.map(p=>[p.id,p.name]),product.id,value=>{
+      product=objects.get(value);company="";branch="";term="";multi=false;draw();
+    },"product");
+    const header=box("op-toolbar",box("op-inline",box("op-indicator",ui.icon("network"),
+      node("span",product===source&&event?event.name:"产品探索")),node("span",experience.region,"op-region")),
+      box("op-inline",picker,action("还原","refresh",reset)));
+    const stats=box("op-stats op-industry-stats",stat("直接下游",data.children.length,"种","按产品编码归集"),
+      stat("候选企业",data.all.length,"家","按企业编码去重","op-success"),
+      stat("经营路径",data.count,"条","主体 → 产品 → 企业"),
+      stat("跨产品经营",data.overlap.length,"家","至少两种下游产品"));
+    const visual=box("op-surface op-visual",box("op-flex op-visual-head",box("op-inline",node("h2","经营关系"),
+      node("small","选择下游产品以联动企业清单")),switcher([["flows","流向","network"],["matrix","矩阵"]],view,id=>{view=id;draw();},"关系图表")),
+      view==="flows"?flowGraph(data):matrix(data));
+    const side=box("op-surface op-side",detail(data),whatIf());
+    board.replaceChildren(header,stats,box("op-grid",visual,side),node("p",experience.caption,"op-caption"),ledger());
+    inspect(objects.get(company)||objects.get(branch)||product,true);
+    sendContext();
+  }
+  draw();
+  return {select};
+}
+
+/* Domain workspaces use the same published objects and links as the Agent's record view. */
+(() => {
+  "use strict";
+  const snapshot = JSON.parse(document.getElementById("scene-snapshot").textContent);
+  const kind = snapshot.scene.delivery?.capability || snapshot.scene.kind;
+  const titles = {"supply-impact": "影响分析", "shelter-allocation": "安置调配", "service-recovery": "恢复进程",
+    "resource-dispatch": "调度推演"};
+  const spec = snapshot.scene.delivery?.workspace;
+  if (!spec && !Object.hasOwn(titles, kind)) return;
+
+  const objects = new Map(snapshot.objects.map(o => [o.id, o]));
+  const byType = type => snapshot.objects.filter(o => o.type === type);
+  const relations = new Map(snapshot.models.flatMap(m => m.links).map(r => [r.id, r.name]));
+  const types = new Map(snapshot.models.flatMap(m => m.objects).map(t => [t.id, t]));
+  const outgoing = new Map(), incoming = new Map();
+  function index(map, key, edge) {
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(edge);
+  }
+  for (const e of snapshot.links || []) {
+    if (!objects.has(e.source) || !objects.has(e.target)) continue;
+    index(outgoing, e.source, e);
+    index(incoming, e.target, e);
+  }
+  function walk(obj, relation, reverse = false) {
+    const links = (reverse ? incoming : outgoing).get(obj?.id) || [];
+    return [...new Set(links.filter(e => e.type === relation).map(e => reverse ? e.source : e.target))].map(id => objects.get(id));
+  }
+  function node(tag, content, className) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (content != null) el.textContent = String(content);
+    return el;
+  }
+  function button(label, action, className) {
+    const el = node("button", label, className);
+    el.type = "button";
+    el.addEventListener("click", action);
+    return el;
+  }
+  function field(label, opts, initial, onChange, key) {
+    const wrapper = node("label", label, "ew-field");
+    const el = node("select");
+    el.dataset.control = key;
+    for (const [value, name] of opts) el.add(new Option(name, value));
+    if (initial != null) el.value = initial;
+    el.addEventListener("change", () => onChange(el.value));
+    wrapper.append(el);
+    return wrapper;
+  }
+  function rowsTable(headings, rows) {
+    const wrap = node("div", null, "ew-table-wrap"), table = node("table");
+    const head = table.createTHead().insertRow();
+    for (const heading of headings) {
+      const th = node("th", heading);
+      th.scope = "col";
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const cells of rows) {
+      const row = body.insertRow();
+      for (const cell of cells) {
+        const td = row.insertCell();
+        if (cell instanceof Node) td.append(cell);
+        else td.textContent = cell ?? "未注明";
+      }
+    }
+    wrap.append(table);
+    return wrap;
+  }
+  function statCards(items) {
+    const section = node("div", null, "ew-stats");
+    for (const [label, value] of items) {
+      const card = node("div");
+      card.append(node("span", label), node("strong", value));
+      section.append(card);
+    }
+    return section;
+  }
+  function sourceLink(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+      const a = node("a", "查看发布原文 ↗");
+      a.href = url.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    } catch { return null; }
+  }
+
+  const heading = document.querySelector(".page-header");
+  // A custom shell may put the details beside the workspace. Only toggle
+  // outermost record containers so we preserve the app's own hidden state.
+  const recordRoots = [...document.querySelectorAll("#filter-bar, #summary, .workspace, #result-list, #result-detail")];
+  const recordSections = recordRoots.filter(el => !recordRoots.some(parent => parent !== el && parent.contains(el)));
+  const nav = node("nav", null, "ew-nav");
+  nav.setAttribute("aria-label", "应用视图");
+  const workspace = node("section", null, "ew-workspace");
+  workspace.id = "domain-workspace";
+  const content = node("div", null, "ew-main");
+  const lineage = node("aside", null, "ew-lineage");
+  lineage.setAttribute("aria-label", "证据链");
+  workspace.append(content, lineage);
+  heading.after(nav, workspace);
+  const workButton = button(spec?.title ?? titles[kind], () => showView(true));
+  const recordsButton = button("原始记录", () => showView(false));
+  nav.append(workButton, recordsButton);
+  // app.js runs before the platform views. Move the actual nodes to preserve
+  // their listeners and local state across tab changes.
+  const extraViews = new Map();
+  function showView(work, selected = null) {
+    workspace.hidden = !work;
+    const records = !work && !selected;
+    recordSections.forEach(el => { el.hidden = !records; });
+    workButton.setAttribute("aria-pressed", String(work));
+    recordsButton.setAttribute("aria-pressed", String(records));
+    for (const [panel, tab] of extraViews) {
+      panel.hidden = panel !== selected;
+      tab.setAttribute("aria-pressed", String(panel === selected));
+    }
+  }
+
+  let trail = [];
+  function inspect(obj, reset = false) {
+    if (!obj) return;
+    if (reset) trail = [];
+    const visited = trail.findIndex(o => o.id === obj.id);
+    if (visited >= 0) trail = trail.slice(0, visited);
+    trail.push(obj);
+    const schema = types.get(obj.type);
+    const typeName = schema?.name || obj.type;
+    const source = sourceLink(obj.properties?.url || obj.properties?.source_url);
+    lineage.replaceChildren(node("h2", "证据链"));
+    const breadcrumbs = node("div", null, "ew-trail");
+    trail.slice(0,-1).forEach(item => {
+      breadcrumbs.append(button(item.name, () => inspect(item), "ew-link"), document.createTextNode(" › "));
+    });
+    breadcrumbs.append(node("span", typeName));
+    const title = node("h3", obj.name);
+    title.dataset.objectId = obj.id;
+    lineage.append(breadcrumbs, title);
+    const dl = node("dl", null, "ew-props");
+    const properties = obj.properties || {};
+    for (const f of schema?.fields || []) {
+      if (!(f.name in properties) || ["source_id", "source_url", "url"].includes(f.name)) continue;
+      const row = node("div");
+      row.append(node("dt", f.label || f.name), node("dd", properties[f.name] ?? "未注明"));
+      dl.append(row);
+    }
+    if (dl.children.length) lineage.append(dl);
+    if (source) lineage.append(source);
+    const groupMap = new Map();
+    for (const reverse of [false, true]) {
+      for (const edge of (reverse ? incoming : outgoing).get(obj.id) || []) {
+        const near = objects.get(reverse ? edge.source : edge.target);
+        const rel = relations.get(edge.type) || edge.type;
+        const key = reverse ? (types.get(near.type)?.name || near.type) + " · " + rel + " → 本条" : rel;
+        if (!groupMap.has(key)) groupMap.set(key, new Map());
+        groupMap.get(key).set(near.id, near);
+      }
+    }
+    for (const [name, neighbors] of groupMap) {
+      const details = node("details", null, "ew-related");
+      details.append(node("summary", name + "（" + neighbors.size + "）"));
+      for (const next of neighbors.values()) {
+        const b = button(next.name, () => inspect(next), "ew-link");
+        b.dataset.target = next.id;
+        details.append(b);
+      }
+      lineage.append(details);
+    }
+  }
+  function drill(obj, label) {
+    if (!obj) return "未注明";
+    const b = button(label ?? obj.name, () => inspect(obj, true), "ew-link");
+    b.dataset.object = obj.id;
+    return b;
+  }
+  function section(title, text) {
+    const s = node("div", null, "ew-block");
+    s.append(node("h2", title));
+    if (text) s.append(node("p", text, "ew-note"));
+    content.append(s);
+    return s;
+  }
+  const number = value => Number(value).toLocaleString("zh-CN", {maximumFractionDigits: 6});
+  function supplyImpact() {
+    const products = byType("product");
+    if (!products.length) return;
+    const sourceEvent = byType("industry-event")[0];
+    const defaultProduct = walk(sourceEvent, "subject")[0] || products[0];
+    const block = section("原材料影响分析", "沿直接下游产品及企业经营关系筛选待核查企业。");
+    const output = node("div");
+    function render(id) {
+      const product = objects.get(id);
+      const downstream = walk(product, "downstream");
+      const paths = new Map();
+      for (const item of downstream) {
+        for (const company of walk(item, "operates", true)) {
+          if (!paths.has(company)) paths.set(company, []);
+          paths.get(company).push(item);
+        }
+      }
+      const rows = Array.from(paths, ([company, items]) => {
+        const links = node("div");
+        for (const item of items) links.append(drill(item), document.createTextNode(" "));
+        return [drill(company), links];
+      });
+      output.replaceChildren(statCards([["起始产品", product.name], ["直接下游产品", downstream.length], ["候选企业", paths.size]]),
+        rowsTable(["企业", "经营的下游产品"], rows));
+      inspect(product, true);
+    }
+    block.append(field("起始产品", products.map(p => [p.id, p.name]), defaultProduct.id, render, "product"), output);
+    render(defaultProduct.id);
+  }
+
+  function shelterAllocation() {
+    const decision = snapshot.shelter_decision;
+    const custom = decision && snapshot.verified_delivery?.custom;
+    const households = byType("household");
+    const unavailable = new Set(decision?.closed_site_ids || decision?.closed_ids || []);
+    if (decision?.closed) unavailable.add(decision.closed);
+    const shelters = byType("shelter").filter(s => !unavailable.has(s.id));
+    const hasEligibility = snapshot.links.some(edge => edge.type === "eligible");
+    const allowed = new Map(households.map(h => [h, hasEligibility ? walk(h, "eligible") : shelters]));
+    const needs = h => Number(h.properties.people);
+    const usable = (h, s) => !h.properties.accessible || s.properties.accessible;
+    const block = section("安置方案", decision
+      ? (decision.site ? `演练中已关闭${decision.site}。` : "") +
+        `无障碍需求 ${decision.need} 人，可用 ${decision.capacity} 个名额。采用「${decision.title}」。`
+      : "按家庭整体分配。优先安排高优先级家庭，同等优先级先处理选择较少的家庭。");
+    const output = node("div");
+    function allocate(closed, retained = new Map()) {
+      const remaining = new Map(shelters.filter(s => s.id !== closed).map(s => [s, Number(s.properties.capacity)]));
+      const placements = new Map();
+      function place(h, s) {
+        placements.set(h, s);
+        remaining.set(s, remaining.get(s) - needs(h));
+      }
+      for (const [h, s] of retained) {
+        if (s && remaining.has(s)) place(h, s);
+      }
+      const options = h => allowed.get(h).filter(s => remaining.has(s) && usable(h, s) && remaining.get(s) >= needs(h));
+      const pending = households.filter(h => !placements.has(h));
+      pending.sort((a,b) => {
+        if (decision) {
+          const accessible = Number(b.properties.accessible) - Number(a.properties.accessible);
+          const size = decision.id === "small" ? needs(a) - needs(b) : 0;
+          return accessible || size || b.properties.priority - a.properties.priority
+            || needs(b) - needs(a) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        }
+        return b.properties.priority - a.properties.priority
+          || options(a).length - options(b).length || needs(b) - needs(a) || a.id.localeCompare(b.id);
+      });
+      for (const h of pending) {
+        const candidates = options(h).sort((a,b) => Number(a.properties.accessible) - Number(b.properties.accessible)
+          || remaining.get(a) - remaining.get(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+        if (candidates.length) place(h, candidates[0]);
+      }
+      return placements;
+    }
+    const original = decision?.assignments
+      ? new Map(Object.entries(decision.assignments).map(([home, site]) => [objects.get(home), objects.get(site)]))
+      : allocate("");
+    function render(closed) {
+      // Offline pages cannot execute extension code. A further closure can
+      // show who is displaced, but only the workbench can approve a new plan.
+      const plan = !closed ? original : custom
+        ? new Map([...original].filter(([, site]) => site.id !== closed))
+        : allocate(closed, original);
+      const served = [...plan.keys()].reduce((sum,h) => sum + needs(h), 0);
+      const demand = households.reduce((sum,h) => sum + needs(h), 0);
+      const changed = households.filter(h => plan.get(h) !== original.get(h)).length;
+      const spare = new Map(shelters.filter(s => s.id !== closed).map(s => [s, Number(s.properties.capacity)]));
+      for (const [home, site] of plan) spare.set(site, spare.get(site) - needs(home));
+      function waitingReason(h) {
+        const open = allowed.get(h).filter(s => spare.has(s));
+        if (!open.length) return "没有开放且可匹配的安置点";
+        const candidates = open.filter(s => usable(h, s));
+        if (!candidates.length) return "没有可用的无障碍安置点";
+        const max = Math.max(...candidates.map(s => spare.get(s)));
+        if (custom && max >= needs(h)) return closed
+          ? "需回到工作台重新核验" : "受「" + custom.name + "」约束，暂不能追加";
+        return max === 0 ? "可匹配安置点已满" : `整户需 ${needs(h)} 人，单点最多余 ${max} 个名额`;
+      }
+      const table = rowsTable(["家庭", "人数", "需求", "安置点", "方案变化", "等待原因"], households.map(h => {
+        const site = plan.get(h), prior = original.get(h);
+        return [drill(h), needs(h), h.properties.accessible ? "无障碍" : "普通",
+          site ? drill(site) : "等待安置", prior === site ? "—" : (prior?.name || "等待安置") + " → " + (site?.name || "等待安置"),
+          site ? "—" : waitingReason(h)];
+      }));
+      output.replaceChildren(statCards([["已安置人数", served], ["待安置人数", demand-served], ["安排有变的家庭", changed]]), table);
+      if (closed) {
+        const note = node("div", null, "ew-preview");
+        note.setAttribute("role", "status");
+        const selected = [...unavailable, closed].map(id => objects.get(id).name).join("、");
+        note.append(node("strong", custom ? "停用影响 · 尚未重新分配" : "本地试算 · 未提交"),
+          node("p", custom ? "仅列出受停用影响的家庭，保留其他原安排。请回到工作台执行自定义核验和重新分配。"
+            : "本地模拟重排，保留其他安置点的已入住家庭。原始方案与任务回放保持不变。"),
+          node("p", "正式重算请返回工作台，核对累计停用点和需保留的安排。停用点为" + selected + "。"));
+        output.prepend(note);
+        inspect(objects.get(closed), true);
+      }
+    }
+    block.append(field(unavailable.size ? "再关闭一个安置点" : "模拟关闭安置点",
+      [["", unavailable.size ? "维持核验方案" : "全部开放"], ...shelters.map(s => [s.id,s.name])], "", render, "closed"), output);
+    render("");
+    if (households[0]) inspect(households[0], true);
+  }
+
+  function serviceRecovery() {
+    const milestones = byType("milestone").sort((a,b) => a.properties.date.localeCompare(b.properties.date) || a.id.localeCompare(b.id));
+    const services = byType("service");
+    const dates = [...new Set(milestones.map(m => m.properties.date))];
+    if (!dates.length) return;
+    let cutoff = dates[dates.length - 1], serviceId = "";
+    const block = section("恢复进程", "随评估日期查看当时已公开的服务状态、适用范围和依据。");
+    const controls = node("div", null, "ew-controls");
+    const output = node("div");
+    function render() {
+      const visible = milestones.filter(m => m.properties.date <= cutoff && (!serviceId || walk(m, "evaluates-service").some(s => s.id === serviceId)));
+      const rows = [...visible].reverse().map(m => {
+        const p = m.properties;
+        const source = walk(m, "cites")[0];
+        return [p.date, drill(m), p.scope || "—", p.status || "—", p.detail || "—",
+          sourceLink(p.source_url || source?.properties?.url || source?.properties?.source_url) || "未注明"];
+      });
+      output.replaceChildren(statCards([["截至日期", cutoff], ["当前记录", visible.length], ["所选服务", objects.get(serviceId)?.name || "全部"]]),
+        rowsTable(["公开日期", "事件", "范围", "状态", "进展", "出处"], rows));
+      if (visible.length) inspect(visible.at(-1), true);
+      else lineage.replaceChildren(node("h2", "证据链"), node("p", "截至所选日期尚无该服务的公开记录。"));
+    }
+    controls.append(field("截至日期", dates.map(d => [d,d]), cutoff, v => {cutoff=v; render();}, "date"),
+      field("服务", [["", "全部服务"], ...services.map(s => [s.id,s.name])], "", v => {serviceId=v; render();}, "service"));
+    block.append(controls, output);
+    render();
+  }
+  function configuredView(view) {
+    const schema = types.get(view.object_type);
+    const fields = new Map(schema.fields.map(f => [f.name, f.label || f.name]));
+    const rows = byType(view.object_type);
+    const block = section(view.title, view.description);
+    const controls = node("div", null, "ew-controls");
+    const output = node("div");
+    const filters = new Map();
+    function input(label, type, key) {
+      const wrapper = node("label", label, "ew-field");
+      const control = node("input");
+      control.type = type;
+      control.dataset.control = key;
+      if (type === "number") control.step = "any";
+      control.placeholder = type === "search" ? "搜索名称" : "不限";
+      control.addEventListener("input", render);
+      wrapper.append(control);
+      controls.append(wrapper);
+      return control;
+    }
+    const search = input(schema.name + "名称", "search", "query");
+    for (const key of view.filters || []) {
+      const options = [...new Set(rows.map(r => r.properties[key]))];
+      const element = field(fields.get(key), [["", "全部"], ...options.map(v => [v,v])], "", render, "filter-" + key);
+      filters.set(key, element.querySelector("select"));
+      controls.append(element);
+    }
+    const minimum = view.minimum_field && input("最低" + fields.get(view.minimum_field), "number", "minimum");
+    const reset = button("重置筛选", () => {
+      search.value = "";
+      if (minimum) minimum.value = "";
+      for (const select of filters.values()) select.value = "";
+      render();
+    }, "ew-link");
+    controls.append(reset);
+    block.append(controls, output);
+
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const matches = rows.filter(row => row.name.toLowerCase().includes(term)
+        && (!minimum || !minimum.value || row.properties[view.minimum_field] >= minimum.valueAsNumber)
+        && [...filters].every(([key, select]) => !select.value || row.properties[key] === select.value));
+      if (view.sort_desc) matches.sort((a, b) => b.properties[view.sort_desc] - a.properties[view.sort_desc]);
+      const stats = [["匹配记录", String(matches.length)]];
+      for (const key of view.totals || []) {
+        stats.push([fields.get(key) + "合计", number(matches.reduce((sum,r) => sum + r.properties[key], 0))]);
+      }
+      output.replaceChildren(statCards(stats));
+      if (view.group_by && matches.length) {
+        const groups = new Map();
+        for (const row of matches) index(groups, row.properties[view.group_by], row);
+        const panel = node("div", null, "ew-groups");
+        panel.append(node("span", "按" + fields.get(view.group_by) + "查看", "ew-note"));
+        for (const [name, items] of groups) {
+          const select = filters.get(view.group_by);
+          const group = button(name + " · " + items.length, () => {
+            select.value = select.value === name ? "" : name;
+            render();
+          }, "ew-group");
+          group.dataset.group = name;
+          group.setAttribute("aria-pressed", String(select.value === name));
+          panel.append(group);
+        }
+        output.append(panel);
+      }
+      if (!matches.length) {
+        output.append(node("p", "未找到符合条件的记录，请调整筛选。", "ew-note"));
+        lineage.replaceChildren(node("h2", "证据链"), node("p", "暂无可查看的记录。"));
+        return;
+      }
+      const headings = [schema.name, ...view.columns.map(k => fields.get(k) + (k === view.sort_desc ? " ↓" : ""))];
+      output.append(rowsTable(headings, matches.map(row => [drill(row), ...view.columns.map(k =>
+        typeof row.properties[k] === "boolean" ? (row.properties[k] ? "是" : "否") : row.properties[k])])));
+      inspect(matches[0], true);
+    }
+    render();
+  }
+  function customVerification(custom, offer) {
+    // Match the workbench summary. Only additional fields come from the custom check.
+    const standard = new Set(["rows", "served", "waiting", "summary", "verified", "assignments", "title",
+      "rationale", "risk", "objective", "preferred", "reason", "conflict", "id", "producer", "proposer",
+      "decision", "function", "validation", "revision", "result", "violation"]);
+    const summary = node("aside", null, "ew-custom");
+    summary.setAttribute("aria-label", "自定义函数核验摘要");
+    const caption = node("div", null, "ew-custom-caption");
+    caption.append(node("strong", "自定义核验"), node("span", custom.name + " · v" + custom.version));
+    const rows = node("dl");
+    function addRow(label, fields, empty) {
+      const row = node("div"), values = node("dd");
+      for (const [key, value] of fields) {
+        const text = value == null || value === "" ? "未填写"
+          : typeof value === "boolean" ? (value ? "是" : "否")
+          : typeof value === "object" ? JSON.stringify(value) : String(value);
+        const item = node("span");
+        item.append(node("span", key), node("b", text));
+        values.append(item);
+      }
+      if (!fields.length) values.textContent = empty;
+      row.append(node("dt", label), values);
+      rows.append(row);
+    }
+    addRow("现场参数", custom.inputs.map(input => [input.label || input.code, input.value]), "未传入额外参数");
+    addRow("质量复算", Object.entries(offer).filter(([key]) => !standard.has(key)), "通过");
+    summary.append(caption, rows);
+    return summary;
+  }
+  const modules = {"supply-impact": supplyImpact, "shelter-allocation": shelterAllocation, "service-recovery": serviceRecovery};
+  const delivery = snapshot.verified_delivery;
+  if (delivery) {
+    const offer = delivery.candidate;
+    const panel = section("本次核验方案", offer.title);
+    panel.classList.add("ew-approved");
+    panel.append(node("p", offer.summary || offer.rationale));
+    if (delivery.custom) panel.append(customVerification(delivery.custom, offer));
+    panel.append(node("small", "核验函数 " + delivery.function.code + " · " + delivery.function.revision.slice(0, 12)
+      + "　场景版本 " + delivery.scene_revision.slice(0, 12)));
+    if (spec && offer.assignments) {
+      const list = node("dl", null, "ew-assignments");
+      for (const [item, dest] of Object.entries(offer.assignments)) {
+        const origin = node("dt", objects.get(item)?.name || item);
+        const target = node("dd", objects.get(dest)?.name || dest);
+        origin.dataset.item = item;
+        target.dataset.destination = dest;
+        list.append(origin, target);
+      }
+      if (!list.children.length) list.append(node("dd", "暂无分配记录"));
+      panel.append(list);
+    }
+  }
+  const studio = !!snapshot.scene.delivery?.experience && typeof operations === "function";
+  if (spec) configuredView(spec);
+  else if (kind !== "resource-dispatch" && !(kind === "supply-impact" && studio)) modules[kind]();
+  if (kind === "resource-dispatch" || studio) {
+    operations({kind, snapshot, delivery, heading, nav, content, workspace, lineage, objects, types,
+      node, button, field, walk, byType, rowsTable, inspect, number, drill, showView, recordsButton});
+  }
+  for (const panel of document.querySelectorAll("section[data-app-view]")) {
+    // A layout section must never take the list or other core controls with it.
+    const reserved = ".page-header, .workspace, #app-title, #app-description, #filter-bar, #summary, #result-list, #result-detail, #domain-workspace";
+    if (panel.parentElement !== document.body || panel.matches(reserved) || panel.querySelector(reserved)) {
+      panel.removeAttribute("data-app-view");
+      continue;
+    }
+    const title = panel.dataset.appView.trim();
+    const tab = button(title, () => showView(false, panel));
+    tab.dataset.control = "app-view";
+    panel.setAttribute("aria-label", title);
+    recordsButton.before(tab);
+    workspace.after(panel);
+    extraViews.set(panel, tab);
+  }
+  showView(true);
+})();
+
+})();</script>
+</body>
+</html>

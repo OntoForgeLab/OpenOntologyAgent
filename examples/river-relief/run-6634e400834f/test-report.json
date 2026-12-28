@@ -1,0 +1,109 @@
+[
+  {
+    "run_id": "run-6634e400834f",
+    "artifact_id": "TestReport",
+    "version": 1,
+    "producer": "tester",
+    "visibility": [
+      "public"
+    ],
+    "source_refs": [],
+    "content": {
+      "ok": true,
+      "scene": "river-relief",
+      "capability": "resource-dispatch",
+      "objects_checked": 110,
+      "observed": {
+        "assignments": {
+          "F01": "H1",
+          "F02": "H2",
+          "F03": "H2",
+          "F04": "H1",
+          "F06": "H1",
+          "F07": "H3",
+          "F08": "H3",
+          "F09": "H2",
+          "F10": "H5",
+          "F13": "H3",
+          "F14": "H3",
+          "F15": "H4",
+          "F16": "H5",
+          "F17": "H5",
+          "F18": "H4"
+        }
+      },
+      "record_browser": {
+        "object_type": "group",
+        "ids": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "F07",
+          "F08",
+          "F09",
+          "F10",
+          "F11",
+          "F12",
+          "F13",
+          "F14",
+          "F15",
+          "F16",
+          "F17",
+          "F18"
+        ],
+        "filtered_ids": [
+          "F01"
+        ]
+      },
+      "domain_checks": [
+        "resource-dispatch",
+        "shell-contract",
+        "desktop-overflow",
+        "independent-allocation",
+        "map-nodes",
+        "arrival-chart",
+        "compare-map",
+        "disruption-restore",
+        "budget-restore",
+        "route-interruption",
+        "proposal-comparison",
+        "designer-charts",
+        "record-membership",
+        "record-details"
+      ],
+      "browser": "offline Chromium",
+      "verification": {
+        "function": {
+          "code": "dispatch",
+          "revision": "5548ffedc5b27bf982bf18ee961bbbd2f69f59914722b0554f7fa670c337b8e9"
+        },
+        "option_id": "metric_plan",
+        "scene_revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18",
+        "sha256": "8d80622aed12bd2a18708661f444e4448066758acfaffe5ee1013c8192454434"
+      }
+    },
+    "created_at": "2026-12-28T02:46:15.189895+00:00"
+  },
+  {
+    "run_id": "run-6634e400834f",
+    "artifact_id": "BuildArtifact",
+    "version": 1,
+    "producer": "tester",
+    "visibility": [
+      "public"
+    ],
+    "source_refs": [],
+    "content": {
+      "ok": true,
+      "path": "dist/index.html",
+      "bytes": 196274,
+      "sha256": "8d80622aed12bd2a18708661f444e4448066758acfaffe5ee1013c8192454434",
+      "source_revision": "sha256:dac45f93f29c0d2cfd06daf4286a826d195e0c921e884b0a647f21c5aaebfbe1",
+      "demo_url": "/api/agent/runs/run-6634e400834f/demo"
+    },
+    "created_at": "2026-12-28T02:46:15.195036+00:00"
+  }
+]

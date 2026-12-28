@@ -1,0 +1,123 @@
+{
+  "river-relief": {
+    "revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18",
+    "data_snapshot": "dataset-84219d4f96282a9d09e2aae6",
+    "function": {
+      "code": "dispatch",
+      "revision": "5548ffedc5b27bf982bf18ee961bbbd2f69f59914722b0554f7fa670c337b8e9"
+    },
+    "objects": 110,
+    "links": 178,
+    "object_digest": "4cfd048323c8db829c9c12dcf2d079f994d95945fa3662f389618a08c39fc3c7",
+    "link_digest": "4f7cd1dbf1bb8c8578507cf3cb394085918a6bbbbf535e8030e4ed31a638d0e7",
+    "target": "F13",
+    "related": [
+      "F13",
+      "J13_1",
+      "J13_2",
+      "notes"
+    ],
+    "metrics": {
+      "delta-beds-sum": 48,
+      "delta-group-n": 18,
+      "delta-lane-n": 27,
+      "delta-people-sum": 53
+    },
+    "verification": {
+      "option_id": "domain_plan",
+      "sha256": "8c8f2b4e3dde7a03b7bc345395aba631461897bfc38d9e94f17e0f707dd65d44",
+      "summary": "已分配 43 人，待分配 10 人。费用 1049 元，最长 66 分钟。"
+    }
+  },
+  "bay-coldchain": {
+    "revision": "2fb5292aa0773b80e32445e3f787d39339bfe88dfbe12779df803fc31a9f9aa0",
+    "data_snapshot": "dataset-19ddb384c56878f77908a6a2",
+    "function": {
+      "code": "dispatch",
+      "revision": "5548ffedc5b27bf982bf18ee961bbbd2f69f59914722b0554f7fa670c337b8e9"
+    },
+    "objects": 81,
+    "links": 120,
+    "object_digest": "bf25b6153219c90b6fdf34a5b6cbf4cecd5f859bf463caf3476887de2b4dcf11",
+    "link_digest": "56ccd4ba1814b9c303eb576e20f4eff0804d6f88eeb5c62ad7333d38545f0bae",
+    "target": "J01_1",
+    "related": [
+      "C01",
+      "J01_1",
+      "O1"
+    ],
+    "metrics": {
+      "bay-group-n": 18,
+      "bay-lane-n": 27,
+      "bay-pallets-sum": 107,
+      "bay-slots-sum": 98
+    },
+    "verification": {
+      "option_id": "domain_plan",
+      "sha256": "91225895977784fa228d2e63ed25773fd975877cf336bd4a2a503446851ee9dd",
+      "summary": "已分配 81 托，待分配 26 托。费用 4561 元，最长 72 分钟。"
+    }
+  },
+  "supply-rubber": {
+    "revision": "2037678675b44fa6dd12739bd0a476ea64fa9a19a209fa82da23b829ec9783f4",
+    "data_snapshot": "dataset-e504e16837046459215bb5cd",
+    "function": {
+      "code": "downstream",
+      "revision": "ecc88843b4370bc801cc12ffaaebd1bc948dc9f1911ad3d63d28c5184389edc7"
+    },
+    "objects": 212,
+    "links": 485,
+    "object_digest": "f8bb2f4e055ace77aa28fa78a524c4bbb9f3bb59590abd23ee4ff661e41eeaf8",
+    "link_digest": "3b94e54d2b3bb0ba30a1094363d8b87e386a8dad032b1c6c8297b67a23238aa5",
+    "target": "product-10",
+    "related": [
+      "company-103",
+      "company-13",
+      "company-14",
+      "company-16",
+      "company-18",
+      "company-22",
+      "company-24",
+      "company-27",
+      "company-3",
+      "company-31",
+      "company-34",
+      "company-36",
+      "company-4",
+      "company-42",
+      "company-46",
+      "company-5",
+      "company-61",
+      "company-66",
+      "company-69",
+      "company-76",
+      "company-80",
+      "company-86",
+      "company-88",
+      "company-90",
+      "company-96",
+      "company-97",
+      "industry-3",
+      "product-10",
+      "product-18",
+      "product-20",
+      "product-22",
+      "product-3",
+      "product-32",
+      "product-37",
+      "product-4",
+      "product-40",
+      "product-43",
+      "product-5"
+    ],
+    "metrics": {
+      "companies": 103,
+      "event-count": 1,
+      "products": 44
+    },
+    "verification": {
+      "option_id": "metric_plan",
+      "sha256": "74ab027d037af260602d03270bc970e71e1753e05e94861e30d435ed365ce440"
+    }
+  }
+}

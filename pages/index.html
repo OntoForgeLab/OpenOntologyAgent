@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title · OpenOntologyAgent</title>
+  <meta name="description" content="$intro">
+  <meta property="og:title" content="OpenOntologyAgent · $title">
+  <meta property="og:description" content="$intro">
+  <meta property="og:image" content="https://ontoforgelab.github.io/OpenOntologyAgent/river-relief/preview.jpg">
+  <link rel="icon" href="brand.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="zh-CN" href="./index.html">
+  <link rel="alternate" hreflang="en" href="./en.html">
+  <script src="capacity.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <strong><img width="32" height="32" src="brand.svg" alt="">OpenOntologyAgent</strong>
+      <a class="docs" href="$repo/blob/main/$guide">$docs</a>
+      <a href="$other">$switch</a>
+      <a class="github" href="$repo">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="intro">
+        <small>$label</small>
+        <h1>$title</h1>
+        <p>$intro</p>
+        <div class="links">
+          <a class="primary" href="#apps">$explore <span aria-hidden="true">↓</span></a>
+          <a href="$repo/blob/v0.1.0/data/scene-packages/river-relief.json#L64-L90">$rules <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <section class="sim" aria-labelledby="capacity">
+        <div class="sim-head">
+          <div><small>$example</small><h2 id="capacity">$capacity</h2></div>
+          <output aria-label="$available"><strong>$usable</strong> / $total</output>
+        </div>
+        <p>$hint</p>
+        <div class="shelters" style="--slots:$slots">$shelters
+        </div>
+        <div class="legend">
+          <span>$available</span><span>$reserved</span><span>$disabled</span>
+          <button type="button" disabled>$reset</button>
+        </div>
+        <div class="detail"><p>$summary</p><a href="river-relief/index.html">$full →</a></div>
+      </section>
+    </div>
+    <h2 id="apps">$gallery</h2>
+    <div class="grid">$cards
+    </div>
+    <p class="note">$note</p>
+  </main>
+  <footer><span>OntoForgeLab / OpenOntologyAgent</span><a href="$repo/blob/main/LICENSE">$license</a></footer>
+</body>
+</html>

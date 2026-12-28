@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">OpenOntologyAgent总体架构</title>
+  <desc id="diagram-desc">工作台提交需求并展示运行结果。Python 协调器通过 A2A 向研发角色派发任务。角色通过 MCP 查询 Python 本体服务、使用工程工具，并按需访问模型网关。SQLite 和运行工作区保存任务、版本、证据和交付文件。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0 0 L9 4 L0 8 Z" fill="#375d79"/>
+    </marker>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #142f43; }
+      .canvas { fill: #fff; }
+      .band { fill: #12374e; }
+      .service { fill: #edf5fd; stroke: #a7c3de; stroke-width: 2; }
+      .node { fill: #fff; stroke: #8ab1d4; stroke-width: 2; }
+      .tool { fill: #eff9f6; stroke: #8cbeb1; stroke-width: 2; }
+      .gateway { fill: #f7f6fc; stroke: #b8b3d6; stroke-width: 2; }
+      .store { fill: #f2f5f7; stroke: #b8cad5; stroke-width: 2; }
+      .edge { fill: none; stroke: #375d79; stroke-width: 2.8; marker-end: url(#arrow); }
+      .heading { font-size: 29px; font-weight: 650; }
+      .label { font-size: 25px; font-weight: 600; }
+      .detail { font-size: 22px; fill: #314d61; }
+      .caption { font-size: 21px; font-weight: 500; fill: #345b79; }
+      .white { fill: #fff; }
+      .teal { fill: #075d50; }
+      .purple { fill: #524483; }
+    </style>
+  </defs>
+  <rect class="canvas" width="1200" height="1200"/>
+  <text class="heading" x="40" y="65">OpenOntologyAgent · 总体架构</text>
+  <g id="architecture" transform="translate(0 70)">
+  <g id="regions">
+    <rect class="service" x="38" y="205" width="1124" height="263" rx="20"/>
+    <rect class="store" x="38" y="776" width="1124" height="148" rx="18"/>
+    <path d="M596 802 V898" stroke="#b8cad5" stroke-width="2"/>
+  </g>
+  <g id="connectors">
+    <path class="edge" d="M248 132 V203"/>
+    <path class="edge" d="M743 205 V134"/>
+    <path class="edge" d="M465 330 H731"/>
+    <path class="edge" d="M733 402 H467"/>
+    <path class="edge" d="M158 468 V552"/>
+    <path class="edge" d="M535 468 V552"/>
+    <path class="edge" d="M913 468 V552"/>
+  </g>
+  <g id="nodes">
+    <rect class="band" x="38" y="34" width="1124" height="98" rx="18"/>
+    <rect class="node" x="67" y="285" width="398" height="154" rx="14"/>
+    <rect class="node" x="733" y="285" width="398" height="154" rx="14"/>
+    <rect class="tool" x="38" y="554" width="357" height="185" rx="16"/>
+    <rect class="tool" x="421" y="554" width="357" height="185" rx="16"/>
+    <rect class="gateway" x="804" y="554" width="358" height="185" rx="16"/>
+  </g>
+  <g id="labels">
+    <text class="heading white" x="70" y="94">研发工作台 · React</text>
+    <text class="detail white" x="1128" y="93" text-anchor="end">场景与团队配置　　任务管理　　应用预览　　运行回放</text>
+    <text class="caption" x="268" y="176">需求与人工指令</text>
+    <text class="caption" x="763" y="176">进度、产物与回放</text>
+    <text class="heading" x="68" y="255">Agent 服务 · Python</text>
+    <text class="label" x="94" y="326">任务协调器</text>
+    <text class="detail" x="94" y="370">生成依赖图，调度就绪任务</text>
+    <text class="detail" x="94" y="406">处理人工裁决、重做与返工</text>
+    <text class="caption" x="599" y="316" text-anchor="middle">A2A 派发任务</text>
+    <text class="caption" x="599" y="388" text-anchor="middle">同步执行状态</text>
+    <text class="label" x="760" y="326">研发团队</text>
+    <text class="detail" x="760" y="370">产品、领域、来源、指标</text>
+    <text class="detail" x="760" y="406">架构、开发、测试</text>
+    <text class="caption" x="176" y="518">MCP 查询</text>
+    <text class="caption" x="553" y="518">MCP 调用</text>
+    <text class="caption" x="931" y="518">模型请求</text>
+    <text class="label teal" x="64" y="601">本体服务 · Python</text>
+    <text class="detail" x="64" y="649">发布快照，查询对象与关系</text>
+    <text class="detail" x="64" y="689">通过 OSI 和 Cube 计算指标</text>
+    <text class="label teal" x="447" y="601">工程工具</text>
+    <text class="detail" x="447" y="649">读取资料，写入源码与测试</text>
+    <text class="detail" x="447" y="689">构建网页，执行浏览器验收</text>
+    <text class="label purple" x="830" y="601">模型网关</text>
+    <text class="detail" x="830" y="649">按运行绑定的模型版本</text>
+    <text class="detail" x="830" y="689">处理需求、设计和代码生成</text>
+    <text class="label" x="69" y="833">共享数据库 · SQLite</text>
+    <text class="detail" x="69" y="878">场景版本、任务状态、工件、事件和裁决</text>
+    <text class="label" x="626" y="833">运行工作区 · 按运行编号隔离</text>
+    <text class="detail" x="626" y="878">数据快照、应用源码、测试文件和构建结果</text>
+  </g>
+  </g>
+  <g id="delivery">
+    <rect class="band" x="38" y="1030" width="1124" height="128" rx="18"/>
+    <text class="label white" x="68" y="1081">交付结果</text>
+    <text class="detail white" x="68" y="1124">离线网页与应用源码</text>
+    <text class="label white" x="412" y="1081">质量验证</text>
+    <text class="detail white" x="412" y="1124">测试报告与文件摘要</text>
+    <text class="label white" x="773" y="1081">协作回放</text>
+    <text class="detail white" x="773" y="1124">角色交接、工具调用和决策记录</text>
+  </g>
+</svg>

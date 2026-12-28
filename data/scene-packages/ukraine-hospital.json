@@ -1,0 +1,565 @@
+{
+  "format_version": 1,
+  "upgrade_from": ["d1113cdf34081914ed36f98eaaec4b83e47f60992b5d9e2b1ac3ad31cbc27d03"],
+  "scene": {
+    "id": "ukraine-hospital",
+    "kind": "service-recovery",
+    "name": "乌克兰儿童医院诊疗恢复评估",
+    "summary": "2024 年 7 月儿童医院事件后的诊疗接续与院区修复",
+    "business_rules": "按资料公开日期重建当时可知的状态，区分治疗接续、异地诊疗和院区工程完工。",
+    "model_ids": [
+      "conflict-recovery"
+    ],
+    "template_id": "conflict-recovery",
+    "team_id": "team-service-recovery",
+    "delivery": {
+      "capability": "service-recovery",
+      "requirement": "选择日期与服务，对照儿童患者转诊、异地诊疗和院区工程修复记录。",
+      "specialty": "service-recovery",
+      "acceptance": [
+        "截至 2024-07-19 可看到已记录的跨境转诊",
+        "诊疗接续和院区工程分列"
+      ],
+      "team": {
+        "id": "team-service-recovery",
+        "name": "冲突事件与公共服务恢复研发团队",
+        "agent_ids": [
+          "product",
+          "architect",
+          "developer",
+          "tester",
+          "recovery-expert",
+          "metrics",
+          "source-review"
+        ]
+      },
+      "agents": [
+        {
+          "id": "recovery-expert",
+          "name": "公共服务恢复评估专家",
+          "instructions": "按资料公开日期重建当时可知的状态，区分治疗接续、异地诊疗和院区工程完工。",
+          "tools": [
+            "ontology_get_snapshot",
+            "ontology_query_objects",
+            "ontology_get_related"
+          ],
+          "outputs": [
+            "DomainContract"
+          ],
+          "specialties": [
+            "service-recovery"
+          ]
+        }
+      ]
+    }
+  },
+  "model_refs": [
+    {
+      "id": "conflict-recovery",
+      "revision": "v2"
+    }
+  ],
+  "objects": [
+    {
+      "id": "recovery-event",
+      "type": "recovery-event",
+      "name": "2024 年 7 月儿童医院事件后的诊疗接续与院区修复",
+      "properties": {
+        "event_name": "2024 年 7 月儿童医院事件后的诊疗接续与院区修复",
+        "sector": "医疗"
+      }
+    },
+    {
+      "id": "recipients",
+      "type": "population",
+      "name": "儿童患者",
+      "properties": {
+        "population_name": "儿童患者"
+      }
+    },
+    {
+      "id": "provider",
+      "type": "organization",
+      "name": "儿童医院及承接机构",
+      "properties": {
+        "organization_name": "儿童医院及承接机构"
+      }
+    },
+    {
+      "id": "who",
+      "type": "source-document",
+      "name": "儿童患者转诊简报",
+      "properties": {
+        "url": "https://www.who.int/europe/news/item/19-07-2024-ukrainian-children-living-with-cancer-transferred-to-germany-from-damaged-kyiv-paediatric-hospital",
+        "publisher": "世界卫生组织",
+        "date": "2024-07-19",
+        "detail": "记录 8 名患癌儿童的转诊。"
+      }
+    },
+    {
+      "id": "org-0",
+      "type": "reporting-body",
+      "name": "世界卫生组织",
+      "properties": {
+        "publisher_name": "世界卫生组织",
+        "source_count": 1
+      }
+    },
+    {
+      "id": "briefing",
+      "type": "source-document",
+      "name": "工作恢复情况通报",
+      "properties": {
+        "url": "https://www.president.gov.ua/en/news/prezident-i-persha-ledi-vidvidali-likarnyu-ohmatdit-ta-oznaj-92389",
+        "publisher": "乌克兰总统办公室",
+        "date": "2024-07-27",
+        "detail": "通报科室异地运行与服务恢复。"
+      }
+    },
+    {
+      "id": "org-1",
+      "type": "reporting-body",
+      "name": "乌克兰总统办公室",
+      "properties": {
+        "publisher_name": "乌克兰总统办公室",
+        "source_count": 1
+      }
+    },
+    {
+      "id": "completion",
+      "type": "source-document",
+      "name": "诊疗综合楼修复公告",
+      "properties": {
+        "url": "https://www.kmu.gov.ua/en/news/moz-v-okhmatdyti-vidbuvsia-zakhid-z-nahody-zavershennia-vidnovlennia-likuvalno-diahnostychnoho-kompleksu",
+        "publisher": "乌克兰卫生部",
+        "date": "2026-08-31",
+        "detail": "该项工程完工时点。"
+      }
+    },
+    {
+      "id": "org-2",
+      "type": "reporting-body",
+      "name": "乌克兰卫生部",
+      "properties": {
+        "publisher_name": "乌克兰卫生部",
+        "source_count": 1
+      }
+    },
+    {
+      "id": "service-1",
+      "type": "service",
+      "name": "肿瘤诊疗",
+      "properties": {
+        "service_name": "肿瘤诊疗",
+        "sector": "医疗"
+      }
+    },
+    {
+      "id": "facility-1",
+      "type": "facility",
+      "name": "接收医疗机构",
+      "properties": {
+        "facility_name": "接收医疗机构"
+      }
+    },
+    {
+      "id": "mode-1",
+      "type": "service-mode",
+      "name": "跨境转诊",
+      "properties": {
+        "mode_name": "跨境转诊"
+      }
+    },
+    {
+      "id": "indicator-1",
+      "type": "indicator",
+      "name": "已记录转诊人数",
+      "properties": {
+        "indicator_name": "已记录转诊人数"
+      }
+    },
+    {
+      "id": "milestone-1",
+      "type": "milestone",
+      "name": "转诊接续",
+      "properties": {
+        "date": "2024-07-19",
+        "status": "转诊接续",
+        "scope": "8 名儿童",
+        "detail": "世卫组织记录 8 名患癌儿童转至德国继续治疗。",
+        "source_url": "https://www.who.int/europe/news/item/19-07-2024-ukrainian-children-living-with-cancer-transferred-to-germany-from-damaged-kyiv-paediatric-hospital"
+      }
+    },
+    {
+      "id": "service-2",
+      "type": "service",
+      "name": "骨髓移植",
+      "properties": {
+        "service_name": "骨髓移植",
+        "sector": "医疗"
+      }
+    },
+    {
+      "id": "facility-2",
+      "type": "facility",
+      "name": "承接医院",
+      "properties": {
+        "facility_name": "承接医院"
+      }
+    },
+    {
+      "id": "mode-2",
+      "type": "service-mode",
+      "name": "异地服务",
+      "properties": {
+        "mode_name": "异地服务"
+      }
+    },
+    {
+      "id": "indicator-2",
+      "type": "indicator",
+      "name": "提供服务方式",
+      "properties": {
+        "indicator_name": "提供服务方式"
+      }
+    },
+    {
+      "id": "milestone-2",
+      "type": "milestone",
+      "name": "异地运行",
+      "properties": {
+        "date": "2024-07-27",
+        "status": "异地运行",
+        "scope": "科室",
+        "detail": "7 月 27 日通报该科室当时在基辅其他医院运行。",
+        "source_url": "https://www.president.gov.ua/en/news/prezident-i-persha-ledi-vidvidali-likarnyu-ohmatdit-ta-oznaj-92389"
+      }
+    },
+    {
+      "id": "service-3",
+      "type": "service",
+      "name": "慢性血液透析",
+      "properties": {
+        "service_name": "慢性血液透析",
+        "sector": "医疗"
+      }
+    },
+    {
+      "id": "milestone-3",
+      "type": "milestone",
+      "name": "异地运行",
+      "properties": {
+        "date": "2024-07-27",
+        "status": "异地运行",
+        "scope": "科室",
+        "detail": "当期通报记录慢性血液透析由其他医院承接。",
+        "source_url": "https://www.president.gov.ua/en/news/prezident-i-persha-ledi-vidvidali-likarnyu-ohmatdit-ta-oznaj-92389"
+      }
+    },
+    {
+      "id": "service-4",
+      "type": "service",
+      "name": "院区诊疗设施",
+      "properties": {
+        "service_name": "院区诊疗设施",
+        "sector": "医疗"
+      }
+    },
+    {
+      "id": "facility-3",
+      "type": "facility",
+      "name": "诊疗综合楼",
+      "properties": {
+        "facility_name": "诊疗综合楼"
+      }
+    },
+    {
+      "id": "mode-3",
+      "type": "service-mode",
+      "name": "工程修复",
+      "properties": {
+        "mode_name": "工程修复"
+      }
+    },
+    {
+      "id": "indicator-3",
+      "type": "indicator",
+      "name": "工程完工",
+      "properties": {
+        "indicator_name": "工程完工"
+      }
+    },
+    {
+      "id": "milestone-4",
+      "type": "milestone",
+      "name": "综合楼修复完工",
+      "properties": {
+        "date": "2026-08-31",
+        "status": "综合楼修复完工",
+        "scope": "综合楼",
+        "detail": "卫生部宣布该院诊疗综合楼修复工作完成。",
+        "source_url": "https://www.kmu.gov.ua/en/news/moz-v-okhmatdyti-vidbuvsia-zakhid-z-nahody-zavershennia-vidnovlennia-likuvalno-diahnostychnoho-kompleksu"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "type": "published-by",
+      "source": "who",
+      "target": "org-0"
+    },
+    {
+      "id": "link-2",
+      "type": "published-by",
+      "source": "briefing",
+      "target": "org-1"
+    },
+    {
+      "id": "link-3",
+      "type": "published-by",
+      "source": "completion",
+      "target": "org-2"
+    },
+    {
+      "id": "link-4",
+      "type": "affects",
+      "source": "recovery-event",
+      "target": "service-1"
+    },
+    {
+      "id": "link-5",
+      "type": "for-group",
+      "source": "service-1",
+      "target": "recipients"
+    },
+    {
+      "id": "link-6",
+      "type": "run-by",
+      "source": "service-1",
+      "target": "provider"
+    },
+    {
+      "id": "link-7",
+      "type": "assesses-event",
+      "source": "milestone-1",
+      "target": "recovery-event"
+    },
+    {
+      "id": "link-8",
+      "type": "cites",
+      "source": "milestone-1",
+      "target": "who"
+    },
+    {
+      "id": "link-9",
+      "type": "evaluates-service",
+      "source": "milestone-1",
+      "target": "service-1"
+    },
+    {
+      "id": "link-10",
+      "type": "records-facility",
+      "source": "milestone-1",
+      "target": "facility-1"
+    },
+    {
+      "id": "link-11",
+      "type": "recorded-mode",
+      "source": "milestone-1",
+      "target": "mode-1"
+    },
+    {
+      "id": "link-12",
+      "type": "measures",
+      "source": "milestone-1",
+      "target": "indicator-1"
+    },
+    {
+      "id": "link-13",
+      "type": "facility-of-service",
+      "source": "service-1",
+      "target": "facility-1"
+    },
+    {
+      "id": "link-14",
+      "type": "affects",
+      "source": "recovery-event",
+      "target": "service-2"
+    },
+    {
+      "id": "link-15",
+      "type": "for-group",
+      "source": "service-2",
+      "target": "recipients"
+    },
+    {
+      "id": "link-16",
+      "type": "run-by",
+      "source": "service-2",
+      "target": "provider"
+    },
+    {
+      "id": "link-17",
+      "type": "assesses-event",
+      "source": "milestone-2",
+      "target": "recovery-event"
+    },
+    {
+      "id": "link-18",
+      "type": "cites",
+      "source": "milestone-2",
+      "target": "briefing"
+    },
+    {
+      "id": "link-19",
+      "type": "evaluates-service",
+      "source": "milestone-2",
+      "target": "service-2"
+    },
+    {
+      "id": "link-20",
+      "type": "records-facility",
+      "source": "milestone-2",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-21",
+      "type": "recorded-mode",
+      "source": "milestone-2",
+      "target": "mode-2"
+    },
+    {
+      "id": "link-22",
+      "type": "measures",
+      "source": "milestone-2",
+      "target": "indicator-2"
+    },
+    {
+      "id": "link-23",
+      "type": "facility-of-service",
+      "source": "service-2",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-24",
+      "type": "affects",
+      "source": "recovery-event",
+      "target": "service-3"
+    },
+    {
+      "id": "link-25",
+      "type": "for-group",
+      "source": "service-3",
+      "target": "recipients"
+    },
+    {
+      "id": "link-26",
+      "type": "run-by",
+      "source": "service-3",
+      "target": "provider"
+    },
+    {
+      "id": "link-27",
+      "type": "assesses-event",
+      "source": "milestone-3",
+      "target": "recovery-event"
+    },
+    {
+      "id": "link-28",
+      "type": "cites",
+      "source": "milestone-3",
+      "target": "briefing"
+    },
+    {
+      "id": "link-29",
+      "type": "evaluates-service",
+      "source": "milestone-3",
+      "target": "service-3"
+    },
+    {
+      "id": "link-30",
+      "type": "records-facility",
+      "source": "milestone-3",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-31",
+      "type": "recorded-mode",
+      "source": "milestone-3",
+      "target": "mode-2"
+    },
+    {
+      "id": "link-32",
+      "type": "measures",
+      "source": "milestone-3",
+      "target": "indicator-2"
+    },
+    {
+      "id": "link-33",
+      "type": "facility-of-service",
+      "source": "service-3",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-34",
+      "type": "affects",
+      "source": "recovery-event",
+      "target": "service-4"
+    },
+    {
+      "id": "link-35",
+      "type": "for-group",
+      "source": "service-4",
+      "target": "recipients"
+    },
+    {
+      "id": "link-36",
+      "type": "run-by",
+      "source": "service-4",
+      "target": "provider"
+    },
+    {
+      "id": "link-37",
+      "type": "assesses-event",
+      "source": "milestone-4",
+      "target": "recovery-event"
+    },
+    {
+      "id": "link-38",
+      "type": "cites",
+      "source": "milestone-4",
+      "target": "completion"
+    },
+    {
+      "id": "link-39",
+      "type": "evaluates-service",
+      "source": "milestone-4",
+      "target": "service-4"
+    },
+    {
+      "id": "link-40",
+      "type": "records-facility",
+      "source": "milestone-4",
+      "target": "facility-3"
+    },
+    {
+      "id": "link-41",
+      "type": "recorded-mode",
+      "source": "milestone-4",
+      "target": "mode-3"
+    },
+    {
+      "id": "link-42",
+      "type": "measures",
+      "source": "milestone-4",
+      "target": "indicator-3"
+    },
+    {
+      "id": "link-43",
+      "type": "facility-of-service",
+      "source": "service-4",
+      "target": "facility-3"
+    }
+  ]
+}

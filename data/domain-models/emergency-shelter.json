@@ -1,0 +1,337 @@
+{
+  "id": "emergency-shelter",
+  "revision": "v2",
+  "name": "应急资源与安置",
+  "objects": [
+    {
+      "id": "source-document",
+      "name": "来源资料",
+      "description": "来源资料",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "reference",
+          "label": "演练资料编号",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "publisher",
+          "label": "发布机构",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "origin",
+          "label": "资料来源",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "detail",
+          "label": "资料说明",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "name": "灾害事件",
+      "description": "灾害事件",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "event_name",
+          "label": "灾害名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "affected_communities",
+          "label": "演练涉及社区数",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "name": "社区",
+      "description": "社区",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "community_name",
+          "label": "社区名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "household_count",
+          "label": "演练纳入家庭数",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "household",
+      "name": "家庭",
+      "description": "家庭",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "people",
+          "label": "家庭人数",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "accessible",
+          "label": "需无障碍",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "priority",
+          "label": "安置优先级",
+          "type": "integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "shelter",
+      "name": "安置点",
+      "description": "安置点",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "capacity",
+          "label": "可用名额",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "accessible",
+          "label": "提供无障碍服务",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "requirement",
+      "name": "安置需求",
+      "description": "安置需求",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "requirement_name",
+          "label": "需求摘要",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "people",
+          "label": "需要安置人数",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "accessible",
+          "label": "需要无障碍条件",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "exercise",
+      "name": "演练方案",
+      "description": "演练方案",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "exercise_name",
+          "label": "演练名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "exercise_type",
+          "label": "演练形式",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "organization",
+      "name": "组织",
+      "description": "组织",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "organization_name",
+          "label": "组织名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "managed_sites",
+          "label": "负责安置点数",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "resource",
+      "name": "资源",
+      "description": "资源",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "resource_name",
+          "label": "资源名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "capacity",
+          "label": "安置名额",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "constraint",
+      "name": "分配约束",
+      "description": "分配约束",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "constraint_name",
+          "label": "约束名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "rule",
+          "label": "约束说明",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "eligible",
+      "name": "可选安置点",
+      "source": "household",
+      "target": "shelter",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "lives-in",
+      "name": "所在社区",
+      "source": "household",
+      "target": "community",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "requires",
+      "name": "提出需求",
+      "source": "household",
+      "target": "requirement",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "hosts",
+      "name": "提供资源",
+      "source": "shelter",
+      "target": "resource",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "run-by",
+      "name": "运营机构",
+      "source": "shelter",
+      "target": "organization",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "affects",
+      "name": "影响社区",
+      "source": "flood",
+      "target": "community",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "covers",
+      "name": "处置事件",
+      "source": "exercise",
+      "target": "flood",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "constrained",
+      "name": "遵循约束",
+      "source": "exercise",
+      "target": "constraint",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "uses",
+      "name": "备选场所",
+      "source": "exercise",
+      "target": "shelter",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "documents",
+      "name": "资料依据",
+      "source": "exercise",
+      "target": "source-document",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "for-community",
+      "name": "服务社区",
+      "source": "shelter",
+      "target": "community",
+      "cardinality": "N:N"
+    }
+  ],
+  "summary": "将家庭需求、候选安置点和容量约束用于分配与重排。",
+  "business_rules": "家庭同行，按可用容量和无障碍条件匹配场所。",
+  "metrics": [
+    {
+      "id": "household-count",
+      "name": "待安置家庭",
+      "object_type": "household",
+      "unit": "户",
+      "kind": "count"
+    },
+    {
+      "id": "requested-places",
+      "name": "安置需求人数",
+      "object_type": "household",
+      "unit": "人",
+      "kind": "sum",
+      "field": "people"
+    },
+    {
+      "id": "shelter-capacity",
+      "name": "开放总容量",
+      "object_type": "shelter",
+      "unit": "人",
+      "kind": "sum",
+      "field": "capacity"
+    }
+  ]
+}

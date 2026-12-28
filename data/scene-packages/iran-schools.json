@@ -1,0 +1,496 @@
+{
+  "format_version": 1,
+  "upgrade_from": ["2e46e62a07c486a6d0e3cecd40acd9b44ca7bed263a47647543171653bcdd70e"],
+  "scene": {
+    "id": "iran-schools",
+    "kind": "service-recovery",
+    "name": "伊朗学校修复与复课评估",
+    "summary": "2026 年冲突后的教育连续性及校舍恢复",
+    "business_rules": "分别评估设施修复、授课方式和学生实际参与。保留报告的统计日期、地理范围和指标分母。",
+    "model_ids": [
+      "conflict-recovery"
+    ],
+    "template_id": "conflict-recovery",
+    "team_id": "team-service-recovery",
+    "delivery": {
+      "capability": "service-recovery",
+      "requirement": "选择报告日期，比较教育设施修复与线下教学的阶段状态。",
+      "specialty": "service-recovery",
+      "acceptance": [
+        "区分教育设施与学校",
+        "同时看到设施修复和远程授课",
+        "不把全国开学推断成每校实到"
+      ],
+      "team": {
+        "id": "team-service-recovery",
+        "name": "冲突事件与公共服务恢复研发团队",
+        "agent_ids": [
+          "product",
+          "architect",
+          "developer",
+          "tester",
+          "recovery-expert",
+          "metrics",
+          "source-review"
+        ]
+      },
+      "agents": [
+        {
+          "id": "recovery-expert",
+          "name": "公共服务恢复评估专家",
+          "instructions": "分别评估设施修复、授课方式和学生实际参与。保留报告的统计日期、地理范围和指标分母。",
+          "tools": [
+            "ontology_get_snapshot",
+            "ontology_query_objects",
+            "ontology_get_related"
+          ],
+          "outputs": [
+            "DomainContract"
+          ],
+          "specialties": [
+            "service-recovery"
+          ]
+        }
+      ]
+    }
+  },
+  "model_refs": [
+    {
+      "id": "conflict-recovery",
+      "revision": "v2"
+    }
+  ],
+  "objects": [
+    {
+      "id": "recovery-event",
+      "type": "recovery-event",
+      "name": "2026 年冲突后的教育连续性及校舍恢复",
+      "properties": {
+        "event_name": "2026 年冲突后的教育连续性及校舍恢复",
+        "sector": "教育"
+      }
+    },
+    {
+      "id": "recipients",
+      "type": "population",
+      "name": "学生",
+      "properties": {
+        "population_name": "学生"
+      }
+    },
+    {
+      "id": "provider",
+      "type": "organization",
+      "name": "伊朗教育系统",
+      "properties": {
+        "organization_name": "伊朗教育系统"
+      }
+    },
+    {
+      "id": "april",
+      "type": "source-document",
+      "name": "人道情况通报第 3 期",
+      "properties": {
+        "url": "https://iran.un.org/sites/default/files/2026-07/Issue%20No.%2003%20%20As%20of%2016%20April%202026.pdf#page=6",
+        "publisher": "联合国人道事务协调厅",
+        "date": "2026-04-16",
+        "detail": "教育设施与学校统计范围。"
+      }
+    },
+    {
+      "id": "org-0",
+      "type": "reporting-body",
+      "name": "联合国人道事务协调厅",
+      "properties": {
+        "publisher_name": "联合国人道事务协调厅",
+        "source_count": 3
+      }
+    },
+    {
+      "id": "may",
+      "type": "source-document",
+      "name": "人道情况通报第 4 期",
+      "properties": {
+        "url": "https://iran.un.org/sites/default/files/2026-07/Issue%20No.%2004%20%20As%20of%201%20May%202026.pdf#page=4",
+        "publisher": "联合国人道事务协调厅",
+        "date": "2026-05-01",
+        "detail": "学校修复、远程教学和学生到校条件。"
+      }
+    },
+    {
+      "id": "sep",
+      "type": "source-document",
+      "name": "人道情况通报第 9 期",
+      "properties": {
+        "url": "https://iran.un.org/sites/default/files/2026-10/20261018_Iran%20Humanitarian%20Update9.pdf#page=3",
+        "publisher": "联合国人道事务协调厅",
+        "date": "2026-09-30",
+        "detail": "9 月 23 日新学年开始面授，仍有地区例外。"
+      }
+    },
+    {
+      "id": "service-1",
+      "type": "service",
+      "name": "校舍恢复",
+      "properties": {
+        "service_name": "校舍恢复",
+        "sector": "教育"
+      }
+    },
+    {
+      "id": "facility-1",
+      "type": "facility",
+      "name": "教育设施（汇总）",
+      "properties": {
+        "facility_name": "教育设施（汇总）"
+      }
+    },
+    {
+      "id": "mode-1",
+      "type": "service-mode",
+      "name": "阶段报告",
+      "properties": {
+        "mode_name": "阶段报告"
+      }
+    },
+    {
+      "id": "indicator-1",
+      "type": "indicator",
+      "name": "设施与学校数量",
+      "properties": {
+        "indicator_name": "设施与学校数量"
+      }
+    },
+    {
+      "id": "milestone-1",
+      "type": "milestone",
+      "name": "受影响设施登记",
+      "properties": {
+        "date": "2026-04-16",
+        "status": "受影响设施登记",
+        "scope": "全国汇总",
+        "detail": "通报转引教育部数字，993 处受损教育设施中包括 880 所学校。",
+        "source_url": "https://iran.un.org/sites/default/files/2026-07/Issue%20No.%2003%20%20As%20of%2016%20April%202026.pdf#page=6"
+      }
+    },
+    {
+      "id": "facility-2",
+      "type": "facility",
+      "name": "学校（汇总）",
+      "properties": {
+        "facility_name": "学校（汇总）"
+      }
+    },
+    {
+      "id": "mode-2",
+      "type": "service-mode",
+      "name": "修缮",
+      "properties": {
+        "mode_name": "修缮"
+      }
+    },
+    {
+      "id": "indicator-2",
+      "type": "indicator",
+      "name": "已修复学校数",
+      "properties": {
+        "indicator_name": "已修复学校数"
+      }
+    },
+    {
+      "id": "milestone-2",
+      "type": "milestone",
+      "name": "已报告部分学校修复",
+      "properties": {
+        "date": "2026-05-01",
+        "status": "已报告部分学校修复",
+        "scope": "全国汇总",
+        "detail": "报告指出 775 所受损学校已修复。",
+        "source_url": "https://iran.un.org/sites/default/files/2026-07/Issue%20No.%2004%20%20As%20of%201%20May%202026.pdf#page=4"
+      }
+    },
+    {
+      "id": "service-2",
+      "type": "service",
+      "name": "学校教学",
+      "properties": {
+        "service_name": "学校教学",
+        "sector": "教育"
+      }
+    },
+    {
+      "id": "mode-3",
+      "type": "service-mode",
+      "name": "远程授课",
+      "properties": {
+        "mode_name": "远程授课"
+      }
+    },
+    {
+      "id": "indicator-3",
+      "type": "indicator",
+      "name": "到校条件",
+      "properties": {
+        "indicator_name": "到校条件"
+      }
+    },
+    {
+      "id": "milestone-3",
+      "type": "milestone",
+      "name": "远程授课",
+      "properties": {
+        "date": "2026-05-01",
+        "status": "远程授课",
+        "scope": "全国汇总",
+        "detail": "逾 1700 万学生不能到校，远程教学持续。",
+        "source_url": "https://iran.un.org/sites/default/files/2026-07/Issue%20No.%2004%20%20As%20of%201%20May%202026.pdf#page=4"
+      }
+    },
+    {
+      "id": "mode-4",
+      "type": "service-mode",
+      "name": "面授",
+      "properties": {
+        "mode_name": "面授"
+      }
+    },
+    {
+      "id": "indicator-4",
+      "type": "indicator",
+      "name": "授课方式",
+      "properties": {
+        "indicator_name": "授课方式"
+      }
+    },
+    {
+      "id": "milestone-4",
+      "type": "milestone",
+      "name": "新学年恢复面授",
+      "properties": {
+        "date": "2026-09-30",
+        "status": "新学年恢复面授",
+        "scope": "全国政策，存在地区例外",
+        "detail": "9 月 23 日新学年开始面授，后续报告仍记录地区临时远程和部分校舍用途受限。",
+        "source_url": "https://iran.un.org/sites/default/files/2026-10/20261018_Iran%20Humanitarian%20Update9.pdf#page=3"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "type": "published-by",
+      "source": "april",
+      "target": "org-0"
+    },
+    {
+      "id": "link-2",
+      "type": "published-by",
+      "source": "may",
+      "target": "org-0"
+    },
+    {
+      "id": "link-3",
+      "type": "published-by",
+      "source": "sep",
+      "target": "org-0"
+    },
+    {
+      "id": "link-4",
+      "type": "affects",
+      "source": "recovery-event",
+      "target": "service-1"
+    },
+    {
+      "id": "link-5",
+      "type": "for-group",
+      "source": "service-1",
+      "target": "recipients"
+    },
+    {
+      "id": "link-6",
+      "type": "run-by",
+      "source": "service-1",
+      "target": "provider"
+    },
+    {
+      "id": "link-7",
+      "type": "assesses-event",
+      "source": "milestone-1",
+      "target": "recovery-event"
+    },
+    {
+      "id": "link-8",
+      "type": "cites",
+      "source": "milestone-1",
+      "target": "april"
+    },
+    {
+      "id": "link-9",
+      "type": "evaluates-service",
+      "source": "milestone-1",
+      "target": "service-1"
+    },
+    {
+      "id": "link-10",
+      "type": "records-facility",
+      "source": "milestone-1",
+      "target": "facility-1"
+    },
+    {
+      "id": "link-11",
+      "type": "recorded-mode",
+      "source": "milestone-1",
+      "target": "mode-1"
+    },
+    {
+      "id": "link-12",
+      "type": "measures",
+      "source": "milestone-1",
+      "target": "indicator-1"
+    },
+    {
+      "id": "link-13",
+      "type": "facility-of-service",
+      "source": "service-1",
+      "target": "facility-1"
+    },
+    {
+      "id": "link-14",
+      "type": "assesses-event",
+      "source": "milestone-2",
+      "target": "recovery-event"
+    },
+    {
+      "id": "link-15",
+      "type": "cites",
+      "source": "milestone-2",
+      "target": "may"
+    },
+    {
+      "id": "link-16",
+      "type": "evaluates-service",
+      "source": "milestone-2",
+      "target": "service-1"
+    },
+    {
+      "id": "link-17",
+      "type": "records-facility",
+      "source": "milestone-2",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-18",
+      "type": "recorded-mode",
+      "source": "milestone-2",
+      "target": "mode-2"
+    },
+    {
+      "id": "link-19",
+      "type": "measures",
+      "source": "milestone-2",
+      "target": "indicator-2"
+    },
+    {
+      "id": "link-20",
+      "type": "facility-of-service",
+      "source": "service-1",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-21",
+      "type": "affects",
+      "source": "recovery-event",
+      "target": "service-2"
+    },
+    {
+      "id": "link-22",
+      "type": "for-group",
+      "source": "service-2",
+      "target": "recipients"
+    },
+    {
+      "id": "link-23",
+      "type": "run-by",
+      "source": "service-2",
+      "target": "provider"
+    },
+    {
+      "id": "link-24",
+      "type": "assesses-event",
+      "source": "milestone-3",
+      "target": "recovery-event"
+    },
+    {
+      "id": "link-25",
+      "type": "cites",
+      "source": "milestone-3",
+      "target": "may"
+    },
+    {
+      "id": "link-26",
+      "type": "evaluates-service",
+      "source": "milestone-3",
+      "target": "service-2"
+    },
+    {
+      "id": "link-27",
+      "type": "records-facility",
+      "source": "milestone-3",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-28",
+      "type": "recorded-mode",
+      "source": "milestone-3",
+      "target": "mode-3"
+    },
+    {
+      "id": "link-29",
+      "type": "measures",
+      "source": "milestone-3",
+      "target": "indicator-3"
+    },
+    {
+      "id": "link-30",
+      "type": "facility-of-service",
+      "source": "service-2",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-31",
+      "type": "assesses-event",
+      "source": "milestone-4",
+      "target": "recovery-event"
+    },
+    {
+      "id": "link-32",
+      "type": "cites",
+      "source": "milestone-4",
+      "target": "sep"
+    },
+    {
+      "id": "link-33",
+      "type": "evaluates-service",
+      "source": "milestone-4",
+      "target": "service-2"
+    },
+    {
+      "id": "link-34",
+      "type": "records-facility",
+      "source": "milestone-4",
+      "target": "facility-2"
+    },
+    {
+      "id": "link-35",
+      "type": "recorded-mode",
+      "source": "milestone-4",
+      "target": "mode-4"
+    },
+    {
+      "id": "link-36",
+      "type": "measures",
+      "source": "milestone-4",
+      "target": "indicator-4"
+    }
+  ]
+}

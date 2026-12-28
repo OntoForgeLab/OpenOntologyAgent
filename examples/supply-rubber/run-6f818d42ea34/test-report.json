@@ -1,0 +1,151 @@
+[
+  {
+    "run_id": "run-6f818d42ea34",
+    "artifact_id": "TestReport",
+    "version": 1,
+    "producer": "tester",
+    "visibility": [
+      "public"
+    ],
+    "source_refs": [],
+    "content": {
+      "ok": true,
+      "scene": "supply-rubber",
+      "capability": "supply-impact",
+      "objects_checked": 212,
+      "observed": {
+        "candidate_ids": [
+          "company-102",
+          "company-103",
+          "company-13",
+          "company-14",
+          "company-16",
+          "company-18",
+          "company-22",
+          "company-24",
+          "company-25",
+          "company-27",
+          "company-3",
+          "company-31",
+          "company-34",
+          "company-35",
+          "company-36",
+          "company-4",
+          "company-41",
+          "company-42",
+          "company-43",
+          "company-46",
+          "company-5",
+          "company-53",
+          "company-54",
+          "company-59",
+          "company-61",
+          "company-62",
+          "company-66",
+          "company-69",
+          "company-7",
+          "company-72",
+          "company-76",
+          "company-79",
+          "company-80",
+          "company-86",
+          "company-88",
+          "company-90",
+          "company-96",
+          "company-97"
+        ]
+      },
+      "record_browser": {
+        "object_type": "product",
+        "ids": [
+          "product-1",
+          "product-10",
+          "product-11",
+          "product-12",
+          "product-13",
+          "product-14",
+          "product-15",
+          "product-16",
+          "product-17",
+          "product-18",
+          "product-19",
+          "product-2",
+          "product-20",
+          "product-21",
+          "product-22",
+          "product-23",
+          "product-24",
+          "product-25",
+          "product-26",
+          "product-27",
+          "product-28",
+          "product-29",
+          "product-3",
+          "product-30",
+          "product-31",
+          "product-32",
+          "product-33",
+          "product-34",
+          "product-35",
+          "product-36",
+          "product-37",
+          "product-38",
+          "product-39",
+          "product-4",
+          "product-40",
+          "product-41",
+          "product-42",
+          "product-43",
+          "product-44",
+          "product-5",
+          "product-6",
+          "product-7",
+          "product-8",
+          "product-9"
+        ],
+        "filtered_ids": [
+          "product-1"
+        ]
+      },
+      "domain_checks": [
+        "supply-impact",
+        "shell-contract",
+        "desktop-overflow",
+        "proposal-comparison",
+        "designer-charts",
+        "record-membership",
+        "record-details"
+      ],
+      "browser": "offline Chromium",
+      "verification": {
+        "function": {
+          "code": "downstream",
+          "revision": "ecc88843b4370bc801cc12ffaaebd1bc948dc9f1911ad3d63d28c5184389edc7"
+        },
+        "option_id": "metric_plan",
+        "scene_revision": "2037678675b44fa6dd12739bd0a476ea64fa9a19a209fa82da23b829ec9783f4",
+        "sha256": "bd57bbfdf25ffffcaec9be9a5d94f1ef831bb54a61cc6214bcdd3cc570d3cf11"
+      }
+    },
+    "created_at": "2026-12-28T02:46:04.459201+00:00"
+  },
+  {
+    "run_id": "run-6f818d42ea34",
+    "artifact_id": "BuildArtifact",
+    "version": 1,
+    "producer": "tester",
+    "visibility": [
+      "public"
+    ],
+    "source_refs": [],
+    "content": {
+      "ok": true,
+      "path": "dist/index.html",
+      "bytes": 262255,
+      "sha256": "bd57bbfdf25ffffcaec9be9a5d94f1ef831bb54a61cc6214bcdd3cc570d3cf11",
+      "source_revision": "sha256:5e8866179c264255ee6b3870185042e95551f1ffdc75dd6f77226f8044d2c238",
+      "demo_url": "/api/agent/runs/run-6f818d42ea34/demo"
+    },
+    "created_at": "2026-12-28T02:46:04.462129+00:00"
+  }
+]

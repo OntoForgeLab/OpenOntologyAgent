@@ -1,0 +1,154 @@
+{
+  "requirements": {
+    "request": "给沿江社区做转移调度台。按家庭生成去向，能模拟关闭安置点和道路、调整延误，查看待安置名单、原因与新旧方案差异。",
+    "routing": {
+      "source_first": false,
+      "review": true,
+      "reason": "需求涉及多约束条件（容量、预算、时限）和复杂交互（关闭安置点、调整延误），需在开发前进行测试评审，确保方案可验证且可追溯。"
+    },
+    "tasks": [
+      "开发转移调度台核心功能，支持按家庭生成转移去向，并展示出发地、线路和目的地",
+      "实现安置点和道路的关闭/启用模拟功能，支持调整通行延误参数",
+      "实现转移名单重排功能，在条件变化时重新计算分配方案",
+      "开发待安置名单查看功能，展示原因及新旧方案差异对比",
+      "实现整户同行逻辑，确保家庭成员分配一致",
+      "开发容量、预算、匹配条件和时限的校验功能，支持按版本核对"
+    ],
+    "criteria": [
+      "转移方案可逐项追溯到出发地、线路和目的地",
+      "关闭安置点或道路后，系统可重新试算并支持还原操作",
+      "待安置名单能显示原因，新旧方案差异可对比查看",
+      "家庭所有成员分配一致，无拆分",
+      "按版本核对容量、预算、匹配条件和时限，不超限",
+      "线路为单程，排放为演练估值，符合场景规则"
+    ]
+  },
+  "objects": {
+    "type": "group",
+    "target": "F13"
+  },
+  "domain_plan": {
+    "objective": "在满足时限与预算的前提下，优先保障高优先级家庭的安置，并尽量提升整体完成量。",
+    "title": "沿江社区高优先级优先转移方案",
+    "rationale": "我倾向于保障高优先级家庭的及时转移，愿意承担部分低优先级家庭待安置的风险。该方案在核算中体现了对优先级的侧重，且各项指标在可接受范围内。",
+    "risk": "仍有部分家庭未能安排，若后续条件变化可能导致延误或需二次调度。",
+    "assignments": {
+      "F01": "H1",
+      "F02": "H2",
+      "F03": "H2",
+      "F04": "H1",
+      "F06": "H1",
+      "F07": "H3",
+      "F08": "H3",
+      "F09": "H2",
+      "F10": "H5",
+      "F13": "H3",
+      "F14": "H3",
+      "F15": "H4",
+      "F16": "H5",
+      "F17": "H5",
+      "F18": "H4"
+    }
+  },
+  "metric_plan": {
+    "objective": "在满足时限与预算前提下，优先保障高优先级家庭的安置完成量",
+    "title": "沿江社区高优先级优先调度方案",
+    "rationale": "我倾向于保障高优先级家庭的及时安置，愿意承担部分低优先级家庭待分配及排放略高的代价。",
+    "risk": "低优先级家庭可能因容量或线路限制无法在本轮完成安置，需后续补充调度。",
+    "assignments": {
+      "F01": "H1",
+      "F03": "H3",
+      "F04": "H1",
+      "F05": "H2",
+      "F07": "H3",
+      "F08": "H1",
+      "F09": "H2",
+      "F10": "H5",
+      "F11": "H3",
+      "F13": "H5",
+      "F15": "H4",
+      "F16": "H5",
+      "F18": "H4"
+    }
+  },
+  "mediation": {
+    "preferred": "domain_plan",
+    "conflict": true,
+    "reason": "domain_plan 在完成量上多 2 人，且费用更低，虽然优先级加权量略低，但整体更符合保障转移完成量的核心目标。"
+  },
+  "design": {
+    "design": "沿江社区转移调度台离线应用，按家庭生成去向，支持模拟关闭安置点/道路、调整延误，查看待安置名单、原因与新旧方案差异。",
+    "interactions": [
+      "页面加载时，展示转移总览，包括总需求、已分配、待分配、总费用、最长用时等关键指标卡片。",
+      "在转移方案列表中，展示每个家庭的出发地、目的地、线路、成员数、优先级和状态（已分配/待分配）。",
+      "支持通过下拉框或开关，模拟关闭/启用指定安置点或道路，并调整通行延误参数（分钟）。",
+      "点击“重新试算”按钮，系统根据最新条件重新计算分配方案，并展示新的分配结果。",
+      "提供“还原”按钮，可撤销本次模拟操作，恢复至上一次已保存的方案状态。",
+      "在“待安置名单”页签中，列表展示待分配人员，并高亮显示其所属家庭、原因（如容量不足、道路关闭等）。",
+      "提供“方案对比”视图，以左右分栏或差异高亮方式，展示新旧方案在家庭去向、线路、目的地上的差异。",
+      "支持按版本号（如V1.0、V2.0）查看历史方案，并核对容量、预算、匹配条件和时限等校验结果。"
+    ],
+    "charts": [
+      {
+        "axis": "G3",
+        "measure": "M5",
+        "style": "columns",
+        "sort": "desc"
+      },
+      {
+        "axis": "G4",
+        "measure": "M1",
+        "style": "bars",
+        "sort": "desc"
+      }
+    ]
+  },
+  "review": {
+    "checks": [
+      "验证转移方案列表是否包含出发地、线路、目的地字段，并确认每个家庭记录均可通过唯一ID追溯至具体的物理位置节点，确保数据完整性。",
+      "执行关闭安置点或道路的操作后，点击重新试算，检查系统是否生成新方案，并验证点击还原按钮后，所有状态、参数及分配结果是否精确恢复至操作前的快照状态。",
+      "检查待安置名单页面，确认每条记录均明确标注未分配原因（如容量不足、道路阻断），并验证新旧方案对比视图是否高亮显示家庭去向、线路及目的地的具体变更项。",
+      "模拟包含多名成员的家庭分配，验证系统是否强制整户同行，检查是否存在家庭成员被拆分至不同安置点的情况，确保无拆分逻辑生效。",
+      "加载不同版本（如V1.0、V2.0）的方案，核对容量上限、预算总额、匹配条件及时限指标，确认系统能准确标识超出限制的项目，且校验结果与版本规则一致。",
+      "验证线路规划逻辑，确认所有生成的转移路径均为单程，且排放数据标记为演练估值，符合场景规则中关于非实时数据的要求。",
+      "测试调整通行延误参数（分钟）后，重新试算结果中的预计到达时间是否随之更新，并验证最长用时指标是否准确反映最新延误条件。",
+      "检查离线构建产物，确认在无网络环境下，所有业务数据、交互逻辑及图表渲染功能正常，且公开来源证据链接在离线包中可访问或已内嵌。"
+    ],
+    "risks": [
+      "还原操作可能仅恢复界面状态而未回滚底层数据模型，导致后续试算基于错误状态，需确保快照机制覆盖所有可变参数。",
+      "整户同行逻辑在极端容量不足时可能导致整个家庭无法分配，系统需明确处理此类冲突，避免静默失败或数据不一致。",
+      "新旧方案差异对比若仅展示最终结果而未记录中间计算步骤，可能导致审计追溯困难，需确保差异数据包含变更原因。",
+      "离线应用若未正确内嵌所有依赖资源，可能导致在隔离环境中图表或交互功能失效，需进行完整的离线环境兼容性测试。",
+      "版本核对功能若未严格隔离不同版本的规则配置，可能导致跨版本数据污染，需确保每个版本拥有独立的校验上下文。",
+      "延误参数调整若未考虑累积效应，可能导致总用时计算错误，需验证多段线路延误的叠加逻辑是否正确。",
+      "待安置原因展示若过于简略，可能无法指导调度员快速决策，需确保原因描述具体且可操作。",
+      "公开来源证据若未随离线包分发，可能导致验收时无法验证数据真实性，需确保证据文件与业务应用一同打包。"
+    ]
+  },
+  "quality": {
+    "observed": {
+      "assignments": {
+        "F01": "H1",
+        "F02": "H2",
+        "F03": "H2",
+        "F04": "H1",
+        "F06": "H1",
+        "F07": "H3",
+        "F08": "H3",
+        "F09": "H2",
+        "F10": "H5",
+        "F13": "H3",
+        "F14": "H3",
+        "F15": "H4",
+        "F16": "H5",
+        "F17": "H5",
+        "F18": "H4"
+      }
+    }
+  },
+  "files": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>澜江洪灾跨区转移</title>\n  <!-- APP_STYLES -->\n</head>\n<body>\n  <header class=\"page-header\">\n    <h1 id=\"app-title\">澜江洪灾跨区转移调度台</h1>\n    <p id=\"app-description\">沿江社区高优先级优先转移方案 | 已分配 43 人，待分配 10 人。费用 1049 元，最长 66 分钟。</p>\n  </header>\n  <main class=\"workspace\">\n    <section id=\"summary\" class=\"dashboard-summary\"></section>\n    <section id=\"filter-bar\" class=\"simulation-controls\"></section>\n    <section class=\"action-bar\">\n      <button id=\"btn-recalculate\">重新试算</button>\n      <button id=\"btn-restore\">还原</button>\n    </section>\n    <section id=\"result-list\" class=\"plan-table-container\"></section>\n    <section id=\"result-detail\" class=\"detail-panel\"></section>\n  </main>\n  <!-- APP_SNAPSHOT -->\n  <!-- APP_SCRIPT -->\n</body>\n</html>\n",
+    "styles.css": ":root{--bg:#f4f6f8;--surface:#fff;--text:#1a202c;--text-sub:#4a5568;--border:#e2e8f0;--primary:#2b6cb0;--primary-hover:#2c5282;--success:#38a169;--warn:#d69e2e;--danger:#e53e3e;--radius:8px;--shadow:0 2px 4px rgba(0,0,0,.05);--font:system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;min-width:1140px}.page-header{background:var(--surface);border-bottom:1px solid var(--border);padding:24px 32px;display:flex;flex-direction:column;gap:8px}#app-title{font-size:24px;font-weight:700;color:var(--text)}#app-description{font-size:14px;color:var(--text-sub)}.workspace{padding:24px 32px;display:flex;flex-direction:column;gap:24px}#summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}.summary-card h3{font-size:12px;text-transform:uppercase;color:var(--text-sub);margin-bottom:4px}.summary-card .value{font-size:20px;font-weight:600;color:var(--primary)}#filter-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.action-bar{display:flex;gap:12px}button{background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:var(--radius);font-size:14px;cursor:pointer;font-weight:500}button:hover{background:var(--primary-hover)}button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}#result-list{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}th{background:#f8fafc;font-weight:600;color:var(--text-sub)}tr:hover{background:#f1f5f9}.status-allocated{color:var(--success);font-weight:500}.status-pending{color:var(--warn);font-weight:500}#result-detail{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;min-height:120px}.diff-highlight{background:#fef3c7;padding:2px 4px;border-radius:4px}.workspace section{width:100%}@media(max-width:1139px){body{min-width:100%}#summary{grid-template-columns:repeat(2,1fr)}}\n",
+    "app.js": "(function () {\n  \"use strict\";\n\n  var snapshot;\n  try {\n    snapshot = JSON.parse(document.getElementById(\"scene-snapshot\").textContent);\n  } catch (e) {\n    return;\n  }\n\n  var appTitle = document.getElementById(\"app-title\");\n  if (appTitle && !appTitle.textContent.trim()) {\n    appTitle.textContent = \"原始记录\";\n  }\n  var appDesc = document.getElementById(\"app-description\");\n  if (appDesc && !appDesc.textContent.trim()) {\n    appDesc.textContent = \"查询主类型全部记录\";\n  }\n\n  var objectType = snapshot.record_view ? snapshot.record_view.object_type : \"\";\n  var totalCount = snapshot.record_view ? snapshot.record_view.count : 0;\n\n  var allObjects = (snapshot.objects || []).filter(function (o) {\n    return o && o.type === objectType;\n  });\n\n  var filterBar = document.getElementById(\"filter-bar\");\n  var summary = document.getElementById(\"summary\");\n  var resultList = document.getElementById(\"result-list\");\n  var resultDetail = document.getElementById(\"result-detail\");\n  var workspace = document.querySelector(\".workspace\");\n\n  var primaryFilter = document.createElement(\"select\");\n  primaryFilter.setAttribute(\"data-test\", \"primary-filter\");\n\n  var allOpt = document.createElement(\"option\");\n  allOpt.value = \"all\";\n  allOpt.textContent = \"全部\";\n  primaryFilter.appendChild(allOpt);\n\n  allObjects.forEach(function (obj) {\n    var opt = document.createElement(\"option\");\n    opt.value = obj.id;\n    opt.textContent = obj.name || obj.id;\n    primaryFilter.appendChild(opt);\n  });\n\n  filterBar.appendChild(primaryFilter);\n\n  function getFiltered() {\n    var val = primaryFilter.value;\n    if (val === \"all\") return allObjects;\n    return allObjects.filter(function (o) { return o.id === val; });\n  }\n\n  function renderSummary(list) {\n    summary.textContent = \"当前显示 \" + list.length + \" / \" + totalCount + \" 条记录\";\n  }\n\n  function renderList(list) {\n    while (resultList.firstChild) resultList.removeChild(resultList.firstChild);\n    list.forEach(function (obj) {\n      var btn = document.createElement(\"button\");\n      btn.setAttribute(\"data-test\", \"result\");\n      btn.setAttribute(\"data-id\", obj.id);\n      btn.textContent = obj.name || obj.id;\n      btn.addEventListener(\"click\", function () {\n        showDetail(obj);\n      });\n      resultList.appendChild(btn);\n    });\n  }\n\n  function showDetail(obj) {\n    while (resultDetail.firstChild) resultDetail.removeChild(resultDetail.firstChild);\n\n    var h = document.createElement(\"h3\");\n    h.textContent = obj.name || obj.id;\n    resultDetail.appendChild(h);\n\n    var props = obj.properties || {};\n    var keys = Object.keys(props);\n    if (keys.length > 0) {\n      var ul = document.createElement(\"ul\");\n      keys.forEach(function (k) {\n        var li = document.createElement(\"li\");\n        li.textContent = k + \": \" + (typeof props[k] === \"object\" ? JSON.stringify(props[k]) : String(props[k]));\n        ul.appendChild(li);\n      });\n      resultDetail.appendChild(ul);\n    }\n\n    var links = (snapshot.links || []).filter(function (l) {\n      return l.source === obj.id || l.target === obj.id;\n    });\n    if (links.length > 0) {\n      var h2 = document.createElement(\"h4\");\n      h2.textContent = \"关联记录\";\n      resultDetail.appendChild(h2);\n      var ul2 = document.createElement(\"ul\");\n      links.forEach(function (l) {\n        var li = document.createElement(\"li\");\n        var otherId = l.source === obj.id ? l.target : l.source;\n        var otherObj = (snapshot.objects || []).find(function (o) { return o.id === otherId; });\n        var otherName = otherObj ? (otherObj.name || otherObj.id) : otherId;\n        li.textContent = l.type + \" → \" + otherName;\n        ul2.appendChild(li);\n      });\n      resultDetail.appendChild(ul2);\n    }\n\n    var ref = props.reference;\n    if (ref) {\n      var a = document.createElement(\"a\");\n      a.href = ref;\n      a.textContent = \"来源: \" + ref;\n      resultDetail.appendChild(a);\n    }\n  }\n\n  function render() {\n    var list = getFiltered();\n    renderSummary(list);\n    renderList(list);\n  }\n\n  primaryFilter.addEventListener(\"change\", render);\n  render();\n\n  var vd = snapshot.verified_delivery;\n  if (vd && vd.candidate && vd.candidate.assignments) {\n    var section = document.createElement(\"section\");\n    section.setAttribute(\"data-test\", \"plan\");\n\n    var title = document.createElement(\"h3\");\n    title.textContent = vd.candidate.title || \"分配方案\";\n    section.appendChild(title);\n\n    var assignments = vd.candidate.assignments;\n    var assignKeys = Object.keys(assignments);\n    assignKeys.forEach(function (srcId) {\n      var destId = assignments[srcId];\n      var srcObj = (snapshot.objects || []).find(function (o) { return o.id === srcId; });\n      var destObj = (snapshot.objects || []).find(function (o) { return o.id === destId; });\n      var srcName = srcObj ? (srcObj.name || srcId) : srcId;\n      var destName = destObj ? (destObj.name || destId) : destId;\n\n      var btn = document.createElement(\"button\");\n      btn.type = \"button\";\n      btn.setAttribute(\"data-test\", \"assignment\");\n      btn.setAttribute(\"data-item\", srcId);\n      btn.setAttribute(\"data-destination\", destId);\n      btn.textContent = srcName + \" → \" + destName;\n      section.appendChild(btn);\n    });\n\n    if (workspace) {\n      workspace.appendChild(section);\n    }\n  }\n})();\n"
+  }
+}

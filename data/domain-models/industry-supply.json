@@ -1,0 +1,300 @@
+{
+  "id": "industry-supply",
+  "revision": "v2",
+  "name": "产业与供应链",
+  "objects": [
+    {
+      "id": "source-document",
+      "name": "来源资料",
+      "description": "来源资料",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "url",
+          "label": "资料链接",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "publisher",
+          "label": "发布机构",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "source_revision",
+          "label": "资料提交版本",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "detail",
+          "label": "资料说明",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "industry-event",
+      "name": "产业事件",
+      "description": "产业事件",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "event_name",
+          "label": "事件名称",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "name": "企业",
+      "description": "企业",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "company_name",
+          "label": "企业名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name_scope",
+          "label": "名称口径",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "person",
+      "name": "企业人员",
+      "description": "企业人员",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "person_name",
+          "label": "人员姓名",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name_scope",
+          "label": "姓名口径",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "name": "产品",
+      "description": "产品",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "unresolved",
+          "label": "未匹配的下游产品引用",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "fullname",
+          "label": "原始完整名称",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "name": "行业",
+      "description": "行业",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "fullname",
+          "label": "原始完整名称",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "indicator",
+      "name": "经营指标",
+      "description": "经营指标",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "indicator_name",
+          "label": "指标名称",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "trend",
+      "name": "趋势",
+      "description": "趋势",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "direction",
+          "label": "变化方向",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "event-category",
+      "name": "事件类别",
+      "description": "事件类别",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "category_name",
+          "label": "事件类别名称",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "name": "资金往来",
+      "description": "资金往来",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "date",
+          "label": "发生日期",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "amount",
+          "label": "原表金额",
+          "type": "integer",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "subject",
+      "name": "涉及原料",
+      "source": "industry-event",
+      "target": "product",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "downstream",
+      "name": "下游产品",
+      "source": "product",
+      "target": "product",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "operates",
+      "name": "经营产品",
+      "source": "company",
+      "target": "product",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "classified",
+      "name": "归属行业",
+      "source": "product",
+      "target": "industry",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "legal-rep",
+      "name": "担任法定代表人",
+      "source": "person",
+      "target": "company",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "fund-transfer",
+      "name": "发生过资金往来",
+      "source": "company",
+      "target": "company",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "payer",
+      "name": "转出企业",
+      "source": "transfer",
+      "target": "company",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "payee",
+      "name": "转入企业",
+      "source": "transfer",
+      "target": "company",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "trend-of-event",
+      "name": "变化方向",
+      "source": "industry-event",
+      "target": "trend",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "indicator-of-event",
+      "name": "涉及指标",
+      "source": "industry-event",
+      "target": "indicator",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "classified-as",
+      "name": "事件归类",
+      "source": "industry-event",
+      "target": "event-category",
+      "cardinality": "N:N"
+    },
+    {
+      "id": "source-of-event",
+      "name": "来自记录",
+      "source": "industry-event",
+      "target": "source-document",
+      "cardinality": "N:N"
+    }
+  ],
+  "summary": "追踪产业事件、产品依赖与企业经营范围。",
+  "business_rules": "沿一跳下游关系分析影响，企业按唯一编码去重。",
+  "metrics": [
+    {
+      "id": "companies",
+      "name": "企业数",
+      "object_type": "company",
+      "unit": "家",
+      "kind": "count"
+    },
+    {
+      "id": "products",
+      "name": "产品数",
+      "object_type": "product",
+      "unit": "项",
+      "kind": "count"
+    },
+    {
+      "id": "event-count",
+      "name": "价格事件数",
+      "object_type": "industry-event",
+      "unit": "个",
+      "kind": "count"
+    }
+  ]
+}

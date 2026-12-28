@@ -1,0 +1,735 @@
+{
+  "workspace": {
+    "format_version": 1,
+    "scene": {
+      "id": "test-workspace",
+      "name": "分馆馆藏与预约需求",
+      "kind": "library-demand",
+      "summary": "三处分馆八条书目记录，全部使用模拟数据。",
+      "business_rules": "按分馆书目统计预约人次，跨书目不去重。所有数据为演练数据。",
+      "delivery": {
+        "capability": "library-demand",
+        "specialty": "library-demand",
+        "requirement": "对比各分馆的馆藏与预约情况，按预约人数降序列出书目，支持分类、最低预约人数和书名筛选，点击记录查看周报来源。",
+        "acceptance": [
+          "数量随筛选变化",
+          "可查对应资料",
+          "无结果可重置"
+        ],
+        "discussion": {
+          "topic": "如何呈现分馆预约需求并避免误读统计口径"
+        },
+        "workspace": {
+          "title": "馆藏预约分析",
+          "description": "选择分馆或分类，比较书目需求。预约人次按书目累计，点击书名可查周报来源。",
+          "object_type": "holding",
+          "columns": [
+            "branch",
+            "category",
+            "copies",
+            "queue"
+          ],
+          "filters": [
+            "branch",
+            "category"
+          ],
+          "minimum_field": "queue",
+          "group_by": "branch",
+          "sort_desc": "queue",
+          "totals": [
+            "copies",
+            "queue"
+          ],
+          "cases": [
+            {
+              "name": "科普类预约不少于八人",
+              "filters": {
+                "category": "科普"
+              },
+              "minimum": 8,
+              "expected_ids": [
+                "bk1",
+                "bk7"
+              ],
+              "expected_totals": {
+                "queue": 21,
+                "copies": 6
+              }
+            },
+            {
+              "name": "青松馆少儿书目",
+              "filters": {
+                "branch": "青松馆",
+                "category": "少儿"
+              },
+              "expected_ids": [
+                "bk4"
+              ],
+              "expected_totals": {
+                "queue": 10
+              }
+            },
+            {
+              "name": "按书名查图鉴",
+              "query": "图鉴",
+              "expected_ids": [
+                "bk5"
+              ]
+            },
+            {
+              "name": "无人达到阈值",
+              "minimum": 20,
+              "expected_ids": [],
+              "expected_totals": {
+                "queue": 0,
+                "copies": 0
+              }
+            }
+          ]
+        },
+        "team": {
+          "id": "team-library",
+          "name": "馆藏分析小组",
+          "agent_ids": [
+            "product",
+            "architect",
+            "developer",
+            "tester",
+            "library-expert",
+            "metrics",
+            "source-review"
+          ]
+        },
+        "agents": [
+          {
+            "id": "library-expert",
+            "name": "馆藏分析专家",
+            "instructions": "根据分馆馆藏和预约记录，核对预约人数的统计范围和来源。",
+            "tools": [
+              "ontology_get_snapshot",
+              "ontology_query_objects",
+              "ontology_get_related"
+            ],
+            "outputs": [
+              "DomainContract"
+            ],
+            "specialties": [
+              "library-demand"
+            ]
+          }
+        ]
+      }
+    },
+    "models": [
+      {
+        "id": "library-stock",
+        "revision": "v1",
+        "name": "图书馆藏与预约",
+        "objects": [
+          {
+            "id": "holding",
+            "name": "分馆馆藏",
+            "description": "一种书目在一处分馆的馆藏与预约记录",
+            "color": "#0C837A",
+            "fields": [
+              {
+                "name": "branch",
+                "label": "分馆",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "category",
+                "label": "分类",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "copies",
+                "label": "馆藏册数",
+                "type": "number",
+                "required": true
+              },
+              {
+                "name": "queue",
+                "label": "预约人数",
+                "type": "number",
+                "required": true
+              }
+            ]
+          },
+          {
+            "id": "source-document",
+            "name": "来源资料",
+            "description": "来源资料",
+            "color": "#335CFF",
+            "fields": [
+              {
+                "name": "reference",
+                "label": "资料编号",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "publisher",
+                "label": "发布机构",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "origin",
+                "label": "资料来源",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "detail",
+                "label": "资料说明",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "id": "reported-in",
+            "name": "统计来源",
+            "source": "holding",
+            "target": "source-document",
+            "cardinality": "N:1"
+          }
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "id": "report",
+        "type": "source-document",
+        "name": "分馆预约周报（模拟）",
+        "properties": {
+          "reference": "LIB-DEMO-01",
+          "origin": "馆藏调研演示数据",
+          "publisher": "示例图书馆",
+          "detail": "按书目和分馆分别登记。预约人数为各记录的排队人数，跨书目不去重。"
+        }
+      },
+      {
+        "id": "bk1",
+        "name": "月球观测手册",
+        "type": "holding",
+        "properties": {
+          "branch": "湖滨馆",
+          "category": "科普",
+          "copies": 4,
+          "queue": 12
+        }
+      },
+      {
+        "id": "bk2",
+        "name": "城市与河流",
+        "type": "holding",
+        "properties": {
+          "branch": "湖滨馆",
+          "category": "人文",
+          "copies": 8,
+          "queue": 3
+        }
+      },
+      {
+        "id": "bk3",
+        "name": "森林里的声音",
+        "type": "holding",
+        "properties": {
+          "branch": "湖滨馆",
+          "category": "少儿",
+          "copies": 6,
+          "queue": 7
+        }
+      },
+      {
+        "id": "bk4",
+        "name": "写给孩子的星空",
+        "type": "holding",
+        "properties": {
+          "branch": "青松馆",
+          "category": "少儿",
+          "copies": 5,
+          "queue": 10
+        }
+      },
+      {
+        "id": "bk5",
+        "name": "鸟类图鉴",
+        "type": "holding",
+        "properties": {
+          "branch": "青松馆",
+          "category": "科普",
+          "copies": 9,
+          "queue": 5
+        }
+      },
+      {
+        "id": "bk6",
+        "name": "街巷访谈录",
+        "type": "holding",
+        "properties": {
+          "branch": "青松馆",
+          "category": "人文",
+          "copies": 3,
+          "queue": 0
+        }
+      },
+      {
+        "id": "bk7",
+        "name": "矿物地图",
+        "type": "holding",
+        "properties": {
+          "branch": "西桥馆",
+          "category": "科普",
+          "copies": 2,
+          "queue": 9
+        }
+      },
+      {
+        "id": "bk8",
+        "name": "老城影像志",
+        "type": "holding",
+        "properties": {
+          "branch": "西桥馆",
+          "category": "人文",
+          "copies": 7,
+          "queue": 6
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "src-bk1",
+        "type": "reported-in",
+        "source": "bk1",
+        "target": "report"
+      },
+      {
+        "id": "src-bk2",
+        "type": "reported-in",
+        "source": "bk2",
+        "target": "report"
+      },
+      {
+        "id": "src-bk3",
+        "type": "reported-in",
+        "source": "bk3",
+        "target": "report"
+      },
+      {
+        "id": "src-bk4",
+        "type": "reported-in",
+        "source": "bk4",
+        "target": "report"
+      },
+      {
+        "id": "src-bk5",
+        "type": "reported-in",
+        "source": "bk5",
+        "target": "report"
+      },
+      {
+        "id": "src-bk6",
+        "type": "reported-in",
+        "source": "bk6",
+        "target": "report"
+      },
+      {
+        "id": "src-bk7",
+        "type": "reported-in",
+        "source": "bk7",
+        "target": "report"
+      },
+      {
+        "id": "src-bk8",
+        "type": "reported-in",
+        "source": "bk8",
+        "target": "report"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "queue-total",
+        "name": "预约总人次",
+        "kind": "sum",
+        "object_type": "holding",
+        "field": "queue",
+        "unit": "人次"
+      }
+    ]
+  },
+  "transfer": {
+    "format_version": 1,
+    "upgrade_from": [
+      "4fc004b3652f1545b94c4bbef4febad3f4e7bb4c8b3a821589a08a67829cf5d8"
+    ],
+    "scene": {
+      "id": "library-transfer",
+      "name": "跨分馆图书调拨",
+      "kind": "library-transfer",
+      "summary": "根据三馆同一书目的单册、在途和预约记录拟定调拨方案，全部为演练数据。",
+      "business_rules": "每册书只分配一次，不移动在途或留馆单册，先扣除在途量，优先用可调拨单册满足未覆盖的异馆预约。",
+      "delivery": {
+        "capability": "library-transfer",
+        "specialty": "library-transfer",
+        "requirement": "查看各分馆预约人数和等待时间，根据单册状态拟定跨馆调拨方案，比较成本和减少的等待时间。",
+        "acceptance": [
+          "只调拨可用单册",
+          "扣除在途量且不重复调拨",
+          "核对调拨成本、减少等待时间和剩余预约"
+        ],
+        "discussion": {
+          "topic": "本次跨馆调拨如何取舍"
+        },
+        "workspace": {
+          "title": "三馆预约与调拨依据",
+          "description": "按片区、预约人数和分馆名称筛选。各馆均为同一书目的预约，人数未扣除在途单册。",
+          "object_type": "branch",
+          "columns": [
+            "district",
+            "queue",
+            "wait_days",
+            "cost"
+          ],
+          "filters": [
+            "district"
+          ],
+          "minimum_field": "queue",
+          "sort_desc": "wait_days",
+          "group_by": "district",
+          "totals": [
+            "queue"
+          ],
+          "cases": [
+            {
+              "name": "仍有预约",
+              "minimum": 1,
+              "expected_ids": [
+                "west",
+                "south"
+              ],
+              "expected_totals": {
+                "queue": 4
+              }
+            },
+            {
+              "name": "近距馆",
+              "filters": {
+                "district": "近郊"
+              },
+              "expected_ids": [
+                "south"
+              ]
+            },
+            {
+              "name": "按馆名查询",
+              "query": "西桥",
+              "expected_ids": [
+                "west"
+              ]
+            },
+            {
+              "name": "无匹配预约",
+              "minimum": 3,
+              "expected_ids": [],
+              "expected_totals": {
+                "queue": 0
+              }
+            }
+          ]
+        },
+        "team": {
+          "id": "team-library-transfer",
+          "name": "馆际调拨团队",
+          "agent_ids": [
+            "product",
+            "architect",
+            "developer",
+            "tester",
+            "transfer-expert",
+            "metrics",
+            "source-review"
+          ]
+        },
+        "agents": [
+          {
+            "id": "transfer-expert",
+            "name": "馆际流通专家",
+            "instructions": "核对分馆、预约、留馆和在途册数，逐册核查调拨限制。",
+            "tools": [
+              "ontology_get_snapshot",
+              "ontology_query_objects",
+              "ontology_get_related"
+            ],
+            "outputs": [
+              "DomainContract"
+            ],
+            "specialties": [
+              "library-transfer"
+            ]
+          }
+        ],
+        "validation": {
+          "function": {
+            "code": "transfer",
+            "revision": "4623c599742d16ea73afcd7418e43859e501c19bf594a3652432f701d90105ad"
+          }
+        }
+      }
+    },
+    "models": [
+      {
+        "id": "library-circulation",
+        "revision": "v1",
+        "name": "跨馆流通",
+        "objects": [
+          {
+            "id": "branch",
+            "name": "分馆",
+            "description": "指定书目的预约情况与调拨成本",
+            "color": "#0C837A",
+            "fields": [
+              {
+                "name": "district",
+                "type": "string",
+                "label": "片区",
+                "required": true
+              },
+              {
+                "name": "queue",
+                "type": "number",
+                "label": "预约人数",
+                "required": true
+              },
+              {
+                "name": "wait_days",
+                "type": "number",
+                "label": "人均等候天数",
+                "required": true
+              },
+              {
+                "name": "cost",
+                "type": "number",
+                "label": "每册调拨成本（元）",
+                "required": true
+              }
+            ]
+          },
+          {
+            "id": "copy",
+            "name": "单册",
+            "description": "《月球观测手册》单册及流通状态",
+            "color": "#254BC5",
+            "fields": [
+              {
+                "name": "status",
+                "type": "string",
+                "label": "流通状态",
+                "required": true
+              }
+            ]
+          },
+          {
+            "id": "source-document",
+            "name": "来源资料",
+            "description": "来源资料",
+            "color": "#335CFF",
+            "fields": [
+              {
+                "name": "reference",
+                "label": "资料编号",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "publisher",
+                "label": "发布机构",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "origin",
+                "label": "资料来源",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "detail",
+                "label": "资料说明",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "id": "held-by",
+            "name": "所属馆",
+            "source": "copy",
+            "target": "branch",
+            "cardinality": "N:1"
+          },
+          {
+            "id": "in-transit",
+            "name": "在途目的馆",
+            "source": "copy",
+            "target": "branch",
+            "cardinality": "N:1"
+          },
+          {
+            "id": "reported-in",
+            "name": "来源",
+            "source": "branch",
+            "target": "source-document",
+            "cardinality": "N:1"
+          }
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "id": "report",
+        "type": "source-document",
+        "name": "馆际预约与物流记录（演练）",
+        "properties": {
+          "reference": "LIB-TRANSFER-01",
+          "origin": "图书馆演练数据",
+          "publisher": "示例图书馆",
+          "detail": "统计《月球观测手册》单一书目的排队情况、可用册数、在途和留馆安排。仅用于演练。"
+        }
+      },
+      {
+        "id": "central",
+        "name": "中心馆",
+        "type": "branch",
+        "properties": {
+          "district": "城区",
+          "queue": 0,
+          "wait_days": 0,
+          "cost": 0
+        }
+      },
+      {
+        "id": "south",
+        "name": "南园馆",
+        "type": "branch",
+        "properties": {
+          "district": "近郊",
+          "queue": 2,
+          "wait_days": 3,
+          "cost": 2
+        }
+      },
+      {
+        "id": "west",
+        "name": "西桥馆",
+        "type": "branch",
+        "properties": {
+          "district": "远郊",
+          "queue": 2,
+          "wait_days": 12,
+          "cost": 8
+        }
+      },
+      {
+        "id": "copy1",
+        "name": "月球观测手册 · 1 号册",
+        "type": "copy",
+        "properties": {
+          "status": "可调拨"
+        }
+      },
+      {
+        "id": "copy2",
+        "name": "月球观测手册 · 2 号册",
+        "type": "copy",
+        "properties": {
+          "status": "可调拨"
+        }
+      },
+      {
+        "id": "copy3",
+        "name": "月球观测手册 · 3 号册",
+        "type": "copy",
+        "properties": {
+          "status": "在途"
+        }
+      },
+      {
+        "id": "copy4",
+        "name": "月球观测手册 · 4 号册",
+        "type": "copy",
+        "properties": {
+          "status": "留馆"
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "src-central",
+        "type": "reported-in",
+        "source": "central",
+        "target": "report"
+      },
+      {
+        "id": "src-south",
+        "type": "reported-in",
+        "source": "south",
+        "target": "report"
+      },
+      {
+        "id": "src-west",
+        "type": "reported-in",
+        "source": "west",
+        "target": "report"
+      },
+      {
+        "id": "owner-copy1",
+        "type": "held-by",
+        "source": "copy1",
+        "target": "central"
+      },
+      {
+        "id": "owner-copy2",
+        "type": "held-by",
+        "source": "copy2",
+        "target": "central"
+      },
+      {
+        "id": "owner-copy3",
+        "type": "held-by",
+        "source": "copy3",
+        "target": "central"
+      },
+      {
+        "id": "owner-copy4",
+        "type": "held-by",
+        "source": "copy4",
+        "target": "central"
+      },
+      {
+        "id": "on-way",
+        "type": "in-transit",
+        "source": "copy3",
+        "target": "west"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "queue-total",
+        "name": "预约总人次",
+        "kind": "sum",
+        "object_type": "branch",
+        "field": "queue",
+        "unit": "人次"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+.scene-form-config {display:grid;gap:12px;width:100%;min-width:0;font-size:13px}
+.scene-form-config p {margin:0;color:var(--color-text-2);line-height:1.65}
+.scene-form-config h4 {margin:6px 0 0;font-size:14px}
+.scene-form-config > button {justify-self:start}
+.scene-form-config label:not(.arco-checkbox) {display:grid;gap:5px;min-width:0;color:var(--color-text-2)}
+.scene-form-config select {display:block;cursor:pointer;min-width:0;max-width:100%;width:100%;background:var(--color-fill-2);color:var(--color-text-1);border:1px solid var(--color-border-2);border-radius:5px;padding:4px 6px;font:inherit;height:34px;text-overflow:ellipsis}
+.scene-form-config select:focus {outline:2px solid rgb(var(--primary-5));outline-offset:1px}
+.scene-form-config .arco-input-number {width:100%}
+.config-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));align-items:end;gap:10px;min-width:0}
+.config-fields:has(>:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.config-check,.config-block header {display:flex;align-items:center;gap:10px}
+.config-check select {flex:1}
+.config-block {border:1px solid var(--color-border-2);border-radius:8px;padding:12px;min-width:0;background:var(--color-bg-2)}
+.config-block > *+* {margin-top:9px}
+.config-block header > .arco-input {width:0;flex:1}
+.config-block summary,.role-explanation summary {cursor:pointer;font-weight:500;overflow-wrap:anywhere}
+.role-explanation {padding-top:9px}
+.role-explanation summary {color:rgb(var(--primary-6))}
+@media(max-width:490px) {
+ .config-fields:has(>:nth-child(4)) {grid-template-columns:1fr}
+ .config-check {display:grid;grid-template-columns:1fr}
+}

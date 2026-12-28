@@ -1,0 +1,258 @@
+{
+  "id": "port-logistics",
+  "revision": "v1",
+  "name": "港区温控物流",
+  "summary": "港区冷库检修与到港叠加，联合核验温控、装卸、时限、费用及排放。",
+  "business_rules": "同批运单默认同仓交付，整批满足温度上限、月台条件、截单时间、可用库位与预算，按实际分配托数核算费用和排放。匹配条件和合并口径以本场景发布的分配规则为准。线路为单程，排放为演练估值。",
+  "objects": [
+    {
+      "id": "source-document",
+      "name": "来源资料",
+      "description": "来源资料",
+      "color": "#335CFF",
+      "fields": [
+        {
+          "name": "reference",
+          "label": "演练资料编号",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "publisher",
+          "label": "发布机构",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "origin",
+          "label": "资料来源",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "detail",
+          "label": "资料说明",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "name": "装车点",
+      "color": "#317BEA",
+      "description": "装车点",
+      "fields": [
+        {
+          "name": "x",
+          "label": "示意图横坐标",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "y",
+          "label": "示意图纵坐标",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "name": "冷库",
+      "color": "#049584",
+      "description": "冷库",
+      "fields": [
+        {
+          "name": "x",
+          "label": "示意图横坐标",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "y",
+          "label": "示意图纵坐标",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "slots",
+          "label": "冷库库位",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "night_slots",
+          "label": "夜班可用库位",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "temperature",
+          "label": "库温（℃）",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "dock",
+          "label": "封闭月台",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "name": "批次",
+      "color": "#8D6AD9",
+      "description": "批次",
+      "fields": [
+        {
+          "name": "reference",
+          "label": "批次登记码",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "name": "运单",
+      "color": "#C87B28",
+      "description": "运单",
+      "fields": [
+        {
+          "name": "batch",
+          "label": "批次编码",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pallets",
+          "label": "装运托数",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "priority",
+          "label": "登记优先级",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "deadline",
+          "label": "最迟抵达（分钟）",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "max_temp",
+          "label": "最高允许温度（℃）",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "sealed",
+          "label": "需要封闭月台",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "lane",
+      "name": "转运线路",
+      "color": "#3868AC",
+      "description": "转运线路",
+      "fields": [
+        {
+          "name": "minutes",
+          "label": "单程耗时（分钟）",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "rate",
+          "label": "每托费用（元）",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "carbon",
+          "label": "每托估计排放（kg）",
+          "type": "number",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "starts",
+      "name": "出发地",
+      "source": "job",
+      "target": "origin",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "departs",
+      "name": "线路起点",
+      "source": "lane",
+      "target": "origin",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "arrives",
+      "name": "线路终点",
+      "source": "lane",
+      "target": "hub",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "belongs",
+      "name": "归属批次",
+      "source": "job",
+      "target": "group",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "based-on",
+      "name": "演练依据",
+      "source": "group",
+      "target": "source-document",
+      "cardinality": "N:1"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "bay-group-n",
+      "object_type": "group",
+      "name": "批次数",
+      "unit": "批",
+      "kind": "count"
+    },
+    {
+      "id": "bay-lane-n",
+      "object_type": "lane",
+      "name": "线路数量",
+      "unit": "条",
+      "kind": "count"
+    },
+    {
+      "id": "bay-pallets-sum",
+      "object_type": "job",
+      "name": "总需求量",
+      "unit": "托",
+      "kind": "sum",
+      "field": "pallets"
+    },
+    {
+      "id": "bay-slots-sum",
+      "object_type": "hub",
+      "name": "冷库库位合计",
+      "unit": "托",
+      "kind": "sum",
+      "field": "slots"
+    }
+  ]
+}

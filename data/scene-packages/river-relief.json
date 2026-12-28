@@ -1,0 +1,2482 @@
+{
+  "format_version": 1,
+  "scene": {
+    "id": "river-relief",
+    "kind": "resource-dispatch",
+    "name": "澜江洪灾跨区转移",
+    "summary": "沿江六个社区需跨区协同，在通行延误、临时停用和场地条件变化时重排转移名单。",
+    "business_rules": "默认整户同行。核对无障碍通行、陪护区、床位、时限和预算，按每位同行成员的需要选址。匹配条件和合并口径以本场景发布的分配规则为准。线路为单程，排放为演练估值。",
+    "model_ids": [
+      "delta-relief"
+    ],
+    "template_id": "delta-relief",
+    "team_id": "team-delta",
+    "delivery": {
+      "capability": "resource-dispatch",
+      "requirement": "给沿江社区做转移调度台。按家庭生成去向，能模拟关闭安置点和道路、调整延误，查看待安置名单、原因与新旧方案差异。",
+      "specialty": "delta-coordination",
+      "discussion": {
+        "topic": "多处接收能力受限时如何安排家庭转移",
+        "criteria": "只接受通过发布规则的分配。说明完成量、优先级、费用与耗时之间的取舍。"
+      },
+      "validation": {
+        "function": {
+          "code": "dispatch",
+          "revision": "5548ffedc5b27bf982bf18ee961bbbd2f69f59914722b0554f7fa670c337b8e9"
+        }
+      },
+      "acceptance": [
+        "逐项可追溯到出发地、线路和目的地",
+        "改动可用条件能重新试算且可还原",
+        "按发布版本核对容量、预算、匹配条件和时限"
+      ],
+      "team": {
+        "id": "team-delta",
+        "name": "沿江转移调度团队",
+        "agent_ids": [
+          "product",
+          "architect",
+          "developer",
+          "tester",
+          "delta-expert",
+          "metrics",
+          "source-review"
+        ]
+      },
+      "agents": [
+        {
+          "id": "delta-expert",
+          "name": "社区安置专家",
+          "instructions": "读取场景发布的分配规则、任务条件和可行路线，结合本轮需求给出可核算方案，说明取舍及未满足事项。",
+          "tools": [
+            "ontology_get_snapshot",
+            "ontology_query_objects",
+            "ontology_get_related"
+          ],
+          "outputs": [
+            "DomainContract"
+          ],
+          "specialties": [
+            "delta-coordination"
+          ]
+        }
+      ],
+      "dispatch": {
+        "item": "家庭",
+        "destination": "安置点",
+        "unit": "人",
+        "demand": "people",
+        "capacity": "beds",
+        "priority": "priority",
+        "deadline": "deadline",
+        "group": "batch",
+        "together": true,
+        "reserve": 1,
+        "budget": 1250,
+        "fill": true,
+        "checks": [
+          {
+            "name": "需要无障碍通行",
+            "demand": "accessible",
+            "operator": "requires",
+            "supply": "step_free"
+          },
+          {
+            "name": "需要陪护区",
+            "demand": "care",
+            "operator": "requires",
+            "supply": "companion"
+          }
+        ]
+      },
+      "experience": {
+        "title": "澜江 · 转移安置",
+        "theme": "teal",
+        "region": "澜江流域示范区",
+        "caption": "全部地点、线路、时间与数值均为虚构演练数据。图为相对位置示意，不用于实际导航或现场调度。",
+        "water": [
+          [
+            426,
+            0
+          ],
+          [
+            460,
+            85
+          ],
+          [
+            430,
+            145
+          ],
+          [
+            396,
+            194
+          ],
+          [
+            420,
+            264
+          ],
+          [
+            508,
+            320
+          ],
+          [
+            514,
+            390
+          ],
+          [
+            479,
+            468
+          ],
+          [
+            532,
+            550
+          ],
+          [
+            527,
+            600
+          ]
+        ],
+        "roles": [
+          {
+            "id": "dispatch",
+            "name": "转移调度员",
+            "focus": "按家庭与集合点说明去向、时间窗和无法追加的原因。",
+            "questions": [
+              "哪些家庭还在等候，受什么限制？",
+              "哪个集合点的转移压力最大？"
+            ]
+          },
+          {
+            "id": "services",
+            "name": "社区联络员",
+            "focus": "按社区核对同行家庭，解释场地条件和未安置情况，注意数据为演练。",
+            "questions": [
+              "哪些家庭需要无障碍通行？",
+              "哪些安置点还有床位，为什么还有人等待？"
+            ]
+          },
+          {
+            "id": "audit",
+            "name": "复核员",
+            "focus": "复核床位预留、最高用时、经费与优先级，说明数据来源和局限。",
+            "questions": [
+              "哪户的时间最紧？",
+              "预算还剩多少，哪些地方预留了床位？"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "model_refs": [
+    {
+      "id": "delta-relief",
+      "revision": "v1"
+    }
+  ],
+  "objects": [
+    {
+      "id": "notes",
+      "type": "source-document",
+      "name": "澜江跨区协同桌面演练",
+      "properties": {
+        "publisher": "场景设计组",
+        "reference": "river-relief/notes",
+        "origin": "澜江跨区协同桌面演练",
+        "detail": "全部地点、线路、时间与数值均为虚构演练数据。图为相对位置示意，不用于实际导航或现场调度。"
+      }
+    },
+    {
+      "id": "O1",
+      "type": "origin",
+      "name": "新桥社区",
+      "properties": {
+        "x": 130,
+        "y": 124
+      }
+    },
+    {
+      "id": "O2",
+      "type": "origin",
+      "name": "柳湾里",
+      "properties": {
+        "x": 292,
+        "y": 244
+      }
+    },
+    {
+      "id": "O3",
+      "type": "origin",
+      "name": "南圩村",
+      "properties": {
+        "x": 167,
+        "y": 400
+      }
+    },
+    {
+      "id": "O4",
+      "type": "origin",
+      "name": "陶家埠",
+      "properties": {
+        "x": 365,
+        "y": 487
+      }
+    },
+    {
+      "id": "O5",
+      "type": "origin",
+      "name": "滨江坊",
+      "properties": {
+        "x": 556,
+        "y": 205
+      }
+    },
+    {
+      "id": "O6",
+      "type": "origin",
+      "name": "青洲村",
+      "properties": {
+        "x": 632,
+        "y": 402
+      }
+    },
+    {
+      "id": "H1",
+      "type": "hub",
+      "name": "北岭中学",
+      "properties": {
+        "x": 298,
+        "y": 83,
+        "beds": 10,
+        "night_beds": 7,
+        "step_free": true,
+        "companion": false
+      }
+    },
+    {
+      "id": "H2",
+      "type": "hub",
+      "name": "西城会堂",
+      "properties": {
+        "x": 84,
+        "y": 268,
+        "beds": 10,
+        "night_beds": 7,
+        "step_free": false,
+        "companion": true
+      }
+    },
+    {
+      "id": "H3",
+      "type": "hub",
+      "name": "高新体育馆",
+      "properties": {
+        "x": 662,
+        "y": 93,
+        "beds": 11,
+        "night_beds": 8,
+        "step_free": true,
+        "companion": true
+      }
+    },
+    {
+      "id": "H4",
+      "type": "hub",
+      "name": "东湖书院",
+      "properties": {
+        "x": 814,
+        "y": 275,
+        "beds": 8,
+        "night_beds": 5,
+        "step_free": false,
+        "companion": false
+      }
+    },
+    {
+      "id": "H5",
+      "type": "hub",
+      "name": "江南中心",
+      "properties": {
+        "x": 759,
+        "y": 500,
+        "beds": 9,
+        "night_beds": 8,
+        "step_free": true,
+        "companion": true
+      }
+    },
+    {
+      "id": "L11",
+      "type": "lane",
+      "name": "新桥社区 → 北岭中学",
+      "properties": {
+        "minutes": 25,
+        "rate": 14,
+        "carbon": 2
+      }
+    },
+    {
+      "id": "L12",
+      "type": "lane",
+      "name": "新桥社区 → 西城会堂",
+      "properties": {
+        "minutes": 28,
+        "rate": 27,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L13",
+      "type": "lane",
+      "name": "新桥社区 → 高新体育馆",
+      "properties": {
+        "minutes": 71,
+        "rate": 38,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L14",
+      "type": "lane",
+      "name": "新桥社区 → 东湖书院",
+      "properties": {
+        "minutes": 79,
+        "rate": 41,
+        "carbon": 12
+      }
+    },
+    {
+      "id": "L21",
+      "type": "lane",
+      "name": "柳湾里 → 北岭中学",
+      "properties": {
+        "minutes": 26,
+        "rate": 21,
+        "carbon": 5
+      }
+    },
+    {
+      "id": "L22",
+      "type": "lane",
+      "name": "柳湾里 → 西城会堂",
+      "properties": {
+        "minutes": 36,
+        "rate": 20,
+        "carbon": 3
+      }
+    },
+    {
+      "id": "L23",
+      "type": "lane",
+      "name": "柳湾里 → 高新体育馆",
+      "properties": {
+        "minutes": 60,
+        "rate": 24,
+        "carbon": 8
+      }
+    },
+    {
+      "id": "L24",
+      "type": "lane",
+      "name": "柳湾里 → 东湖书院",
+      "properties": {
+        "minutes": 63,
+        "rate": 41,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L25",
+      "type": "lane",
+      "name": "柳湾里 → 江南中心",
+      "properties": {
+        "minutes": 69,
+        "rate": 39,
+        "carbon": 10
+      }
+    },
+    {
+      "id": "L31",
+      "type": "lane",
+      "name": "南圩村 → 北岭中学",
+      "properties": {
+        "minutes": 46,
+        "rate": 35,
+        "carbon": 10
+      }
+    },
+    {
+      "id": "L32",
+      "type": "lane",
+      "name": "南圩村 → 西城会堂",
+      "properties": {
+        "minutes": 33,
+        "rate": 25,
+        "carbon": 5
+      }
+    },
+    {
+      "id": "L33",
+      "type": "lane",
+      "name": "南圩村 → 高新体育馆",
+      "properties": {
+        "minutes": 66,
+        "rate": 38,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L35",
+      "type": "lane",
+      "name": "南圩村 → 江南中心",
+      "properties": {
+        "minutes": 78,
+        "rate": 32,
+        "carbon": 7
+      }
+    },
+    {
+      "id": "L41",
+      "type": "lane",
+      "name": "陶家埠 → 北岭中学",
+      "properties": {
+        "minutes": 55,
+        "rate": 28,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L42",
+      "type": "lane",
+      "name": "陶家埠 → 西城会堂",
+      "properties": {
+        "minutes": 55,
+        "rate": 23,
+        "carbon": 10
+      }
+    },
+    {
+      "id": "L43",
+      "type": "lane",
+      "name": "陶家埠 → 高新体育馆",
+      "properties": {
+        "minutes": 59,
+        "rate": 41,
+        "carbon": 8
+      }
+    },
+    {
+      "id": "L44",
+      "type": "lane",
+      "name": "陶家埠 → 东湖书院",
+      "properties": {
+        "minutes": 65,
+        "rate": 38,
+        "carbon": 5
+      }
+    },
+    {
+      "id": "L45",
+      "type": "lane",
+      "name": "陶家埠 → 江南中心",
+      "properties": {
+        "minutes": 59,
+        "rate": 32,
+        "carbon": 8
+      }
+    },
+    {
+      "id": "L51",
+      "type": "lane",
+      "name": "滨江坊 → 北岭中学",
+      "properties": {
+        "minutes": 45,
+        "rate": 31,
+        "carbon": 8
+      }
+    },
+    {
+      "id": "L52",
+      "type": "lane",
+      "name": "滨江坊 → 西城会堂",
+      "properties": {
+        "minutes": 69,
+        "rate": 35,
+        "carbon": 7
+      }
+    },
+    {
+      "id": "L53",
+      "type": "lane",
+      "name": "滨江坊 → 高新体育馆",
+      "properties": {
+        "minutes": 27,
+        "rate": 20,
+        "carbon": 8
+      }
+    },
+    {
+      "id": "L54",
+      "type": "lane",
+      "name": "滨江坊 → 东湖书院",
+      "properties": {
+        "minutes": 44,
+        "rate": 21,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L55",
+      "type": "lane",
+      "name": "滨江坊 → 江南中心",
+      "properties": {
+        "minutes": 44,
+        "rate": 21,
+        "carbon": 4
+      }
+    },
+    {
+      "id": "L62",
+      "type": "lane",
+      "name": "青洲村 → 西城会堂",
+      "properties": {
+        "minutes": 65,
+        "rate": 29,
+        "carbon": 11
+      }
+    },
+    {
+      "id": "L63",
+      "type": "lane",
+      "name": "青洲村 → 高新体育馆",
+      "properties": {
+        "minutes": 45,
+        "rate": 32,
+        "carbon": 6
+      }
+    },
+    {
+      "id": "L64",
+      "type": "lane",
+      "name": "青洲村 → 东湖书院",
+      "properties": {
+        "minutes": 41,
+        "rate": 26,
+        "carbon": 9
+      }
+    },
+    {
+      "id": "L65",
+      "type": "lane",
+      "name": "青洲村 → 江南中心",
+      "properties": {
+        "minutes": 26,
+        "rate": 21,
+        "carbon": 5
+      }
+    },
+    {
+      "id": "F01",
+      "type": "group",
+      "name": "新桥社区 F01",
+      "properties": {
+        "reference": "F01"
+      }
+    },
+    {
+      "id": "J01_1",
+      "type": "job",
+      "name": "新桥社区 F01 成员1",
+      "properties": {
+        "batch": "F01",
+        "priority": 5,
+        "deadline": 61,
+        "people": 1,
+        "accessible": true,
+        "care": false
+      }
+    },
+    {
+      "id": "J01_2",
+      "type": "job",
+      "name": "新桥社区 F01 成员2",
+      "properties": {
+        "batch": "F01",
+        "priority": 5,
+        "deadline": 61,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J01_3",
+      "type": "job",
+      "name": "新桥社区 F01 成员3",
+      "properties": {
+        "batch": "F01",
+        "priority": 5,
+        "deadline": 61,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J01_4",
+      "type": "job",
+      "name": "新桥社区 F01 成员4",
+      "properties": {
+        "batch": "F01",
+        "priority": 5,
+        "deadline": 61,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F02",
+      "type": "group",
+      "name": "新桥社区 F02",
+      "properties": {
+        "reference": "F02"
+      }
+    },
+    {
+      "id": "J02_1",
+      "type": "job",
+      "name": "新桥社区 F02 成员1",
+      "properties": {
+        "batch": "F02",
+        "priority": 2,
+        "deadline": 56,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J02_2",
+      "type": "job",
+      "name": "新桥社区 F02 成员2",
+      "properties": {
+        "batch": "F02",
+        "priority": 2,
+        "deadline": 56,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J02_3",
+      "type": "job",
+      "name": "新桥社区 F02 成员3",
+      "properties": {
+        "batch": "F02",
+        "priority": 2,
+        "deadline": 56,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F03",
+      "type": "group",
+      "name": "新桥社区 F03",
+      "properties": {
+        "reference": "F03"
+      }
+    },
+    {
+      "id": "J03_1",
+      "type": "job",
+      "name": "新桥社区 F03 成员1",
+      "properties": {
+        "batch": "F03",
+        "priority": 3,
+        "deadline": 76,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J03_2",
+      "type": "job",
+      "name": "新桥社区 F03 成员2",
+      "properties": {
+        "batch": "F03",
+        "priority": 3,
+        "deadline": 76,
+        "people": 1,
+        "accessible": false,
+        "care": true
+      }
+    },
+    {
+      "id": "F04",
+      "type": "group",
+      "name": "柳湾里 F04",
+      "properties": {
+        "reference": "F04"
+      }
+    },
+    {
+      "id": "J04_1",
+      "type": "job",
+      "name": "柳湾里 F04 成员1",
+      "properties": {
+        "batch": "F04",
+        "priority": 4,
+        "deadline": 58,
+        "people": 1,
+        "accessible": true,
+        "care": false
+      }
+    },
+    {
+      "id": "J04_2",
+      "type": "job",
+      "name": "柳湾里 F04 成员2",
+      "properties": {
+        "batch": "F04",
+        "priority": 4,
+        "deadline": 58,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J04_3",
+      "type": "job",
+      "name": "柳湾里 F04 成员3",
+      "properties": {
+        "batch": "F04",
+        "priority": 4,
+        "deadline": 58,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F05",
+      "type": "group",
+      "name": "柳湾里 F05",
+      "properties": {
+        "reference": "F05"
+      }
+    },
+    {
+      "id": "J05_1",
+      "type": "job",
+      "name": "柳湾里 F05 成员1",
+      "properties": {
+        "batch": "F05",
+        "priority": 3,
+        "deadline": 70,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J05_2",
+      "type": "job",
+      "name": "柳湾里 F05 成员2",
+      "properties": {
+        "batch": "F05",
+        "priority": 3,
+        "deadline": 70,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J05_3",
+      "type": "job",
+      "name": "柳湾里 F05 成员3",
+      "properties": {
+        "batch": "F05",
+        "priority": 3,
+        "deadline": 70,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J05_4",
+      "type": "job",
+      "name": "柳湾里 F05 成员4",
+      "properties": {
+        "batch": "F05",
+        "priority": 3,
+        "deadline": 70,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F06",
+      "type": "group",
+      "name": "柳湾里 F06",
+      "properties": {
+        "reference": "F06"
+      }
+    },
+    {
+      "id": "J06_1",
+      "type": "job",
+      "name": "柳湾里 F06 成员1",
+      "properties": {
+        "batch": "F06",
+        "priority": 1,
+        "deadline": 66,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J06_2",
+      "type": "job",
+      "name": "柳湾里 F06 成员2",
+      "properties": {
+        "batch": "F06",
+        "priority": 1,
+        "deadline": 66,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F07",
+      "type": "group",
+      "name": "南圩村 F07",
+      "properties": {
+        "reference": "F07"
+      }
+    },
+    {
+      "id": "J07_1",
+      "type": "job",
+      "name": "南圩村 F07 成员1",
+      "properties": {
+        "batch": "F07",
+        "priority": 4,
+        "deadline": 71,
+        "people": 1,
+        "accessible": true,
+        "care": false
+      }
+    },
+    {
+      "id": "J07_2",
+      "type": "job",
+      "name": "南圩村 F07 成员2",
+      "properties": {
+        "batch": "F07",
+        "priority": 4,
+        "deadline": 71,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J07_3",
+      "type": "job",
+      "name": "南圩村 F07 成员3",
+      "properties": {
+        "batch": "F07",
+        "priority": 4,
+        "deadline": 71,
+        "people": 1,
+        "accessible": false,
+        "care": true
+      }
+    },
+    {
+      "id": "F08",
+      "type": "group",
+      "name": "南圩村 F08",
+      "properties": {
+        "reference": "F08"
+      }
+    },
+    {
+      "id": "J08_1",
+      "type": "job",
+      "name": "南圩村 F08 成员1",
+      "properties": {
+        "batch": "F08",
+        "priority": 2,
+        "deadline": 70,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J08_2",
+      "type": "job",
+      "name": "南圩村 F08 成员2",
+      "properties": {
+        "batch": "F08",
+        "priority": 2,
+        "deadline": 70,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F09",
+      "type": "group",
+      "name": "南圩村 F09",
+      "properties": {
+        "reference": "F09"
+      }
+    },
+    {
+      "id": "J09_1",
+      "type": "job",
+      "name": "南圩村 F09 成员1",
+      "properties": {
+        "batch": "F09",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J09_2",
+      "type": "job",
+      "name": "南圩村 F09 成员2",
+      "properties": {
+        "batch": "F09",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J09_3",
+      "type": "job",
+      "name": "南圩村 F09 成员3",
+      "properties": {
+        "batch": "F09",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J09_4",
+      "type": "job",
+      "name": "南圩村 F09 成员4",
+      "properties": {
+        "batch": "F09",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": true
+      }
+    },
+    {
+      "id": "F10",
+      "type": "group",
+      "name": "陶家埠 F10",
+      "properties": {
+        "reference": "F10"
+      }
+    },
+    {
+      "id": "J10_1",
+      "type": "job",
+      "name": "陶家埠 F10 成员1",
+      "properties": {
+        "batch": "F10",
+        "priority": 5,
+        "deadline": 60,
+        "people": 1,
+        "accessible": true,
+        "care": false
+      }
+    },
+    {
+      "id": "J10_2",
+      "type": "job",
+      "name": "陶家埠 F10 成员2",
+      "properties": {
+        "batch": "F10",
+        "priority": 5,
+        "deadline": 60,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J10_3",
+      "type": "job",
+      "name": "陶家埠 F10 成员3",
+      "properties": {
+        "batch": "F10",
+        "priority": 5,
+        "deadline": 60,
+        "people": 1,
+        "accessible": false,
+        "care": true
+      }
+    },
+    {
+      "id": "F11",
+      "type": "group",
+      "name": "陶家埠 F11",
+      "properties": {
+        "reference": "F11"
+      }
+    },
+    {
+      "id": "J11_1",
+      "type": "job",
+      "name": "陶家埠 F11 成员1",
+      "properties": {
+        "batch": "F11",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J11_2",
+      "type": "job",
+      "name": "陶家埠 F11 成员2",
+      "properties": {
+        "batch": "F11",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J11_3",
+      "type": "job",
+      "name": "陶家埠 F11 成员3",
+      "properties": {
+        "batch": "F11",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J11_4",
+      "type": "job",
+      "name": "陶家埠 F11 成员4",
+      "properties": {
+        "batch": "F11",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F12",
+      "type": "group",
+      "name": "陶家埠 F12",
+      "properties": {
+        "reference": "F12"
+      }
+    },
+    {
+      "id": "J12_1",
+      "type": "job",
+      "name": "陶家埠 F12 成员1",
+      "properties": {
+        "batch": "F12",
+        "priority": 1,
+        "deadline": 68,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J12_2",
+      "type": "job",
+      "name": "陶家埠 F12 成员2",
+      "properties": {
+        "batch": "F12",
+        "priority": 1,
+        "deadline": 68,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F13",
+      "type": "group",
+      "name": "滨江坊 F13",
+      "properties": {
+        "reference": "F13"
+      }
+    },
+    {
+      "id": "J13_1",
+      "type": "job",
+      "name": "滨江坊 F13 成员1",
+      "properties": {
+        "batch": "F13",
+        "priority": 4,
+        "deadline": 56,
+        "people": 1,
+        "accessible": true,
+        "care": false
+      }
+    },
+    {
+      "id": "J13_2",
+      "type": "job",
+      "name": "滨江坊 F13 成员2",
+      "properties": {
+        "batch": "F13",
+        "priority": 4,
+        "deadline": 56,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F14",
+      "type": "group",
+      "name": "滨江坊 F14",
+      "properties": {
+        "reference": "F14"
+      }
+    },
+    {
+      "id": "J14_1",
+      "type": "job",
+      "name": "滨江坊 F14 成员1",
+      "properties": {
+        "batch": "F14",
+        "priority": 2,
+        "deadline": 60,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J14_2",
+      "type": "job",
+      "name": "滨江坊 F14 成员2",
+      "properties": {
+        "batch": "F14",
+        "priority": 2,
+        "deadline": 60,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J14_3",
+      "type": "job",
+      "name": "滨江坊 F14 成员3",
+      "properties": {
+        "batch": "F14",
+        "priority": 2,
+        "deadline": 60,
+        "people": 1,
+        "accessible": false,
+        "care": true
+      }
+    },
+    {
+      "id": "F15",
+      "type": "group",
+      "name": "滨江坊 F15",
+      "properties": {
+        "reference": "F15"
+      }
+    },
+    {
+      "id": "J15_1",
+      "type": "job",
+      "name": "滨江坊 F15 成员1",
+      "properties": {
+        "batch": "F15",
+        "priority": 4,
+        "deadline": 62,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J15_2",
+      "type": "job",
+      "name": "滨江坊 F15 成员2",
+      "properties": {
+        "batch": "F15",
+        "priority": 4,
+        "deadline": 62,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J15_3",
+      "type": "job",
+      "name": "滨江坊 F15 成员3",
+      "properties": {
+        "batch": "F15",
+        "priority": 4,
+        "deadline": 62,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J15_4",
+      "type": "job",
+      "name": "滨江坊 F15 成员4",
+      "properties": {
+        "batch": "F15",
+        "priority": 4,
+        "deadline": 62,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "F16",
+      "type": "group",
+      "name": "青洲村 F16",
+      "properties": {
+        "reference": "F16"
+      }
+    },
+    {
+      "id": "J16_1",
+      "type": "job",
+      "name": "青洲村 F16 成员1",
+      "properties": {
+        "batch": "F16",
+        "priority": 5,
+        "deadline": 58,
+        "people": 1,
+        "accessible": true,
+        "care": false
+      }
+    },
+    {
+      "id": "J16_2",
+      "type": "job",
+      "name": "青洲村 F16 成员2",
+      "properties": {
+        "batch": "F16",
+        "priority": 5,
+        "deadline": 58,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J16_3",
+      "type": "job",
+      "name": "青洲村 F16 成员3",
+      "properties": {
+        "batch": "F16",
+        "priority": 5,
+        "deadline": 58,
+        "people": 1,
+        "accessible": false,
+        "care": true
+      }
+    },
+    {
+      "id": "F17",
+      "type": "group",
+      "name": "青洲村 F17",
+      "properties": {
+        "reference": "F17"
+      }
+    },
+    {
+      "id": "J17_1",
+      "type": "job",
+      "name": "青洲村 F17 成员1",
+      "properties": {
+        "batch": "F17",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J17_2",
+      "type": "job",
+      "name": "青洲村 F17 成员2",
+      "properties": {
+        "batch": "F17",
+        "priority": 3,
+        "deadline": 64,
+        "people": 1,
+        "accessible": false,
+        "care": true
+      }
+    },
+    {
+      "id": "F18",
+      "type": "group",
+      "name": "青洲村 F18",
+      "properties": {
+        "reference": "F18"
+      }
+    },
+    {
+      "id": "J18_1",
+      "type": "job",
+      "name": "青洲村 F18 成员1",
+      "properties": {
+        "batch": "F18",
+        "priority": 2,
+        "deadline": 67,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J18_2",
+      "type": "job",
+      "name": "青洲村 F18 成员2",
+      "properties": {
+        "batch": "F18",
+        "priority": 2,
+        "deadline": 67,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    },
+    {
+      "id": "J18_3",
+      "type": "job",
+      "name": "青洲村 F18 成员3",
+      "properties": {
+        "batch": "F18",
+        "priority": 2,
+        "deadline": 67,
+        "people": 1,
+        "accessible": false,
+        "care": false
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "type": "departs",
+      "source": "L11",
+      "target": "O1"
+    },
+    {
+      "id": "link-2",
+      "type": "arrives",
+      "source": "L11",
+      "target": "H1"
+    },
+    {
+      "id": "link-3",
+      "type": "departs",
+      "source": "L12",
+      "target": "O1"
+    },
+    {
+      "id": "link-4",
+      "type": "arrives",
+      "source": "L12",
+      "target": "H2"
+    },
+    {
+      "id": "link-5",
+      "type": "departs",
+      "source": "L13",
+      "target": "O1"
+    },
+    {
+      "id": "link-6",
+      "type": "arrives",
+      "source": "L13",
+      "target": "H3"
+    },
+    {
+      "id": "link-7",
+      "type": "departs",
+      "source": "L14",
+      "target": "O1"
+    },
+    {
+      "id": "link-8",
+      "type": "arrives",
+      "source": "L14",
+      "target": "H4"
+    },
+    {
+      "id": "link-9",
+      "type": "departs",
+      "source": "L21",
+      "target": "O2"
+    },
+    {
+      "id": "link-10",
+      "type": "arrives",
+      "source": "L21",
+      "target": "H1"
+    },
+    {
+      "id": "link-11",
+      "type": "departs",
+      "source": "L22",
+      "target": "O2"
+    },
+    {
+      "id": "link-12",
+      "type": "arrives",
+      "source": "L22",
+      "target": "H2"
+    },
+    {
+      "id": "link-13",
+      "type": "departs",
+      "source": "L23",
+      "target": "O2"
+    },
+    {
+      "id": "link-14",
+      "type": "arrives",
+      "source": "L23",
+      "target": "H3"
+    },
+    {
+      "id": "link-15",
+      "type": "departs",
+      "source": "L24",
+      "target": "O2"
+    },
+    {
+      "id": "link-16",
+      "type": "arrives",
+      "source": "L24",
+      "target": "H4"
+    },
+    {
+      "id": "link-17",
+      "type": "departs",
+      "source": "L25",
+      "target": "O2"
+    },
+    {
+      "id": "link-18",
+      "type": "arrives",
+      "source": "L25",
+      "target": "H5"
+    },
+    {
+      "id": "link-19",
+      "type": "departs",
+      "source": "L31",
+      "target": "O3"
+    },
+    {
+      "id": "link-20",
+      "type": "arrives",
+      "source": "L31",
+      "target": "H1"
+    },
+    {
+      "id": "link-21",
+      "type": "departs",
+      "source": "L32",
+      "target": "O3"
+    },
+    {
+      "id": "link-22",
+      "type": "arrives",
+      "source": "L32",
+      "target": "H2"
+    },
+    {
+      "id": "link-23",
+      "type": "departs",
+      "source": "L33",
+      "target": "O3"
+    },
+    {
+      "id": "link-24",
+      "type": "arrives",
+      "source": "L33",
+      "target": "H3"
+    },
+    {
+      "id": "link-25",
+      "type": "departs",
+      "source": "L35",
+      "target": "O3"
+    },
+    {
+      "id": "link-26",
+      "type": "arrives",
+      "source": "L35",
+      "target": "H5"
+    },
+    {
+      "id": "link-27",
+      "type": "departs",
+      "source": "L41",
+      "target": "O4"
+    },
+    {
+      "id": "link-28",
+      "type": "arrives",
+      "source": "L41",
+      "target": "H1"
+    },
+    {
+      "id": "link-29",
+      "type": "departs",
+      "source": "L42",
+      "target": "O4"
+    },
+    {
+      "id": "link-30",
+      "type": "arrives",
+      "source": "L42",
+      "target": "H2"
+    },
+    {
+      "id": "link-31",
+      "type": "departs",
+      "source": "L43",
+      "target": "O4"
+    },
+    {
+      "id": "link-32",
+      "type": "arrives",
+      "source": "L43",
+      "target": "H3"
+    },
+    {
+      "id": "link-33",
+      "type": "departs",
+      "source": "L44",
+      "target": "O4"
+    },
+    {
+      "id": "link-34",
+      "type": "arrives",
+      "source": "L44",
+      "target": "H4"
+    },
+    {
+      "id": "link-35",
+      "type": "departs",
+      "source": "L45",
+      "target": "O4"
+    },
+    {
+      "id": "link-36",
+      "type": "arrives",
+      "source": "L45",
+      "target": "H5"
+    },
+    {
+      "id": "link-37",
+      "type": "departs",
+      "source": "L51",
+      "target": "O5"
+    },
+    {
+      "id": "link-38",
+      "type": "arrives",
+      "source": "L51",
+      "target": "H1"
+    },
+    {
+      "id": "link-39",
+      "type": "departs",
+      "source": "L52",
+      "target": "O5"
+    },
+    {
+      "id": "link-40",
+      "type": "arrives",
+      "source": "L52",
+      "target": "H2"
+    },
+    {
+      "id": "link-41",
+      "type": "departs",
+      "source": "L53",
+      "target": "O5"
+    },
+    {
+      "id": "link-42",
+      "type": "arrives",
+      "source": "L53",
+      "target": "H3"
+    },
+    {
+      "id": "link-43",
+      "type": "departs",
+      "source": "L54",
+      "target": "O5"
+    },
+    {
+      "id": "link-44",
+      "type": "arrives",
+      "source": "L54",
+      "target": "H4"
+    },
+    {
+      "id": "link-45",
+      "type": "departs",
+      "source": "L55",
+      "target": "O5"
+    },
+    {
+      "id": "link-46",
+      "type": "arrives",
+      "source": "L55",
+      "target": "H5"
+    },
+    {
+      "id": "link-47",
+      "type": "departs",
+      "source": "L62",
+      "target": "O6"
+    },
+    {
+      "id": "link-48",
+      "type": "arrives",
+      "source": "L62",
+      "target": "H2"
+    },
+    {
+      "id": "link-49",
+      "type": "departs",
+      "source": "L63",
+      "target": "O6"
+    },
+    {
+      "id": "link-50",
+      "type": "arrives",
+      "source": "L63",
+      "target": "H3"
+    },
+    {
+      "id": "link-51",
+      "type": "departs",
+      "source": "L64",
+      "target": "O6"
+    },
+    {
+      "id": "link-52",
+      "type": "arrives",
+      "source": "L64",
+      "target": "H4"
+    },
+    {
+      "id": "link-53",
+      "type": "departs",
+      "source": "L65",
+      "target": "O6"
+    },
+    {
+      "id": "link-54",
+      "type": "arrives",
+      "source": "L65",
+      "target": "H5"
+    },
+    {
+      "id": "link-55",
+      "type": "based-on",
+      "source": "F01",
+      "target": "notes"
+    },
+    {
+      "id": "link-56",
+      "type": "starts",
+      "source": "J01_1",
+      "target": "O1"
+    },
+    {
+      "id": "link-57",
+      "type": "belongs",
+      "source": "J01_1",
+      "target": "F01"
+    },
+    {
+      "id": "link-58",
+      "type": "starts",
+      "source": "J01_2",
+      "target": "O1"
+    },
+    {
+      "id": "link-59",
+      "type": "belongs",
+      "source": "J01_2",
+      "target": "F01"
+    },
+    {
+      "id": "link-60",
+      "type": "starts",
+      "source": "J01_3",
+      "target": "O1"
+    },
+    {
+      "id": "link-61",
+      "type": "belongs",
+      "source": "J01_3",
+      "target": "F01"
+    },
+    {
+      "id": "link-62",
+      "type": "starts",
+      "source": "J01_4",
+      "target": "O1"
+    },
+    {
+      "id": "link-63",
+      "type": "belongs",
+      "source": "J01_4",
+      "target": "F01"
+    },
+    {
+      "id": "link-64",
+      "type": "based-on",
+      "source": "F02",
+      "target": "notes"
+    },
+    {
+      "id": "link-65",
+      "type": "starts",
+      "source": "J02_1",
+      "target": "O1"
+    },
+    {
+      "id": "link-66",
+      "type": "belongs",
+      "source": "J02_1",
+      "target": "F02"
+    },
+    {
+      "id": "link-67",
+      "type": "starts",
+      "source": "J02_2",
+      "target": "O1"
+    },
+    {
+      "id": "link-68",
+      "type": "belongs",
+      "source": "J02_2",
+      "target": "F02"
+    },
+    {
+      "id": "link-69",
+      "type": "starts",
+      "source": "J02_3",
+      "target": "O1"
+    },
+    {
+      "id": "link-70",
+      "type": "belongs",
+      "source": "J02_3",
+      "target": "F02"
+    },
+    {
+      "id": "link-71",
+      "type": "based-on",
+      "source": "F03",
+      "target": "notes"
+    },
+    {
+      "id": "link-72",
+      "type": "starts",
+      "source": "J03_1",
+      "target": "O1"
+    },
+    {
+      "id": "link-73",
+      "type": "belongs",
+      "source": "J03_1",
+      "target": "F03"
+    },
+    {
+      "id": "link-74",
+      "type": "starts",
+      "source": "J03_2",
+      "target": "O1"
+    },
+    {
+      "id": "link-75",
+      "type": "belongs",
+      "source": "J03_2",
+      "target": "F03"
+    },
+    {
+      "id": "link-76",
+      "type": "based-on",
+      "source": "F04",
+      "target": "notes"
+    },
+    {
+      "id": "link-77",
+      "type": "starts",
+      "source": "J04_1",
+      "target": "O2"
+    },
+    {
+      "id": "link-78",
+      "type": "belongs",
+      "source": "J04_1",
+      "target": "F04"
+    },
+    {
+      "id": "link-79",
+      "type": "starts",
+      "source": "J04_2",
+      "target": "O2"
+    },
+    {
+      "id": "link-80",
+      "type": "belongs",
+      "source": "J04_2",
+      "target": "F04"
+    },
+    {
+      "id": "link-81",
+      "type": "starts",
+      "source": "J04_3",
+      "target": "O2"
+    },
+    {
+      "id": "link-82",
+      "type": "belongs",
+      "source": "J04_3",
+      "target": "F04"
+    },
+    {
+      "id": "link-83",
+      "type": "based-on",
+      "source": "F05",
+      "target": "notes"
+    },
+    {
+      "id": "link-84",
+      "type": "starts",
+      "source": "J05_1",
+      "target": "O2"
+    },
+    {
+      "id": "link-85",
+      "type": "belongs",
+      "source": "J05_1",
+      "target": "F05"
+    },
+    {
+      "id": "link-86",
+      "type": "starts",
+      "source": "J05_2",
+      "target": "O2"
+    },
+    {
+      "id": "link-87",
+      "type": "belongs",
+      "source": "J05_2",
+      "target": "F05"
+    },
+    {
+      "id": "link-88",
+      "type": "starts",
+      "source": "J05_3",
+      "target": "O2"
+    },
+    {
+      "id": "link-89",
+      "type": "belongs",
+      "source": "J05_3",
+      "target": "F05"
+    },
+    {
+      "id": "link-90",
+      "type": "starts",
+      "source": "J05_4",
+      "target": "O2"
+    },
+    {
+      "id": "link-91",
+      "type": "belongs",
+      "source": "J05_4",
+      "target": "F05"
+    },
+    {
+      "id": "link-92",
+      "type": "based-on",
+      "source": "F06",
+      "target": "notes"
+    },
+    {
+      "id": "link-93",
+      "type": "starts",
+      "source": "J06_1",
+      "target": "O2"
+    },
+    {
+      "id": "link-94",
+      "type": "belongs",
+      "source": "J06_1",
+      "target": "F06"
+    },
+    {
+      "id": "link-95",
+      "type": "starts",
+      "source": "J06_2",
+      "target": "O2"
+    },
+    {
+      "id": "link-96",
+      "type": "belongs",
+      "source": "J06_2",
+      "target": "F06"
+    },
+    {
+      "id": "link-97",
+      "type": "based-on",
+      "source": "F07",
+      "target": "notes"
+    },
+    {
+      "id": "link-98",
+      "type": "starts",
+      "source": "J07_1",
+      "target": "O3"
+    },
+    {
+      "id": "link-99",
+      "type": "belongs",
+      "source": "J07_1",
+      "target": "F07"
+    },
+    {
+      "id": "link-100",
+      "type": "starts",
+      "source": "J07_2",
+      "target": "O3"
+    },
+    {
+      "id": "link-101",
+      "type": "belongs",
+      "source": "J07_2",
+      "target": "F07"
+    },
+    {
+      "id": "link-102",
+      "type": "starts",
+      "source": "J07_3",
+      "target": "O3"
+    },
+    {
+      "id": "link-103",
+      "type": "belongs",
+      "source": "J07_3",
+      "target": "F07"
+    },
+    {
+      "id": "link-104",
+      "type": "based-on",
+      "source": "F08",
+      "target": "notes"
+    },
+    {
+      "id": "link-105",
+      "type": "starts",
+      "source": "J08_1",
+      "target": "O3"
+    },
+    {
+      "id": "link-106",
+      "type": "belongs",
+      "source": "J08_1",
+      "target": "F08"
+    },
+    {
+      "id": "link-107",
+      "type": "starts",
+      "source": "J08_2",
+      "target": "O3"
+    },
+    {
+      "id": "link-108",
+      "type": "belongs",
+      "source": "J08_2",
+      "target": "F08"
+    },
+    {
+      "id": "link-109",
+      "type": "based-on",
+      "source": "F09",
+      "target": "notes"
+    },
+    {
+      "id": "link-110",
+      "type": "starts",
+      "source": "J09_1",
+      "target": "O3"
+    },
+    {
+      "id": "link-111",
+      "type": "belongs",
+      "source": "J09_1",
+      "target": "F09"
+    },
+    {
+      "id": "link-112",
+      "type": "starts",
+      "source": "J09_2",
+      "target": "O3"
+    },
+    {
+      "id": "link-113",
+      "type": "belongs",
+      "source": "J09_2",
+      "target": "F09"
+    },
+    {
+      "id": "link-114",
+      "type": "starts",
+      "source": "J09_3",
+      "target": "O3"
+    },
+    {
+      "id": "link-115",
+      "type": "belongs",
+      "source": "J09_3",
+      "target": "F09"
+    },
+    {
+      "id": "link-116",
+      "type": "starts",
+      "source": "J09_4",
+      "target": "O3"
+    },
+    {
+      "id": "link-117",
+      "type": "belongs",
+      "source": "J09_4",
+      "target": "F09"
+    },
+    {
+      "id": "link-118",
+      "type": "based-on",
+      "source": "F10",
+      "target": "notes"
+    },
+    {
+      "id": "link-119",
+      "type": "starts",
+      "source": "J10_1",
+      "target": "O4"
+    },
+    {
+      "id": "link-120",
+      "type": "belongs",
+      "source": "J10_1",
+      "target": "F10"
+    },
+    {
+      "id": "link-121",
+      "type": "starts",
+      "source": "J10_2",
+      "target": "O4"
+    },
+    {
+      "id": "link-122",
+      "type": "belongs",
+      "source": "J10_2",
+      "target": "F10"
+    },
+    {
+      "id": "link-123",
+      "type": "starts",
+      "source": "J10_3",
+      "target": "O4"
+    },
+    {
+      "id": "link-124",
+      "type": "belongs",
+      "source": "J10_3",
+      "target": "F10"
+    },
+    {
+      "id": "link-125",
+      "type": "based-on",
+      "source": "F11",
+      "target": "notes"
+    },
+    {
+      "id": "link-126",
+      "type": "starts",
+      "source": "J11_1",
+      "target": "O4"
+    },
+    {
+      "id": "link-127",
+      "type": "belongs",
+      "source": "J11_1",
+      "target": "F11"
+    },
+    {
+      "id": "link-128",
+      "type": "starts",
+      "source": "J11_2",
+      "target": "O4"
+    },
+    {
+      "id": "link-129",
+      "type": "belongs",
+      "source": "J11_2",
+      "target": "F11"
+    },
+    {
+      "id": "link-130",
+      "type": "starts",
+      "source": "J11_3",
+      "target": "O4"
+    },
+    {
+      "id": "link-131",
+      "type": "belongs",
+      "source": "J11_3",
+      "target": "F11"
+    },
+    {
+      "id": "link-132",
+      "type": "starts",
+      "source": "J11_4",
+      "target": "O4"
+    },
+    {
+      "id": "link-133",
+      "type": "belongs",
+      "source": "J11_4",
+      "target": "F11"
+    },
+    {
+      "id": "link-134",
+      "type": "based-on",
+      "source": "F12",
+      "target": "notes"
+    },
+    {
+      "id": "link-135",
+      "type": "starts",
+      "source": "J12_1",
+      "target": "O4"
+    },
+    {
+      "id": "link-136",
+      "type": "belongs",
+      "source": "J12_1",
+      "target": "F12"
+    },
+    {
+      "id": "link-137",
+      "type": "starts",
+      "source": "J12_2",
+      "target": "O4"
+    },
+    {
+      "id": "link-138",
+      "type": "belongs",
+      "source": "J12_2",
+      "target": "F12"
+    },
+    {
+      "id": "link-139",
+      "type": "based-on",
+      "source": "F13",
+      "target": "notes"
+    },
+    {
+      "id": "link-140",
+      "type": "starts",
+      "source": "J13_1",
+      "target": "O5"
+    },
+    {
+      "id": "link-141",
+      "type": "belongs",
+      "source": "J13_1",
+      "target": "F13"
+    },
+    {
+      "id": "link-142",
+      "type": "starts",
+      "source": "J13_2",
+      "target": "O5"
+    },
+    {
+      "id": "link-143",
+      "type": "belongs",
+      "source": "J13_2",
+      "target": "F13"
+    },
+    {
+      "id": "link-144",
+      "type": "based-on",
+      "source": "F14",
+      "target": "notes"
+    },
+    {
+      "id": "link-145",
+      "type": "starts",
+      "source": "J14_1",
+      "target": "O5"
+    },
+    {
+      "id": "link-146",
+      "type": "belongs",
+      "source": "J14_1",
+      "target": "F14"
+    },
+    {
+      "id": "link-147",
+      "type": "starts",
+      "source": "J14_2",
+      "target": "O5"
+    },
+    {
+      "id": "link-148",
+      "type": "belongs",
+      "source": "J14_2",
+      "target": "F14"
+    },
+    {
+      "id": "link-149",
+      "type": "starts",
+      "source": "J14_3",
+      "target": "O5"
+    },
+    {
+      "id": "link-150",
+      "type": "belongs",
+      "source": "J14_3",
+      "target": "F14"
+    },
+    {
+      "id": "link-151",
+      "type": "based-on",
+      "source": "F15",
+      "target": "notes"
+    },
+    {
+      "id": "link-152",
+      "type": "starts",
+      "source": "J15_1",
+      "target": "O5"
+    },
+    {
+      "id": "link-153",
+      "type": "belongs",
+      "source": "J15_1",
+      "target": "F15"
+    },
+    {
+      "id": "link-154",
+      "type": "starts",
+      "source": "J15_2",
+      "target": "O5"
+    },
+    {
+      "id": "link-155",
+      "type": "belongs",
+      "source": "J15_2",
+      "target": "F15"
+    },
+    {
+      "id": "link-156",
+      "type": "starts",
+      "source": "J15_3",
+      "target": "O5"
+    },
+    {
+      "id": "link-157",
+      "type": "belongs",
+      "source": "J15_3",
+      "target": "F15"
+    },
+    {
+      "id": "link-158",
+      "type": "starts",
+      "source": "J15_4",
+      "target": "O5"
+    },
+    {
+      "id": "link-159",
+      "type": "belongs",
+      "source": "J15_4",
+      "target": "F15"
+    },
+    {
+      "id": "link-160",
+      "type": "based-on",
+      "source": "F16",
+      "target": "notes"
+    },
+    {
+      "id": "link-161",
+      "type": "starts",
+      "source": "J16_1",
+      "target": "O6"
+    },
+    {
+      "id": "link-162",
+      "type": "belongs",
+      "source": "J16_1",
+      "target": "F16"
+    },
+    {
+      "id": "link-163",
+      "type": "starts",
+      "source": "J16_2",
+      "target": "O6"
+    },
+    {
+      "id": "link-164",
+      "type": "belongs",
+      "source": "J16_2",
+      "target": "F16"
+    },
+    {
+      "id": "link-165",
+      "type": "starts",
+      "source": "J16_3",
+      "target": "O6"
+    },
+    {
+      "id": "link-166",
+      "type": "belongs",
+      "source": "J16_3",
+      "target": "F16"
+    },
+    {
+      "id": "link-167",
+      "type": "based-on",
+      "source": "F17",
+      "target": "notes"
+    },
+    {
+      "id": "link-168",
+      "type": "starts",
+      "source": "J17_1",
+      "target": "O6"
+    },
+    {
+      "id": "link-169",
+      "type": "belongs",
+      "source": "J17_1",
+      "target": "F17"
+    },
+    {
+      "id": "link-170",
+      "type": "starts",
+      "source": "J17_2",
+      "target": "O6"
+    },
+    {
+      "id": "link-171",
+      "type": "belongs",
+      "source": "J17_2",
+      "target": "F17"
+    },
+    {
+      "id": "link-172",
+      "type": "based-on",
+      "source": "F18",
+      "target": "notes"
+    },
+    {
+      "id": "link-173",
+      "type": "starts",
+      "source": "J18_1",
+      "target": "O6"
+    },
+    {
+      "id": "link-174",
+      "type": "belongs",
+      "source": "J18_1",
+      "target": "F18"
+    },
+    {
+      "id": "link-175",
+      "type": "starts",
+      "source": "J18_2",
+      "target": "O6"
+    },
+    {
+      "id": "link-176",
+      "type": "belongs",
+      "source": "J18_2",
+      "target": "F18"
+    },
+    {
+      "id": "link-177",
+      "type": "starts",
+      "source": "J18_3",
+      "target": "O6"
+    },
+    {
+      "id": "link-178",
+      "type": "belongs",
+      "source": "J18_3",
+      "target": "F18"
+    }
+  ]
+}

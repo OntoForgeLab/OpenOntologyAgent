@@ -1,0 +1,17 @@
+{
+  "run_id": "run-6634e400834f",
+  "scene_id": "river-relief",
+  "scene_kind": "resource-dispatch",
+  "scene_revision": "5f0eb705b6d5f0feb1302538c898da41a76c37b87d0de4c87916f7ce519e5d18",
+  "data_snapshot": "dataset-84219d4f96282a9d09e2aae6",
+  "status": "completed",
+  "demo_url": "/api/agent/runs/run-6634e400834f/demo",
+  "source_revision": "sha256:dac45f93f29c0d2cfd06daf4286a826d195e0c921e884b0a647f21c5aaebfbe1",
+  "files": {
+    "index.html": "8d80622aed12bd2a18708661f444e4448066758acfaffe5ee1013c8192454434",
+    "source.zip": "be15a805cd080e9a10ba731d84dd233b1ff257315e9f6a0edd1ae6bfb1f0e65d",
+    "replay.json": "86e6643536457468343502baaafc5ee4304abb4e6a087b23623c151ff305263b",
+    "test-report.json": "c2d6dc0965b100f2f711978c4b15faa40b354bf9a68bdc41b7bce2d5e2b38d3f"
+  },
+  "runtime_sha256": "246a0a61275506ff9aa2ce7f3b071b44f22e7d3bea7d8a851ae69695e6a98d04"
+}

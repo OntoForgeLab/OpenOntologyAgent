@@ -1,0 +1,5 @@
+# Keep function revisions and immutable example digests stable across checkouts.
+ontology/functions/*.py text eol=lf
+ontology/functions/*.json text eol=lf
+examples/** -text
+*.sh text eol=lf

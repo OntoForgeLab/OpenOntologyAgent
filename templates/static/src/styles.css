@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #15253c;
+  background: #f1f4f8;
+  line-height: 1.55;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { max-width: 1120px; padding: 42px 24px 56px; margin: auto; }
+.page-header { border-top: 5px solid #197161; padding: 22px 0 12px; }
+h1 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 40px); line-height: 1.2; }
+h2 { margin: 0 0 12px; font-size: 19px; }
+p { margin: 0 0 12px; }
+.page-header p { color: #3c536d; }
+.filters, .summary, .panel {
+  min-width: 0;
+  border: 1px solid #cfd8e3;
+  background: #fff;
+  padding: 16px;
+  border-radius: 9px;
+}
+.filters, .summary { margin: 12px 0; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.filters label { display: inline-flex; align-items: center; gap: 8px; }
+.summary { border-left: 4px solid #197161; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); gap: 14px; }
+.detail { align-self: start; }
+.detail:empty::before { content: "选择一条记录查看明细和来源。"; color: #496078; }
+select, input, button { font: inherit; }
+select, input {
+  min-height: 38px;
+  border: 1px solid #8093a9;
+  border-radius: 5px;
+  background: white;
+  color: inherit;
+  padding: 4px 8px;
+}
+button {
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #123958;
+  border: 1px solid #9eacb9;
+  background: #f9fbfe;
+}
+[data-test="result"] { text-align: left; margin: 3px 0; }
+button:hover, button[aria-pressed="true"] { background: #dcefe9; border-color: #18715f; }
+:focus-visible { outline: 3px solid #2062b1; outline-offset: 2px; }
+a { color: #0d5753; overflow-wrap: anywhere; }
+li { margin: 5px 0; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 8px 4px; border-bottom: 1px solid #dce3ec; text-align: left; }
+dt { font-weight: 600; }
+dd { margin-inline-start: 0; margin-bottom: 10px; overflow-wrap: anywhere; }
+@media (max-width: 690px) {
+  .page { padding: 24px 12px 32px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}

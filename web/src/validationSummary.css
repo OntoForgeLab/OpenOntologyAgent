@@ -1,0 +1,14 @@
+.custom-verification {
+  display:grid; gap:8px; padding:12px 14px; margin:10px 0 14px; background:rgb(var(--primary-1));
+  border-radius:8px; color:var(--color-text-2); font-size:13px; overflow-wrap:anywhere; line-height:1.6;
+}
+.custom-verification header, .custom-verification dl, .custom-verification dl > div, .custom-verification dd {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin:0; min-width:0;
+}
+.custom-verification dl { gap:4px 32px; }
+.custom-verification dt, .custom-verification small { color:var(--muted); font-size:12px; }
+.custom-verification b { margin-left:3px; }
+.custom-verification button { cursor:pointer; padding:0; border:none; color:var(--accent); background:none; font:inherit; }
+.custom-verification a { text-decoration:none; }
+.custom-verification a:hover, .custom-verification button:hover { text-decoration:underline; }
+.case-modal .custom-verification + .release-app { height:clamp(300px,55vh,820px); }

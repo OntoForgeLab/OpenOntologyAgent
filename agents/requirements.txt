@@ -1,0 +1,10 @@
+fastapi==0.166.0
+uvicorn==0.56.0
+pydantic==2.14.4
+httpx==0.29.0
+openai==3.66.0
+mcp==2.3.0
+a2a-sdk==1.4.1
+pytest==9.2.0
+cryptography==51.0.1
+playwright==1.66.0

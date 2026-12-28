@@ -1,0 +1,683 @@
+{
+  "format_version": 1,
+  "upgrade_from": ["d08cbbf15be29a0f3d417ce5e5c1ffdd1fc61ea0f45d4320958c5b99ba38123d", "46281e2790d9e6fcbb37fafb63d42290327720f149b1b8db57a043616d37bf73", "970389dfc69ce3122d798c4526867afb9e8c4ee1cbc2c353cc2aa25cce8b051e", "51aefe8bd56724606aba918fcc2b3136163f097eae41294890eae6acf978625d", "b823beed517d2e4f8c85c090f50e167f133f7557d0440235283832f7d949f6a1", "c734116737595c984c2d9b616fada87baf743cc594e90e0e7f80a3654478a3c4", "7b75050bfc7ff571f6333e794c54481feefddca2ad8ab1f461039af5cae2e7fb", "93f120951fa9e59b3fcffcb632858f200980fc7c94282fa9288863ab1ce264af", "ac98ae1a4e4306d0b7a00f1d39d60021bc827a9b90f8b8c8bf56430bfc4cf8d8", "43652311f305c8e6c967ce1104ca37258cb4b9cf311d8f60e758c467ccb646fc"],
+  "scene": {
+    "id": "flood-shelter",
+    "kind": "shelter-allocation",
+    "name": "洪灾临时安置与动态调配",
+    "summary": "演练区的家庭安置需求与场地容量，可替换为任意地区的数据包。",
+    "business_rules": "按家庭共同分配，入住人数不可超过容量，指定无障碍需求只匹配无障碍场所，关闭场所后重新计算未安置名单。所有地点、家庭和床位均为标明的演练数据。",
+    "model_ids": [
+      "emergency-shelter"
+    ],
+    "template_id": "emergency-shelter",
+    "team_id": "team-shelter-allocation",
+    "delivery": {
+      "capability": "shelter-allocation",
+      "requirement": "生成家庭安置名单，关闭一处安置点后重新分配，并列出尚缺的名额。",
+      "specialty": "shelter-allocation",
+      "discussion": {"topic": "停用场所后如何分配安置名额"},
+      "validation": {
+        "function": {"code": "allocation", "revision": "ef0a3aabe0921bf77f348894cf1afa35aff087fb518bae866511dfd77c40e97d"}
+      },
+      "acceptance": [
+        "家庭共同安置",
+        "满足容量与无障碍约束",
+        "调整场所后展示缺口"
+      ],
+      "team": {
+        "id": "team-shelter-allocation",
+        "name": "应急资源与安置研发团队",
+        "agent_ids": [
+          "product",
+          "architect",
+          "developer",
+          "tester",
+          "shelter-expert",
+          "metrics",
+          "source-review"
+        ]
+      },
+      "agents": [
+        {
+          "id": "shelter-expert",
+          "name": "安置调配专家",
+          "instructions": "按家庭共同分配，入住人数不可超过容量，指定无障碍需求只匹配无障碍场所，关闭场所后重新计算未安置名单。所有地点、家庭和床位均为标明的演练数据。",
+          "tools": [
+            "ontology_get_snapshot",
+            "ontology_query_objects",
+            "ontology_get_related"
+          ],
+          "outputs": [
+            "DomainContract"
+          ],
+          "specialties": [
+            "shelter-allocation"
+          ]
+        }
+      ]
+    }
+  },
+  "model_refs": [
+    {
+      "id": "emergency-shelter",
+      "revision": "v2"
+    }
+  ],
+  "objects": [
+    {
+      "id": "drill-note",
+      "type": "source-document",
+      "name": "演练数据说明",
+      "properties": {
+        "publisher": "场景设计组",
+        "detail": "按家庭共同分配，入住人数不可超过容量，指定无障碍需求只匹配无障碍场所，关闭场所后重新计算未安置名单。所有地点、家庭和床位均为标明的演练数据。",
+        "reference": "flood-shelter/drill-note",
+        "origin": "洪灾安置桌面演练"
+      }
+    },
+    {
+      "id": "exercise",
+      "type": "exercise",
+      "name": "洪灾安置桌面演练",
+      "properties": {
+        "exercise_name": "洪灾安置桌面演练",
+        "exercise_type": "桌面演练"
+      }
+    },
+    {
+      "id": "flood",
+      "type": "flood",
+      "name": "演练洪水",
+      "properties": {
+        "provenance": "演练",
+        "event_name": "演练洪水",
+        "affected_communities": 3
+      }
+    },
+    {
+      "id": "c1",
+      "type": "community",
+      "name": "演练社区1",
+      "properties": {
+        "community_name": "演练社区1",
+        "household_count": 3
+      }
+    },
+    {
+      "id": "c2",
+      "type": "community",
+      "name": "演练社区2",
+      "properties": {
+        "community_name": "演练社区2",
+        "household_count": 2
+      }
+    },
+    {
+      "id": "c3",
+      "type": "community",
+      "name": "演练社区3",
+      "properties": {
+        "community_name": "演练社区3",
+        "household_count": 2
+      }
+    },
+    {
+      "id": "operator",
+      "type": "organization",
+      "name": "演练安置工作组",
+      "properties": {
+        "organization_name": "演练安置工作组",
+        "managed_sites": 3
+      }
+    },
+    {
+      "id": "rule0",
+      "type": "constraint",
+      "name": "家庭同行",
+      "properties": {
+        "constraint_name": "家庭同行",
+        "rule": "同一家庭在同一安置点安置。"
+      }
+    },
+    {
+      "id": "rule1",
+      "type": "constraint",
+      "name": "不超容量",
+      "properties": {
+        "constraint_name": "不超容量",
+        "rule": "每个安置点的安排人数不超过其容量。"
+      }
+    },
+    {
+      "id": "rule2",
+      "type": "constraint",
+      "name": "无障碍优先",
+      "properties": {
+        "constraint_name": "无障碍优先",
+        "rule": "有无障碍需求的家庭仅匹配支持无障碍条件的安置点。"
+      }
+    },
+    {
+      "id": "s1",
+      "type": "shelter",
+      "name": "体育馆",
+      "properties": {
+        "capacity": 10,
+        "accessible": true,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "beds1",
+      "type": "resource",
+      "name": "体育馆安置名额",
+      "properties": {
+        "count": 10,
+        "resource_name": "体育馆安置名额",
+        "capacity": 10
+      }
+    },
+    {
+      "id": "s2",
+      "type": "shelter",
+      "name": "社区中心",
+      "properties": {
+        "capacity": 7,
+        "accessible": true,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "beds2",
+      "type": "resource",
+      "name": "社区中心安置名额",
+      "properties": {
+        "count": 7,
+        "resource_name": "社区中心安置名额",
+        "capacity": 7
+      }
+    },
+    {
+      "id": "s3",
+      "type": "shelter",
+      "name": "临时安置馆",
+      "properties": {
+        "capacity": 8,
+        "accessible": false,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "beds3",
+      "type": "resource",
+      "name": "临时安置馆安置名额",
+      "properties": {
+        "count": 8,
+        "resource_name": "临时安置馆安置名额",
+        "capacity": 8
+      }
+    },
+    {
+      "id": "h1",
+      "type": "household",
+      "name": "演练家庭 01",
+      "properties": {
+        "people": 4,
+        "accessible": true,
+        "priority": 3,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "demand1",
+      "type": "requirement",
+      "name": "同行 4 人",
+      "properties": {
+        "requirement_name": "同行 4 人",
+        "people": 4,
+        "accessible": true
+      }
+    },
+    {
+      "id": "h2",
+      "type": "household",
+      "name": "演练家庭 02",
+      "properties": {
+        "people": 3,
+        "accessible": true,
+        "priority": 3,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "demand2",
+      "type": "requirement",
+      "name": "同行 3 人",
+      "properties": {
+        "requirement_name": "同行 3 人",
+        "people": 3,
+        "accessible": true
+      }
+    },
+    {
+      "id": "h3",
+      "type": "household",
+      "name": "演练家庭 03",
+      "properties": {
+        "people": 2,
+        "accessible": true,
+        "priority": 2,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "demand3",
+      "type": "requirement",
+      "name": "同行 2 人",
+      "properties": {
+        "requirement_name": "同行 2 人",
+        "people": 2,
+        "accessible": true
+      }
+    },
+    {
+      "id": "h4",
+      "type": "household",
+      "name": "演练家庭 04",
+      "properties": {
+        "people": 5,
+        "accessible": false,
+        "priority": 2,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "demand4",
+      "type": "requirement",
+      "name": "同行 5 人",
+      "properties": {
+        "requirement_name": "同行 5 人",
+        "people": 5,
+        "accessible": false
+      }
+    },
+    {
+      "id": "h5",
+      "type": "household",
+      "name": "演练家庭 05",
+      "properties": {
+        "people": 2,
+        "accessible": false,
+        "priority": 2,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "demand5",
+      "type": "requirement",
+      "name": "同行 2 人",
+      "properties": {
+        "requirement_name": "同行 2 人",
+        "people": 2,
+        "accessible": false
+      }
+    },
+    {
+      "id": "h6",
+      "type": "household",
+      "name": "演练家庭 06",
+      "properties": {
+        "people": 4,
+        "accessible": false,
+        "priority": 1,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "demand6",
+      "type": "requirement",
+      "name": "同行 4 人",
+      "properties": {
+        "requirement_name": "同行 4 人",
+        "people": 4,
+        "accessible": false
+      }
+    },
+    {
+      "id": "h7",
+      "type": "household",
+      "name": "演练家庭 07",
+      "properties": {
+        "people": 3,
+        "accessible": false,
+        "priority": 1,
+        "provenance": "演练"
+      }
+    },
+    {
+      "id": "demand7",
+      "type": "requirement",
+      "name": "同行 3 人",
+      "properties": {
+        "requirement_name": "同行 3 人",
+        "people": 3,
+        "accessible": false
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "type": "covers",
+      "source": "exercise",
+      "target": "flood"
+    },
+    {
+      "id": "link-2",
+      "type": "documents",
+      "source": "exercise",
+      "target": "drill-note"
+    },
+    {
+      "id": "link-3",
+      "type": "affects",
+      "source": "flood",
+      "target": "c1"
+    },
+    {
+      "id": "link-4",
+      "type": "affects",
+      "source": "flood",
+      "target": "c2"
+    },
+    {
+      "id": "link-5",
+      "type": "affects",
+      "source": "flood",
+      "target": "c3"
+    },
+    {
+      "id": "link-6",
+      "type": "constrained",
+      "source": "exercise",
+      "target": "rule0"
+    },
+    {
+      "id": "link-7",
+      "type": "constrained",
+      "source": "exercise",
+      "target": "rule1"
+    },
+    {
+      "id": "link-8",
+      "type": "constrained",
+      "source": "exercise",
+      "target": "rule2"
+    },
+    {
+      "id": "link-9",
+      "type": "uses",
+      "source": "exercise",
+      "target": "s1"
+    },
+    {
+      "id": "link-10",
+      "type": "run-by",
+      "source": "s1",
+      "target": "operator"
+    },
+    {
+      "id": "link-11",
+      "type": "for-community",
+      "source": "s1",
+      "target": "c1"
+    },
+    {
+      "id": "link-12",
+      "type": "hosts",
+      "source": "s1",
+      "target": "beds1"
+    },
+    {
+      "id": "link-13",
+      "type": "uses",
+      "source": "exercise",
+      "target": "s2"
+    },
+    {
+      "id": "link-14",
+      "type": "run-by",
+      "source": "s2",
+      "target": "operator"
+    },
+    {
+      "id": "link-15",
+      "type": "for-community",
+      "source": "s2",
+      "target": "c2"
+    },
+    {
+      "id": "link-16",
+      "type": "hosts",
+      "source": "s2",
+      "target": "beds2"
+    },
+    {
+      "id": "link-17",
+      "type": "uses",
+      "source": "exercise",
+      "target": "s3"
+    },
+    {
+      "id": "link-18",
+      "type": "run-by",
+      "source": "s3",
+      "target": "operator"
+    },
+    {
+      "id": "link-19",
+      "type": "for-community",
+      "source": "s3",
+      "target": "c3"
+    },
+    {
+      "id": "link-20",
+      "type": "hosts",
+      "source": "s3",
+      "target": "beds3"
+    },
+    {
+      "id": "link-21",
+      "type": "lives-in",
+      "source": "h1",
+      "target": "c1"
+    },
+    {
+      "id": "link-22",
+      "type": "requires",
+      "source": "h1",
+      "target": "demand1"
+    },
+    {
+      "id": "link-23",
+      "type": "eligible",
+      "source": "h1",
+      "target": "s1"
+    },
+    {
+      "id": "link-24",
+      "type": "eligible",
+      "source": "h1",
+      "target": "s2"
+    },
+    {
+      "id": "link-25",
+      "type": "lives-in",
+      "source": "h2",
+      "target": "c2"
+    },
+    {
+      "id": "link-26",
+      "type": "requires",
+      "source": "h2",
+      "target": "demand2"
+    },
+    {
+      "id": "link-27",
+      "type": "eligible",
+      "source": "h2",
+      "target": "s1"
+    },
+    {
+      "id": "link-28",
+      "type": "eligible",
+      "source": "h2",
+      "target": "s2"
+    },
+    {
+      "id": "link-29",
+      "type": "lives-in",
+      "source": "h3",
+      "target": "c3"
+    },
+    {
+      "id": "link-30",
+      "type": "requires",
+      "source": "h3",
+      "target": "demand3"
+    },
+    {
+      "id": "link-31",
+      "type": "eligible",
+      "source": "h3",
+      "target": "s1"
+    },
+    {
+      "id": "link-32",
+      "type": "eligible",
+      "source": "h3",
+      "target": "s2"
+    },
+    {
+      "id": "link-33",
+      "type": "lives-in",
+      "source": "h4",
+      "target": "c1"
+    },
+    {
+      "id": "link-34",
+      "type": "requires",
+      "source": "h4",
+      "target": "demand4"
+    },
+    {
+      "id": "link-35",
+      "type": "eligible",
+      "source": "h4",
+      "target": "s1"
+    },
+    {
+      "id": "link-36",
+      "type": "eligible",
+      "source": "h4",
+      "target": "s2"
+    },
+    {
+      "id": "link-37",
+      "type": "eligible",
+      "source": "h4",
+      "target": "s3"
+    },
+    {
+      "id": "link-38",
+      "type": "lives-in",
+      "source": "h5",
+      "target": "c2"
+    },
+    {
+      "id": "link-39",
+      "type": "requires",
+      "source": "h5",
+      "target": "demand5"
+    },
+    {
+      "id": "link-40",
+      "type": "eligible",
+      "source": "h5",
+      "target": "s1"
+    },
+    {
+      "id": "link-41",
+      "type": "eligible",
+      "source": "h5",
+      "target": "s2"
+    },
+    {
+      "id": "link-42",
+      "type": "eligible",
+      "source": "h5",
+      "target": "s3"
+    },
+    {
+      "id": "link-43",
+      "type": "lives-in",
+      "source": "h6",
+      "target": "c3"
+    },
+    {
+      "id": "link-44",
+      "type": "requires",
+      "source": "h6",
+      "target": "demand6"
+    },
+    {
+      "id": "link-45",
+      "type": "eligible",
+      "source": "h6",
+      "target": "s1"
+    },
+    {
+      "id": "link-46",
+      "type": "eligible",
+      "source": "h6",
+      "target": "s2"
+    },
+    {
+      "id": "link-47",
+      "type": "eligible",
+      "source": "h6",
+      "target": "s3"
+    },
+    {
+      "id": "link-48",
+      "type": "lives-in",
+      "source": "h7",
+      "target": "c1"
+    },
+    {
+      "id": "link-49",
+      "type": "requires",
+      "source": "h7",
+      "target": "demand7"
+    },
+    {
+      "id": "link-50",
+      "type": "eligible",
+      "source": "h7",
+      "target": "s1"
+    },
+    {
+      "id": "link-51",
+      "type": "eligible",
+      "source": "h7",
+      "target": "s2"
+    },
+    {
+      "id": "link-52",
+      "type": "eligible",
+      "source": "h7",
+      "target": "s3"
+    }
+  ]
+}

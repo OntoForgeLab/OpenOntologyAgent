@@ -1,0 +1,39 @@
+.ontology-step { border-top: 1px solid var(--color-border-1); }
+.ontology-step > summary {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 14px; align-items: center;
+  gap: 12px; padding: 10px 2px; list-style: none; cursor: pointer; border-radius: 5px;
+}
+.ontology-step > summary::-webkit-details-marker { display: none; }
+.ontology-step > summary:hover .ontology-step-name strong { color: var(--accent); }
+.ontology-step-icon {
+  width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px;
+  color: var(--accent); background: var(--accent-soft); font-size: 16px;
+}
+.ontology-step-name { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.ontology-step-name strong { font-weight: 600; font-size: 14px; }
+.ontology-step-name small, .ontology-step-tool { color: var(--muted); font-size: 12px; }
+.ontology-step-value { color: var(--accent); font-size: 14px; font-weight: 600; text-align: end; }
+.ontology-step--failed .ontology-step-value { color: rgb(var(--danger-7)); }
+.ontology-step-toggle { color: var(--muted); font-size: 12px; }
+.ontology-step[open] > summary .ontology-step-toggle { transform: rotate(180deg); }
+.ontology-step-body {
+  margin: 2px 0 12px 46px; padding: 12px 14px; background: var(--color-fill-1);
+  border: 1px solid var(--color-border-1); border-radius: 8px; overflow-wrap: anywhere;
+}
+.ontology-step-tool, .ontology-step-link { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.ontology-step-body p, .ontology-step-evidence { margin: 10px 0; }
+.ontology-step-evidence h4 { margin: 0 0 5px; font-size: 13px; }
+.ontology-step-evidence ul { list-style: none; padding: 0; margin: 0; }
+.ontology-step-evidence--long > ul { max-height: 18rem; overflow: auto; }
+.ontology-step-evidence li { padding: 5px 0; border-bottom: 1px solid var(--color-border-1); }
+.trace-object { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 5px; }
+.trace-object code { color: var(--muted); font-size: 12px; }
+.trace-object-details > summary { color: var(--color-text-2); cursor: pointer; }
+.trace-object-details[open] > summary { color: var(--accent); }
+.trace-object-details .fields { margin: 10px 0 4px 14px; }
+.ontology-edge-type { color: var(--accent); font-size: 12px; }
+@media (max-width: 680px) {
+  .ontology-step > summary { grid-template-columns: 29px minmax(0, 1fr) auto 12px; gap: 6px; }
+  .ontology-step-icon { width: 26px; height: 26px; }
+  .ontology-step-body { margin-left: 0; }
+}

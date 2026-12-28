@@ -1,0 +1,36 @@
+.models-page { max-width: 1280px; }
+.models-back.arco-btn { padding-inline: 0; margin: 0 0 8px; }
+.model-workspace, .model-form-grid { display: grid; align-items: start; gap: 18px; }
+.model-workspace { grid-template-columns: minmax(210px, .8fr) minmax(0, 2fr); }
+.model-form-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.model-workspace > .panel, .model-form-grid > .panel { margin: 0; min-width: 0; }
+.model-form-grid .arco-form-item:last-child { margin-bottom: 0; }
+.model-form-grid .arco-input-number { width: 100%; }
+.model-catalog .panel-head { margin-bottom: 12px; }
+.model-option { display: flex; align-items: center; text-align: start; gap: 10px; width: 100%; border: 1px solid transparent; background: transparent; border-radius: 7px; padding: 12px 10px; color: var(--ink); cursor: pointer; font: inherit; }
+.model-option:hover { background: var(--subtle-surface); }
+.model-option[aria-pressed="true"] { border-color: rgb(var(--primary-2)); background: var(--accent-soft); }
+.model-option > svg { flex-shrink: 0; font-size: 19px; color: var(--accent); }
+.model-option > span:not(.arco-tag) { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.model-option strong, .model-option code, .model-detail dd { overflow-wrap: anywhere; }
+.model-option code, .model-detail-head span { color: var(--muted); font-size: 12px; }
+.model-detail-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.model-detail-head h3 { margin: 0 0 4px; font-size: 20px; overflow-wrap: anywhere; }
+.model-detail-head .arco-btn { flex-shrink: 0; }
+.model-detail h4 { font-size: 14px; margin: 18px 0 8px; }
+.model-facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; align-items: baseline; font-size: 13px; line-height: 1.7; }
+.model-facts dt { color: var(--muted); }
+.model-facts dd { margin: 0; }
+.model-operations, .model-form-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.model-operations { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 16px; }
+.model-form-actions { margin-top: 18px; justify-content: flex-end; }
+.model-operations [role="status"] { font-size: 13px; overflow-wrap: anywhere; }
+.model-operations .test-ok { color: rgb(var(--success-7)); }
+.model-operations .test-error { color: rgb(var(--danger-7)); }
+@media (max-width: 890px) {
+  .model-workspace, .model-form-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .models-page .page-actions { flex-wrap: wrap; }
+  .model-facts { gap: 5px 10px; }
+}

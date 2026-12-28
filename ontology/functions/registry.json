@@ -1,0 +1,88 @@
+[
+  {
+    "code": "allocation",
+    "name": "整户安置核算",
+    "description": "核对资格、容量、停用点、保留安排和整户名单，返回等待家庭。",
+    "status": "published",
+    "capability": "shelter-allocation",
+    "mandatory": true,
+    "input_fields": [
+      {
+        "code": "closed_site_ids",
+        "label": "停用安置点",
+        "type": "object_list",
+        "object_type": "shelter"
+      },
+      {
+        "code": "closed_site_id",
+        "label": "单一停用安置点",
+        "type": "object",
+        "object_type": "shelter",
+        "hidden": true
+      },
+      {
+        "code": "locked_assignments",
+        "label": "保留原安排",
+        "type": "mapping",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "code": "downstream",
+    "name": "下游候选企业核算",
+    "description": "沿事件、产品和经营关系核对下游企业去重口径和交付清单。",
+    "status": "published",
+    "capability": "supply-impact",
+    "mandatory": true
+  },
+  {
+    "code": "dispatch",
+    "name": "约束分配与线路核算",
+    "description": "按场景发布的分组、用量、容量、匹配条件、线路时限和预算执行联合核验。返回可行路径、指标与逐项差异。",
+    "status": "published",
+    "capability": "resource-dispatch",
+    "mandatory": true,
+    "input_fields": [
+      {"code":"closed_hubs","label":"停用节点","type":"object_list","object_type":"hub"},
+      {"code":"closed_lanes","label":"中断线路","type":"object_list","object_type":"lane"},
+      {"code":"delay_minutes","label":"统一延误（分钟）","type":"integer"},
+      {"code":"budget","label":"本轮预算（元）","type":"integer"},
+      {"code":"locked_assignments","label":"保留原安排","type":"mapping","hidden":true}
+    ],
+    "dependencies": {
+      "objects":{"origin":["x","y"],"hub":["x","y"],"lane":["minutes","rate","carbon"],"job":[]},
+      "links":{"starts":["job","origin"],"departs":["lane","origin"],"arrives":["lane","hub"]}
+    }
+  },
+  {
+    "code": "transfer",
+    "name": "跨馆单册调拨核验",
+    "description": "逐册扣除在途并验证归属、库存、预约覆盖和调拨去向，核算调拨成本和减少的等待时间。",
+    "status": "published",
+    "capability": "library-transfer",
+    "mandatory": true,
+    "dependencies": {
+      "objects": {
+        "copy": [
+          "status"
+        ],
+        "branch": [
+          "queue",
+          "wait_days",
+          "cost"
+        ]
+      },
+      "links": {
+        "held-by": [
+          "copy",
+          "branch"
+        ],
+        "in-transit": [
+          "copy",
+          "branch"
+        ]
+      }
+    }
+  }
+]

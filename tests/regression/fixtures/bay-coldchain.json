@@ -1,0 +1,153 @@
+{
+  "requirements": {
+    "request": "交付一个冷链调度台。从到港运单生成分仓计划，可中断线路、调整预算或延误，查看各批次温控条件、库位、费用和碳排变化。",
+    "routing": {
+      "source_first": false,
+      "review": true,
+      "reason": "需求涉及多约束（温度、时间、容量、预算）和复杂交互（中断、调整、重算），且存在多仓联调和版本管理，需开发前评审测试方案，故 review 为 true。"
+    },
+    "tasks": [
+      "从到港运单生成分仓计划，支持按批次查看温控条件、库位、费用和碳排变化",
+      "实现分仓计划的可中断、可调整（预算、线路）和可延误功能，并支持重新试算",
+      "实现同批运单默认同仓交付，按实际分配托数核算费用和排放",
+      "实现分仓计划的版本管理，支持按发布版本核对容量、预算、匹配条件和时限",
+      "实现分仓计划的逐项追溯，可追溯到出发地、线路和目的地",
+      "实现分仓计划的业务验收测试，覆盖温控、装卸、时限、费用及排放等场景"
+    ],
+    "criteria": [
+      "分仓计划可基于到港运单自动生成，并展示各批次温控条件、库位、费用和碳排数据",
+      "支持对分仓计划进行中断、调整预算或延误操作，并能重新试算，且可还原到历史版本",
+      "同批运单默认分配至同一仓库，且满足温度上限、月台条件、截单时间、可用库位与预算",
+      "费用和排放按实际分配托数计算，匹配条件和合并口径符合场景规则",
+      "分仓计划可按版本查看，并核对容量、预算、匹配条件和时限",
+      "每个分仓计划可追溯到出发地、线路和目的地，且所有验收条件可自动或手动验证"
+    ]
+  },
+  "objects": {
+    "type": "job",
+    "target": "J01_1"
+  },
+  "domain_plan": {
+    "objective": "在满足时限与温控的前提下，优先保障高优先级批次交付，同时控制总成本与碳排。",
+    "title": "高优先级优先的均衡调度方案",
+    "rationale": "我倾向于保障高优先级批次，愿意承担部分低优先级批次延后。方案P1覆盖更多高优先级需求，虽成本略高但履约更稳。",
+    "risk": "部分低优先级批次未安排，若需求紧急可能需临时调整，存在二次调度成本。",
+    "assignments": {
+      "C01": "H1",
+      "C03": "H1",
+      "C06": "H2",
+      "C07": "H1",
+      "C08": "H3",
+      "C10": "H4",
+      "C11": "H3",
+      "C12": "H2",
+      "C13": "H4",
+      "C14": "H3",
+      "C15": "H5",
+      "C16": "H3",
+      "C17": "H5",
+      "C18": "H2"
+    }
+  },
+  "metric_plan": {
+    "objective": "在满足硬性约束前提下，优先保障高优先级批次履约，同时控制总成本与碳排。",
+    "title": "高优先级履约与成本平衡方案",
+    "rationale": "我倾向于保障高优先级批次的完整交付，愿意承担部分低优先级批次延期或成本略增的风险。",
+    "risk": "低优先级批次可能因资源挤占而延误，需后续批次补位或调整计划。",
+    "assignments": {
+      "C01": "H1",
+      "C03": "H1",
+      "C06": "H2",
+      "C07": "H1",
+      "C08": "H3",
+      "C10": "H4",
+      "C11": "H3",
+      "C12": "H2",
+      "C13": "H4",
+      "C14": "H3",
+      "C15": "H5",
+      "C16": "H3",
+      "C17": "H5",
+      "C18": "H2"
+    }
+  },
+  "mediation": {
+    "preferred": "domain_plan",
+    "conflict": false,
+    "reason": "两方案在分配、指标上完全一致，无实质分歧，无需裁决。"
+  },
+  "design": {
+    "design": "冷链调度台以到港运单为起点，自动生成分仓计划，支持中断、调整预算/延误并重新试算，可还原历史版本。页面按任务流组织：顶部为关键指标卡（需求总量、可用容量、预算、已分配量），中部为分仓计划列表（含状态、温控、库位、费用、碳排），支持按状态/优先级/出发地/去向筛选，点击计划可下钻查看明细及版本历史。图表区提供2个专题分析：按优先级和按分配状态的分布。",
+    "interactions": [
+      "页面加载时展示分仓计划总览，顶部指标卡显示需求总量107托、可用容量88托、预算5400元、已分配量（从G3获取），并高亮短缺提示。",
+      "分仓计划列表默认按创建时间倒序，每行显示计划编号、状态（已分配/待分配）、优先级、温控条件、库位、费用、碳排，操作列提供“调整”“中断”“延误”“重算”“版本”按钮。",
+      "点击“调整”弹出抽屉，可修改预算或线路，点击“重新试算”后调用试算接口，展示新费用/排放/分配结果，并提供“保存为新版本”和“取消”按钮。",
+      "点击“中断”弹出确认框，中断后计划状态置为“已中断”，可点击“恢复”还原至最近版本。",
+      "点击“延误”弹出日期选择器，选择新截单时间，系统校验月台和库位可用性，并提示影响。",
+      "点击“版本”打开版本历史侧滑面板，展示版本号、时间、操作人、变更摘要，支持“还原”操作。",
+      "列表支持多选，批量操作：批量调整预算、批量延误、批量中断，批量操作后自动触发重新试算。",
+      "所有变更操作记录审计日志，支持按操作人、时间、类型筛选，确保可追溯。"
+    ],
+    "charts": [
+      {
+        "axis": "G1",
+        "measure": "M5",
+        "style": "bars",
+        "sort": "desc"
+      },
+      {
+        "axis": "G2",
+        "measure": "M5",
+        "style": "columns",
+        "sort": "desc"
+      }
+    ]
+  },
+  "review": {
+    "checks": [
+      "验证分仓计划生成逻辑是否严格基于到港运单数据，确保每个计划项均包含出发地、线路、目的地字段，且数据与原始运单记录一一对应，无缺失或错位。",
+      "测试中断、调整预算、延误操作后的重新试算功能，确认系统能正确计算新的费用、碳排及库位占用，并验证“保存为新版本”后，旧版本数据完整保留且可通过“还原”操作精确恢复至历史状态。",
+      "检查同批运单分配逻辑，确认默认情况下同一批次的运单被分配至同一仓库，并验证在温度上限、月台条件、截单时间、可用库位及预算约束下，分配结果是否满足所有硬性条件，无违规分配。",
+      "核对费用与碳排计算模型，确认计算基数为实际分配托数而非计划托数，验证匹配条件和合并口径是否符合场景规则，特别是针对多仓联调场景下的排放估值逻辑是否准确。",
+      "审查版本管理功能，确认每个分仓计划均生成唯一版本号，支持按版本查看容量、预算、匹配条件和时限快照，并验证版本间差异对比功能是否清晰展示变更内容。",
+      "执行逐项追溯测试，从分仓计划明细出发，反向追踪至出发地、线路和目的地，确保链路完整且数据一致，同时验证审计日志是否完整记录所有变更操作的操作人、时间及类型。",
+      "运行业务验收测试用例，覆盖温控异常、装卸冲突、时限延误、费用超支及排放超标等场景，确认系统能正确触发预警或阻断操作，并生成符合预期的处理建议。",
+      "验证浏览器交互性能，包括列表筛选、下钻查看、批量操作及图表渲染的响应时间，确保在24个对象规模下页面加载和交互流畅，无卡顿或数据加载失败现象。"
+    ],
+    "risks": [
+      "设计文档中“已分配量”数据来源标注为“从G3获取”，但未明确G3的具体定义及数据同步机制，可能导致指标卡数据与实际分配状态不一致，影响调度决策准确性。",
+      "中断操作后“恢复”功能仅提及还原至最近版本，未说明若最近版本已包含其他变更（如预算调整）时的冲突处理机制，可能导致数据覆盖或状态混乱。",
+      "碳排计算采用“演练估值”，缺乏真实排放因子或动态调整机制，在正式业务场景中可能导致碳排数据失真，无法满足合规或客户对碳足迹的精确追踪需求。",
+      "批量操作后自动触发重新试算，但未说明试算失败或超时时的回滚机制，可能导致部分计划更新成功而部分失败，造成数据不一致或系统状态异常。",
+      "版本还原功能未明确是否支持跨版本合并或选择性还原，若用户需还原特定字段（如仅还原预算）而非整个版本，当前设计可能无法满足灵活操作需求。",
+      "温控条件校验仅提及“满足温度上限”，未考虑温度下限或波动范围，可能导致在极端低温或高温环境下分配不当，影响货物质量。",
+      "审计日志虽支持筛选，但未说明日志保留期限及防篡改机制，可能存在日志被意外删除或修改的风险，影响追溯的法律效力和业务审计合规性。",
+      "图表区仅展示按优先级和分配状态的分布，缺乏对费用、碳排、库位利用率等关键指标的趋势分析或异常检测，可能遗漏潜在的资源瓶颈或成本超支风险。"
+    ]
+  },
+  "quality": {
+    "observed": {
+      "assignments": {
+        "C01": "H1",
+        "C03": "H1",
+        "C06": "H2",
+        "C07": "H1",
+        "C08": "H3",
+        "C10": "H4",
+        "C11": "H3",
+        "C12": "H2",
+        "C13": "H4",
+        "C14": "H3",
+        "C15": "H5",
+        "C16": "H3",
+        "C17": "H5",
+        "C18": "H2"
+      }
+    }
+  },
+  "files": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>海湾港冷链多仓联调</title>\n  <!-- APP_STYLES -->\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n</head>\n<body>\n  <header class=\"page-header\">\n    <h1 id=\"app-title\">海湾港冷链多仓联调</h1>\n    <p id=\"app-description\">从到港运单生成分仓计划，支持中断、调整预算/延误并重新试算，可还原历史版本。</p>\n  </header>\n  <main class=\"workspace\">\n    <section id=\"summary\">\n      <div class=\"kpi-card\"><h3>需求总量</h3><div class=\"value\">107 托</div></div>\n      <div class=\"kpi-card\"><h3>可用容量</h3><div class=\"value\">88 托</div></div>\n      <div class=\"kpi-card\"><h3>预算</h3><div class=\"value\">5400 元</div></div>\n      <div class=\"kpi-card\"><h3>已分配量</h3><div class=\"value\">--</div></div>\n      <div class=\"kpi-card shortage\"><h3>短缺提示</h3><div class=\"value\">-19 托</div></div>\n    </section>\n    <section id=\"filter-bar\">\n      <div class=\"filter-group\"><label>状态</label><select><option>全部</option><option>已分配</option><option>待分配</option><option>已中断</option></select></div>\n      <div class=\"filter-group\"><label>优先级</label><select><option>全部</option><option>P1</option><option>P2</option><option>P3</option></select></div>\n      <div class=\"filter-group\"><label>出发地</label><input type=\"text\" placeholder=\"输入港口/仓库\"></div>\n      <div class=\"filter-group\"><label>去向</label><input type=\"text\" placeholder=\"输入目的地\"></div>\n      <div class=\"filter-actions\">\n        <button class=\"btn btn-primary\">批量调整预算</button>\n        <button class=\"btn\">批量延误</button>\n        <button class=\"btn btn-danger\">批量中断</button>\n      </div>\n    </section>\n    <section id=\"result-list\">\n      <div class=\"table-container\">\n        <table>\n          <thead><tr><th>计划编号</th><th>状态</th><th>优先级</th><th>温控条件</th><th>库位</th><th>费用(元)</th><th>碳排(kg)</th><th>操作</th></tr></thead>\n          <tbody></tbody>\n        </table>\n      </div>\n    </section>\n    <section id=\"result-detail\">\n      <div class=\"chart-box\">按优先级分布图表区域</div>\n      <div class=\"chart-box\">按分配状态分布图表区域</div>\n    </section>\n  </main>\n  <!-- APP_SNAPSHOT -->\n  <!-- APP_SCRIPT -->\n  <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n</body>\n</html>\n",
+    "styles.css": ":root { --bg: #f4f6f8; --surface: #ffffff; --primary: #0056b3; --text: #1a1a1a; --text-secondary: #555; --border: #d0d5dd; --success: #0f9d58; --warning: #f4b400; --danger: #db4437; --radius: 6px; --shadow: 0 2px 4px rgba(0,0,0,0.05); --focus-ring: 2px solid var(--primary); }\n* { box-sizing: border-box; margin: 0; padding: 0; }\nbody { font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px; }\n.page-header { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }\n.page-header h1 { font-size: 24px; font-weight: 600; color: var(--text); }\n.page-header p { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }\n.workspace { display: flex; flex-direction: column; gap: 20px; }\n.workspace section { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }\n.workspace h2 { font-size: 16px; font-weight: 600; padding: 16px 16px 0; color: var(--text); }\n.workspace table { width: 100%; border-collapse: collapse; font-size: 14px; }\n.workspace th, .workspace td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }\n.workspace th { background: #f8f9fa; font-weight: 600; color: var(--text-secondary); font-size: 12px; text-transform: uppercase; }\n.workspace tr:hover { background: #f8f9fa; }\n.workspace .btn { padding: 8px 16px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }\n.workspace .btn:hover { background: #f0f2f5; }\n.workspace .btn:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }\n#summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 16px; }\n.kpi-card { background: var(--surface); padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }\n.kpi-card h3 { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }\n.kpi-card .value { font-size: 20px; font-weight: 700; color: var(--primary); }\n.kpi-card.shortage .value { color: var(--danger); }\n#filter-bar { padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }\n.filter-group { display: flex; flex-direction: column; gap: 4px; }\n.filter-group label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }\n.filter-group select, .filter-group input { padding: 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 14px; background: #fff; min-width: 140px; }\n.filter-actions { margin-left: auto; display: flex; gap: 8px; }\n.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }\n.btn-primary:hover { background: #004494; }\n.btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }\n.btn-danger:hover { background: #c23321; }\n.btn-sm { padding: 4px 8px; font-size: 12px; }\n#result-list { overflow: hidden; }\n.table-container { overflow-x: auto; }\n.status-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 500; }\n.status-assigned { background: #e6f4ea; color: #1e7e34; }\n.status-pending { background: #fff3cd; color: #856404; }\n.status-interrupted { background: #f8d7da; color: #721c24; }\n#result-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 16px; }\n.chart-box { background: #f8f9fa; border: 1px dashed var(--border); border-radius: var(--radius); min-height: 250px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 14px; }\n:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }\n@media (max-width: 1139px) { #summary { grid-template-columns: repeat(3, 1fr); } #result-detail { grid-template-columns: 1fr; } }\n",
+    "app.js": "(function () {\n  var raw = document.getElementById('scene-snapshot').textContent;\n  var snap;\n  try { snap = JSON.parse(raw); } catch (e) { return; }\n\n  var appTitle = document.getElementById('app-title');\n  if (appTitle && !appTitle.textContent.trim()) appTitle.textContent = '原始记录';\n  var appDesc = document.getElementById('app-description');\n  if (appDesc && !appDesc.textContent.trim()) appDesc.textContent = '查询主类型全部记录';\n\n  var objectType = snap.record_view ? snap.record_view.object_type : '';\n  var totalCount = snap.record_view ? snap.record_view.count : 0;\n  var objects = (snap.objects || []).filter(function (o) { return o.type === objectType; });\n\n  var filterBar = document.getElementById('filter-bar');\n  var summary = document.getElementById('summary');\n  var resultList = document.getElementById('result-list');\n  var resultDetail = document.getElementById('result-detail');\n  var workspace = document.querySelector('.workspace');\n\n  var select = document.createElement('select');\n  select.setAttribute('data-test', 'primary-filter');\n  var optAll = document.createElement('option');\n  optAll.value = 'all';\n  optAll.textContent = '全部';\n  select.appendChild(optAll);\n  objects.forEach(function (o) {\n    var opt = document.createElement('option');\n    opt.value = o.id;\n    opt.textContent = o.name || o.id;\n    select.appendChild(opt);\n  });\n  filterBar.appendChild(select);\n\n  var currentFilter = 'all';\n\n  function getFiltered() {\n    if (currentFilter === 'all') return objects;\n    return objects.filter(function (o) { return o.id === currentFilter; });\n  }\n\n  function render() {\n    var filtered = getFiltered();\n    summary.textContent = '共 ' + filtered.length + ' 条记录（总计 ' + totalCount + ' 条）';\n\n    while (resultList.firstChild) resultList.removeChild(resultList.firstChild);\n\n    filtered.forEach(function (o) {\n      var btn = document.createElement('button');\n      btn.setAttribute('data-test', 'result');\n      btn.setAttribute('data-id', o.id);\n      btn.textContent = o.name || o.id;\n      btn.addEventListener('click', function () { showDetail(o); });\n      resultList.appendChild(btn);\n    });\n  }\n\n  function showDetail(obj) {\n    while (resultDetail.firstChild) resultDetail.removeChild(resultDetail.firstChild);\n\n    var h = document.createElement('h3');\n    h.textContent = obj.name || obj.id;\n    resultDetail.appendChild(h);\n\n    var props = obj.properties || {};\n    var keys = Object.keys(props);\n    if (keys.length > 0) {\n      var table = document.createElement('table');\n      keys.forEach(function (k) {\n        var tr = document.createElement('tr');\n        var th = document.createElement('th');\n        th.textContent = k;\n        var td = document.createElement('td');\n        td.textContent = String(props[k]);\n        tr.appendChild(th);\n        tr.appendChild(td);\n        table.appendChild(tr);\n      });\n      resultDetail.appendChild(table);\n    }\n\n    var links = (snap.links || []).filter(function (l) { return l.source === obj.id || l.target === obj.id; });\n    if (links.length > 0) {\n      var h2 = document.createElement('h4');\n      h2.textContent = '关联';\n      resultDetail.appendChild(h2);\n      var ul = document.createElement('ul');\n      links.forEach(function (l) {\n        var li = document.createElement('li');\n        var otherId = l.source === obj.id ? l.target : l.source;\n        var otherObj = (snap.objects || []).find(function (o) { return o.id === otherId; });\n        var otherName = otherObj ? (otherObj.name || otherObj.id) : otherId;\n        var a = document.createElement('a');\n        a.href = '#';\n        a.textContent = (l.source === obj.id ? '→ ' : '← ') + l.type + ' ' + otherName;\n        li.appendChild(a);\n        ul.appendChild(li);\n      });\n      resultDetail.appendChild(ul);\n    }\n  }\n\n  select.addEventListener('change', function () {\n    currentFilter = select.value;\n    render();\n  });\n\n  if (workspace && snap.verified_delivery && snap.verified_delivery.candidate && snap.verified_delivery.candidate.assignments) {\n    var section = document.createElement('section');\n    section.setAttribute('data-test', 'plan');\n    var title = document.createElement('h3');\n    title.textContent = snap.verified_delivery.candidate.title || '分配方案';\n    section.appendChild(title);\n\n    var assignments = snap.verified_delivery.candidate.assignments;\n    var assignKeys = Object.keys(assignments);\n    assignKeys.forEach(function (srcId) {\n      var destId = assignments[srcId];\n      var srcObj = (snap.objects || []).find(function (o) { return o.id === srcId; });\n      var destObj = (snap.objects || []).find(function (o) { return o.id === destId; });\n      var srcName = srcObj ? (srcObj.name || srcId) : srcId;\n      var destName = destObj ? (destObj.name || destId) : destId;\n      var btn = document.createElement('button');\n      btn.type = 'button';\n      btn.setAttribute('data-test', 'assignment');\n      btn.setAttribute('data-item', srcId);\n      btn.setAttribute('data-destination', destId);\n      btn.textContent = srcName + ' → ' + destName;\n      section.appendChild(btn);\n    });\n    workspace.appendChild(section);\n  }\n\n  render();\n})();\n"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "run_id": "run-30d7d9ff434c",
+  "scene_id": "bay-coldchain",
+  "scene_kind": "resource-dispatch",
+  "scene_revision": "2fb5292aa0773b80e32445e3f787d39339bfe88dfbe12779df803fc31a9f9aa0",
+  "data_snapshot": "dataset-19ddb384c56878f77908a6a2",
+  "status": "completed",
+  "demo_url": "/api/agent/runs/run-30d7d9ff434c/demo",
+  "source_revision": "sha256:a440f593df1538bc8e9c1912943168a1d28417cf53ac88cfdb9c7b179c258809",
+  "files": {
+    "index.html": "d1e2852b11c0c41385155c2b911425a0f4ebdb1123ba93271c014f4a362e3e28",
+    "source.zip": "ea40e542610cc86b482788494b3aaa70d9847b2e2450fee6140d8072f0c04594",
+    "replay.json": "1ce3d8c4e656b2c2b5bf7d127458725dbcc879ebbb78d1c9254d7fd7c229e381",
+    "test-report.json": "803e326b68a34c86734469528c657c7862a3a683d27a13d52bffa906c66af506"
+  },
+  "runtime_sha256": "246a0a61275506ff9aa2ce7f3b071b44f22e7d3bea7d8a851ae69695e6a98d04"
+}

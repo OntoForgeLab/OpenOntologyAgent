@@ -1,0 +1,37 @@
+# Build from the repository root.
+# Private workbenches, local config and development evidence are excluded.
+**
+!agents/app/**
+!agents/requirements.txt
+!templates/static/**
+!ontology/*.py
+!ontology/functions/**
+!ontology/sqlite.sql
+!ontology/semantic-runtime/**
+!scripts/build_static.py
+!scripts/test_static.py
+!scripts/delivery_identity.py
+!web/**
+!deploy/start-workbench.sh
+!deploy/dual-host/start-coordinator.sh
+!deploy/dual-host/start-worker.sh
+!deploy/dual-host/verify-dual-host.py
+!data/domain-models/*.json
+!data/scene-packages/*.json
+!application-questions.json
+!examples/*/*/index.html
+!examples/*/*/source.zip
+!examples/*/*/test-report.json
+!examples/*/*/run-manifest.json
+!examples/*/*/replay.json
+**/.*
+**/node_modules
+**/dist
+**/coverage
+**/__pycache__
+**/*.tsbuildinfo
+**/*.db*
+**/*.pyc
+**/*.pem
+**/*.key
+**/*.env

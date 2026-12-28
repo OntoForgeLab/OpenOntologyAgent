@@ -1,0 +1,141 @@
+{
+  "requirements": {
+    "request": "从顺丁橡胶价格上涨事件出发，按下游产品查看候选企业和每条影响路径。",
+    "routing": {
+      "source_first": false,
+      "review": true,
+      "reason": "任务涉及多步查询（产品→企业）、去重和路径展示，存在复杂交互；验收条件明确但需测试验证，故review为true。"
+    },
+    "tasks": [
+      "根据顺丁橡胶价格上涨事件，确定顺丁橡胶的直接下游产品（一跳），并查询经营这些下游产品的企业，按企业编码去重后输出候选企业名单。",
+      "为每家候选企业生成从顺丁橡胶到该企业产品的完整影响路径，路径需包含事件、产品、企业等节点及关系。",
+      "开发业务应用，支持按下游产品筛选候选企业，并可视化展示企业与产品之间的关联路径。",
+      "整理公开来源证据，记录每条影响路径的数据来源，确保可追溯。",
+      "执行业务验收测试，验证候选企业数量为38家且路径展示功能正常。"
+    ],
+    "criteria": [
+      "候选企业名单去重后恰好38家，且每家企业至少关联一个顺丁橡胶的一跳下游产品。",
+      "系统支持按产品名称查询，展示该产品对应的候选企业列表。",
+      "每条影响路径包含企业、产品、产品、事件等节点，路径完整且可追溯。",
+      "所有数据均来自OpenSPG脱敏教学样例，且公开来源证据完整记录。",
+      "业务验收测试通过，包括功能测试、性能测试和用户验收测试。"
+    ]
+  },
+  "objects": {
+    "type": "product",
+    "target": "product-10"
+  },
+  "domain_plan": {
+    "objective": "梳理顺丁橡胶价格变动的一跳下游影响路径，并核查38家去重候选企业名单。",
+    "title": "顺丁橡胶下游影响路径与候选企业核查方案",
+    "rationale": "基于顺丁橡胶的一跳下游产品（如轮胎、胶管等）追溯经营企业，按编码去重得到38家候选企业。全库103家企业仅作为背景参考，不纳入候选。",
+    "risk": "部分下游产品无主档，相关引用保留在原资料中，可能导致影响路径展示不完整。"
+  },
+  "metric_plan": {
+    "objective": "基于顺丁橡胶价格事件，梳理一跳下游产品并去重展示38家候选企业及其关联路径。",
+    "title": "顺丁橡胶下游影响路径与候选企业核查方案",
+    "rationale": "以顺丁橡胶为起点，沿一跳下游产品（如product-10至17）查找经营企业，按编码去重后得到38家候选企业。保留无主档引用在原资料中，确保路径可追溯。",
+    "risk": "部分下游产品可能存在未识别的间接关联，且无主档企业数据完整性待进一步验证。"
+  },
+  "mediation": {
+    "preferred": "metric_plan",
+    "conflict": false,
+    "reason": "两份方案在范围、路径和使用价值上高度一致，metric_plan 在路径展示上更具体，建议采用其作为执行基准。"
+  },
+  "design": {
+    "design": "顺丁橡胶涨价影响分析应用，围绕顺丁橡胶价格上涨事件，构建从事件、产品到企业的完整影响路径。应用提供按下游产品筛选候选企业、查看企业与产品关联路径、以及查看公开来源证据的功能。",
+    "interactions": [
+      "页面加载时，展示顺丁橡胶价格上涨事件概览，包括事件名称、影响产品总数（6个）和候选企业总数（38家）。",
+      "提供下游产品筛选器，选项包括：全钢子午线轮胎、半钢子午线轮胎、工程轮胎、斜交轮胎、特种轮胎、轮胎。选择后，下方企业列表联动更新。",
+      "企业列表展示当前筛选条件下（或全部）的候选企业，按企业编码去重，展示企业名称、关联产品、影响路径。",
+      "点击列表中的企业，弹出详情面板，展示从顺丁橡胶到该企业产品的完整影响路径图，路径包含事件、产品、企业等节点。",
+      "在路径详情中，提供“查看来源”按钮，展示该路径对应的公开来源证据，包括来源文件名称和记录ID。",
+      "提供“业务验收测试”按钮，点击后执行测试用例，验证候选企业数量是否为38家，并展示测试结果。"
+    ],
+    "charts": [
+      {
+        "axis": "G1",
+        "measure": "count",
+        "style": "bars",
+        "sort": "desc"
+      },
+      {
+        "axis": "G2",
+        "measure": "count",
+        "style": "columns",
+        "sort": "desc"
+      }
+    ]
+  },
+  "review": {
+    "checks": [
+      "核对去重逻辑：验证系统是否严格基于企业编码（而非名称）进行去重，确保最终候选企业列表数量精确为38家，且无重复项。",
+      "验证路径完整性：检查每条影响路径是否包含‘事件-产品-企业’的完整节点链，确认顺丁橡胶到下游产品的一跳关系正确，且下游产品到企业的关联关系存在。",
+      "测试筛选功能：在浏览器中操作下游产品筛选器，分别选择6个具体产品（如全钢子午线轮胎等），验证企业列表是否仅显示关联该产品的企业，且总数与后端数据一致。",
+      "检查来源追溯：点击路径详情中的‘查看来源’按钮，确认展示的来源文件（如Company.csv, Product.csv）和记录ID与OpenSPG脱敏样例数据完全匹配，无缺失或错误引用。",
+      "执行验收测试：运行内置的业务验收测试模块，验证其能否自动检测候选企业数量是否为38，并正确报告路径展示功能的通过状态。",
+      "验证离线构建：检查前端资源（JS/CSS）是否完整打包，确保在无网络环境下，页面加载、筛选交互和路径可视化功能均能正常响应，无外部依赖报错。",
+      "数据一致性核对：比对OpenSPG原始样例数据中顺丁橡胶的一跳下游产品列表，确认应用展示的6个产品（product-10至17等）与源数据一致，无遗漏或多余。",
+      "边界情况测试：尝试筛选无关联企业的产品（若存在）或清空筛选条件，验证系统是否优雅处理空状态，不出现崩溃或错误提示。"
+    ],
+    "risks": [
+      "去重逻辑错误：若去重基于企业名称而非编码，可能导致同名不同码或同码不同名的企业被错误合并或保留，导致总数偏离38家。",
+      "路径断裂风险：若下游产品到企业的‘operates’关系在数据中缺失或方向错误，路径可视化将中断，无法展示完整影响链，导致验收失败。",
+      "筛选联动失效：前端筛选器与后端数据查询逻辑不一致，可能导致选择特定产品后，企业列表未更新或显示错误数据，影响用户体验。",
+      "来源证据缺失：若部分路径未关联到具体的CSV记录ID，‘查看来源’功能将显示空白或错误，违反‘公开来源证据完整记录’的验收标准。",
+      "离线构建依赖：若前端使用了未打包的外部CDN资源（如图库或字体），在离线环境下页面将无法正常渲染，导致交互功能不可用。",
+      "数据版本不一致：若OpenSPG样例数据在开发过程中被更新，而应用未同步最新数据，可能导致候选企业数量或路径内容与验收标准（38家）不符。",
+      "性能瓶颈：若候选企业或路径数据量较大，前端渲染路径图时可能出现卡顿或内存溢出，影响用户验收测试中的性能指标。",
+      "无主档引用处理：设计中提到‘无主档的引用保留在原资料中’，若未明确处理逻辑，可能导致部分企业或产品在界面上显示为空白或错误ID，影响数据完整性。"
+    ]
+  },
+  "quality": {
+    "observed": {
+      "candidate_ids": [
+        "company-102",
+        "company-103",
+        "company-13",
+        "company-14",
+        "company-16",
+        "company-18",
+        "company-22",
+        "company-24",
+        "company-25",
+        "company-27",
+        "company-3",
+        "company-31",
+        "company-34",
+        "company-35",
+        "company-36",
+        "company-4",
+        "company-41",
+        "company-42",
+        "company-43",
+        "company-46",
+        "company-5",
+        "company-53",
+        "company-54",
+        "company-59",
+        "company-61",
+        "company-62",
+        "company-66",
+        "company-69",
+        "company-7",
+        "company-72",
+        "company-76",
+        "company-79",
+        "company-80",
+        "company-86",
+        "company-88",
+        "company-90",
+        "company-96",
+        "company-97"
+      ]
+    }
+  },
+  "files": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>顺丁橡胶涨价影响分析</title>\n<!-- APP_STYLES -->\n</head>\n<body>\n<header class=\"page-header\">\n  <h1 id=\"app-title\">顺丁橡胶涨价影响分析</h1>\n  <p id=\"app-description\">围绕顺丁橡胶价格上涨事件，构建从事件、产品到企业的完整影响路径。应用提供按下游产品筛选候选企业、查看企业与产品关联路径、以及查看公开来源证据的功能。</p>\n</header>\n<main class=\"workspace\">\n  <section id=\"summary\">\n    <div class=\"metric-card\">\n      <span class=\"metric-label\">影响产品总数</span>\n      <span class=\"metric-value\">6</span>\n      <span class=\"metric-unit\">个</span>\n    </div>\n    <div class=\"metric-card\">\n      <span class=\"metric-label\">候选企业总数</span>\n      <span class=\"metric-value\">38</span>\n      <span class=\"metric-unit\">家</span>\n    </div>\n  </section>\n  <div id=\"filter-bar\">\n    <label for=\"product-filter\">下游产品筛选：</label>\n    <select id=\"product-filter\">\n      <option value=\"all\">全部产品</option>\n      <option value=\"p1\">全钢子午线轮胎</option>\n      <option value=\"p2\">半钢子午线轮胎</option>\n      <option value=\"p3\">工程轮胎</option>\n      <option value=\"p4\">斜交轮胎</option>\n      <option value=\"p5\">特种轮胎</option>\n      <option value=\"p6\">轮胎</option>\n    </select>\n    <button id=\"btn-test\">业务验收测试</button>\n  </div>\n  <div class=\"charts-area\">\n    <div class=\"chart-box\" id=\"chart-bars\">\n      <h3>下游产品影响企业数</h3>\n      <div class=\"chart-placeholder bars\"></div>\n    </div>\n    <div class=\"chart-box\" id=\"chart-columns\">\n      <h3>企业关联路径分布</h3>\n      <div class=\"chart-placeholder columns\"></div>\n    </div>\n  </div>\n  <section id=\"result-list\">\n    <h2>候选企业列表</h2>\n    <table>\n      <thead>\n        <tr><th>企业编码</th><th>企业名称</th><th>关联产品</th><th>影响路径</th><th>操作</th></tr>\n      </thead>\n      <tbody></tbody>\n    </table>\n  </section>\n  <section id=\"result-detail\" class=\"detail-panel hidden\">\n    <h2>影响路径详情</h2>\n    <div class=\"path-visual\">\n      <div class=\"node event\">事件：顺丁橡胶价格上涨</div>\n      <div class=\"arrow\">↓</div>\n      <div class=\"node product\">产品：[关联产品]</div>\n      <div class=\"arrow\">↓</div>\n      <div class=\"node enterprise\">企业：[企业名称]</div>\n    </div>\n    <div class=\"source-evidence\">\n      <h3>公开来源证据</h3>\n      <ul>\n        <li>来源文件：Company.csv (source-Company)</li>\n        <li>来源文件：Product.csv (source-P4)</li>\n      </ul>\n    </div>\n    <button id=\"btn-close-detail\">关闭详情</button>\n  </section>\n</main>\n<!-- APP_SNAPSHOT -->\n<!-- APP_SCRIPT -->\n</body>\n</html>\n",
+    "styles.css": ":root { --bg: #f8f9fa; --surface: #ffffff; --text: #1a1a1a; --text-muted: #6c757d; --primary: #0d6efd; --primary-hover: #0b5ed7; --border: #dee2e6; --radius: 8px; --shadow: 0 2px 8px rgba(0,0,0,0.08); --font-sans: system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; }\n*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\nbody { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.5; padding: 2rem; }\n.page-header { max-width: 1140px; margin: 0 auto 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border); }\n#app-title { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }\n#app-description { font-size: 1rem; color: var(--text-muted); max-width: 800px; }\n.workspace { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }\n#summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }\n.metric-card { background: var(--surface); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; }\n.metric-label { font-size: 0.875rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }\n.metric-value { font-size: 2.5rem; font-weight: 700; color: var(--primary); line-height: 1.2; }\n.metric-unit { font-size: 1rem; color: var(--text-muted); }\n#filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; background: var(--surface); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border); }\n#filter-bar label { font-weight: 600; }\n#filter-bar select, #filter-bar button { padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 4px; font-size: 0.95rem; cursor: pointer; }\n#filter-bar select { background: var(--surface); }\n#filter-bar button { background: var(--primary); color: #fff; border: none; font-weight: 600; }\n#filter-bar button:hover { background: var(--primary-hover); }\n#filter-bar button:focus-visible, #filter-bar select:focus-visible { outline: 3px solid #86b7fe; outline-offset: 2px; }\n.charts-area { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }\n.chart-box { background: var(--surface); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }\n.chart-box h3 { font-size: 1rem; margin-bottom: 1rem; color: var(--text-muted); }\n.chart-placeholder { height: 150px; background: #e9ecef; border-radius: 4px; position: relative; overflow: hidden; }\n.chart-placeholder.bars::after { content: ''; position: absolute; bottom: 0; left: 10%; width: 15%; height: 60%; background: var(--primary); opacity: 0.8; }\n.chart-placeholder.columns::after { content: ''; position: absolute; bottom: 0; left: 30%; width: 40%; height: 80%; background: var(--primary); opacity: 0.8; }\n#result-list { background: var(--surface); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }\n#result-list h2 { margin-bottom: 1rem; font-size: 1.25rem; }\ntable { width: 100%; border-collapse: collapse; }\nth, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }\nth { background: #f8f9fa; font-weight: 600; font-size: 0.9rem; }\ntd { font-size: 0.95rem; }\ntr:hover td { background: #f1f3f5; }\n#result-detail { background: var(--surface); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); margin-top: 1rem; }\n#result-detail.hidden { display: none; }\n.path-visual { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 1.5rem 0; padding: 1rem; background: #f8f9fa; border-radius: var(--radius); }\n.node { padding: 0.75rem 1.5rem; background: var(--surface); border: 2px solid var(--primary); border-radius: 20px; font-weight: 600; text-align: center; min-width: 150px; }\n.arrow { color: var(--text-muted); font-size: 1.2rem; }\n.source-evidence { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }\n.source-evidence h3 { font-size: 1rem; margin-bottom: 0.5rem; }\n.source-evidence ul { padding-left: 1.5rem; }\n.source-evidence li { margin-bottom: 0.25rem; font-size: 0.9rem; color: var(--text-muted); }\n#btn-close-detail { margin-top: 1rem; padding: 0.5rem 1rem; background: #6c757d; color: #fff; border: none; border-radius: 4px; cursor: pointer; }\n#btn-close-detail:hover { background: #5a6268; }\n#btn-close-detail:focus-visible { outline: 3px solid #86b7fe; outline-offset: 2px; }\n@media (max-width: 768px) { body { padding: 1rem; } #summary { grid-template-columns: 1fr; } .charts-area { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; } }\n",
+    "app.js": "(function () {\n  var raw = document.getElementById('scene-snapshot');\n  if (!raw) return;\n  var snapshot;\n  try { snapshot = JSON.parse(raw.textContent); } catch (e) { return; }\n  if (!snapshot || !snapshot.record_view) return;\n\n  var objectType = snapshot.record_view.object_type;\n  var totalCount = snapshot.record_view.count;\n  var objects = snapshot.objects || [];\n  var links = snapshot.links || [];\n  var metricResults = snapshot.metric_results || {};\n\n  var titleEl = document.getElementById('app-title');\n  var descEl = document.getElementById('app-description');\n  if (titleEl && !titleEl.textContent.trim()) titleEl.textContent = '原始记录';\n  if (descEl && !descEl.textContent.trim()) descEl.textContent = '查询主类型全部记录';\n\n  var filterBar = document.getElementById('filter-bar');\n  var summaryEl = document.getElementById('summary');\n  var resultList = document.getElementById('result-list');\n  var resultDetail = document.getElementById('result-detail');\n  var workspace = document.querySelector('.workspace');\n\n  var primaryFilter = document.createElement('select');\n  primaryFilter.setAttribute('data-test', 'primary-filter');\n  var allOpt = document.createElement('option');\n  allOpt.value = 'all';\n  allOpt.textContent = '全部';\n  primaryFilter.appendChild(allOpt);\n\n  var mainObjects = objects.filter(function (o) { return o.type === objectType; });\n  mainObjects.forEach(function (o) {\n    var opt = document.createElement('option');\n    opt.value = o.id;\n    opt.textContent = o.name || o.id;\n    primaryFilter.appendChild(opt);\n  });\n\n  var typeFilter = document.createElement('select');\n  typeFilter.setAttribute('data-test', 'type-filter');\n  var typeAllOpt = document.createElement('option');\n  typeAllOpt.value = 'all';\n  typeAllOpt.textContent = '全部类型';\n  typeFilter.appendChild(typeAllOpt);\n  var typeSet = {};\n  objects.forEach(function (o) { if (o.type) typeSet[o.type] = true; });\n  Object.keys(typeSet).sort().forEach(function (t) {\n    var opt = document.createElement('option');\n    opt.value = t;\n    opt.textContent = t;\n    typeFilter.appendChild(opt);\n  });\n\n  filterBar.appendChild(primaryFilter);\n  filterBar.appendChild(typeFilter);\n\n  function getFiltered() {\n    var pv = primaryFilter.value;\n    var tv = typeFilter.value;\n    return mainObjects.filter(function (o) {\n      if (pv !== 'all' && o.id !== pv) return false;\n      if (tv !== 'all' && o.type !== tv) return false;\n      return true;\n    });\n  }\n\n  function renderSummary(list) {\n    summaryEl.textContent = '当前显示 ' + list.length + ' / ' + mainObjects.length + ' 条记录（主类型: ' + objectType + '，全量: ' + totalCount + '）';\n  }\n\n  function renderList(list) {\n    while (resultList.firstChild) resultList.removeChild(resultList.firstChild);\n    list.forEach(function (o) {\n      var btn = document.createElement('button');\n      btn.setAttribute('data-test', 'result');\n      btn.setAttribute('data-id', o.id);\n      btn.textContent = (o.name || o.id) + ' (' + o.id + ')';\n      btn.addEventListener('click', function () { showDetail(o); });\n      resultList.appendChild(btn);\n    });\n  }\n\n  function showDetail(obj) {\n    while (resultDetail.firstChild) resultDetail.removeChild(resultDetail.firstChild);\n    var h = document.createElement('h3');\n    h.textContent = obj.name || obj.id;\n    resultDetail.appendChild(h);\n\n    var fields = document.createElement('dl');\n    var props = obj.properties || {};\n    var entries = [];\n    entries.push(['ID', obj.id]);\n    entries.push(['类型', obj.type]);\n    entries.push(['名称', obj.name || '']);\n    entries.push(['场景', obj.scene_id || '']);\n    for (var k in props) {\n      if (props.hasOwnProperty(k)) entries.push([k, String(props[k])]);\n    }\n    entries.forEach(function (pair) {\n      var dt = document.createElement('dt');\n      dt.textContent = pair[0];\n      var dd = document.createElement('dd');\n      dd.textContent = pair[1];\n      fields.appendChild(dt);\n      fields.appendChild(dd);\n    });\n    resultDetail.appendChild(fields);\n\n    var related = links.filter(function (l) { return l.source === obj.id || l.target === obj.id; });\n    if (related.length) {\n      var relH = document.createElement('h4');\n      relH.textContent = '关联记录 (' + related.length + ')';\n      resultDetail.appendChild(relH);\n      var relList = document.createElement('ul');\n      related.forEach(function (l) {\n        var li = document.createElement('li');\n        var otherId = l.source === obj.id ? l.target : l.source;\n        var otherObj = objects.find(function (o) { return o.id === otherId; });\n        var otherName = otherObj ? (otherObj.name || otherObj.id) : otherId;\n        var dir = l.source === obj.id ? '→' : '←';\n        li.textContent = l.type + ' ' + dir + ' ' + otherName + ' (' + otherId + ')';\n        relList.appendChild(li);\n      });\n      resultDetail.appendChild(relList);\n    }\n\n    var srcH = document.createElement('h4');\n    srcH.textContent = '来源';\n    resultDetail.appendChild(srcH);\n    var srcList = document.createElement('ul');\n    var sources = (snapshot.verified_context && snapshot.verified_context.sources) || [];\n    sources.forEach(function (s) {\n      var li = document.createElement('li');\n      var a = document.createElement('a');\n      a.href = '#' + s.id;\n      a.textContent = s.name + ' (' + s.id + ')';\n      li.appendChild(a);\n      srcList.appendChild(li);\n    });\n    resultDetail.appendChild(srcList);\n  }\n\n  function render() {\n    var list = getFiltered();\n    renderSummary(list);\n    renderList(list);\n  }\n\n  primaryFilter.addEventListener('change', render);\n  typeFilter.addEventListener('change', render);\n  render();\n\n  if (workspace && snapshot.verified_delivery && snapshot.verified_delivery.candidate && snapshot.verified_delivery.candidate.assignments) {\n    var plan = document.createElement('section');\n    plan.setAttribute('data-test', 'plan');\n    var planTitle = document.createElement('h3');\n    planTitle.textContent = snapshot.verified_delivery.candidate.title || '分配方案';\n    plan.appendChild(planTitle);\n\n    var assignments = snapshot.verified_delivery.candidate.assignments;\n    var objMap = {};\n    objects.forEach(function (o) { objMap[o.id] = o; });\n\n    for (var srcId in assignments) {\n      if (!assignments.hasOwnProperty(srcId)) continue;\n      var destId = assignments[srcId];\n      var srcObj = objMap[srcId];\n      var destObj = objMap[destId];\n      var btn = document.createElement('button');\n      btn.type = 'button';\n      btn.setAttribute('data-test', 'assignment');\n      btn.setAttribute('data-item', srcId);\n      btn.setAttribute('data-destination', destId);\n      btn.textContent = (srcObj ? srcObj.name : srcId) + ' → ' + (destObj ? destObj.name : destId);\n      plan.appendChild(btn);\n    }\n    workspace.appendChild(plan);\n  }\n})();\n"
+  }
+}

@@ -1,0 +1,46 @@
+name: open-ontology-agent
+
+services:
+  coordinator:
+    image: ${DUAL_HOST_IMAGE:?Set DUAL_HOST_IMAGE to the verified workbench image}
+    command: ["/usr/local/bin/start-coordinator"]
+    env_file: ./coordinator.env
+    environment:
+      AGENT_INTERNAL_URL: http://worker:18082
+      A2A_BASE_URL: http://coordinator:18082
+      RUNS_DIR: /opt/workbench/data/coordinator
+      WORKBENCH_DB: /opt/workbench/data/coordinator/workbench.db
+    ports:
+      - "${WEB_PORT:-7100}:7100"
+    volumes:
+      - coordinator-data:/opt/workbench/data/coordinator
+      - coordinator-evidence:/opt/workbench/examples
+    healthcheck:
+      test: ["CMD", "/opt/workbench/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18082/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  worker:
+    image: ${DUAL_HOST_IMAGE:?Set DUAL_HOST_IMAGE to the verified workbench image}
+    command: ["/usr/local/bin/start-worker"]
+    env_file: ./worker.env
+    environment:
+      WORKER_COORDINATOR_URL: http://coordinator:18082
+      ONTOLOGY_BASE: http://coordinator:18081
+      A2A_BASE_URL: http://worker:18082
+      RUNS_DIR: /opt/workbench/data/worker
+      WORKBENCH_DB: /opt/workbench/data/worker/workbench.db
+      WORKER_ID: ${WORKER_ID:-worker-b}
+    expose:
+      - "18082"
+    volumes:
+      - worker-data:/opt/workbench/data/worker
+    depends_on:
+      coordinator:
+        condition: service_healthy
+
+volumes:
+  coordinator-data:
+  coordinator-evidence:
+  worker-data:

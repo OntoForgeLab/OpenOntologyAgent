@@ -1,0 +1,81 @@
+.model-detail-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.model-detail-title small { color: var(--muted); font-size: 12px; }
+.domain-template-detail .arco-tabs-content { min-width: 0; }
+.domain-template-detail .arco-tabs-header-title:first-child { margin-inline-start: 0; }
+
+.domain-graph-panel {
+  overflow: hidden; border: 1px solid var(--color-border-2); border-radius: 12px; background: var(--surface);
+}
+.domain-graph-toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  border-bottom: 1px solid var(--line); padding: 12px 15px;
+}
+.domain-graph-toolbar .arco-select { width: min(220px, 100%); }
+.domain-graph-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.domain-graph-toolbar .graph-scope { flex-wrap: wrap; }
+.domain-graph-layout {
+  --domain-canvas-height: clamp(380px, 48vh, 600px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(226px, 25%);
+}
+.domain-canvas { min-width: 0; }
+.domain-canvas .ontology-dag { height: var(--domain-canvas-height); border: 0; border-radius: 0; }
+.domain-canvas .graph-scroll:focus-visible { outline-offset: -3px; }
+.domain-canvas .graph-layout { margin-inline: auto; }
+.domain-canvas .graph-node { border-color: #d0dbee; box-shadow: 0 2px 5px rgb(56 79 121 / 7%); }
+.domain-canvas .graph-node b { font-size: 14px; }
+.domain-canvas .graph-edge { font-size: 12px; }
+.domain-canvas .graph-node.selected, .domain-canvas .graph-node:hover, .domain-canvas .graph-edge.selected {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+.domain-canvas .graph-layout polyline.selected { stroke: var(--accent); stroke-width: 2; }
+.domain-canvas .graph-layout polyline:not(.selected) { stroke: #8c9cbb; }
+.domain-canvas .graph-layout marker path { fill: #8c9cbb; }
+.domain-selection {
+  padding: 17px 16px; border-inline-start: 1px solid var(--line);
+  max-height: var(--domain-canvas-height); overflow: auto; overflow-wrap: anywhere;
+}
+.domain-selection-type { margin: 0 0 5px; color: var(--muted); font-size: 12px; }
+.domain-selection h3 { margin: 0 0 4px; font-size: 18px; }
+.domain-selection h4 { margin: 15px 0 3px; font-size: 13px; }
+.domain-selection > code { color: var(--muted); font-size: 12px; }
+.domain-selection .fields > div { grid-template-columns: minmax(60px, 5em) minmax(0, 1fr); }
+.domain-selection-links { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 13px; }
+.domain-nearby { margin: 0; padding: 0; list-style: none; }
+.domain-nearby button {
+  display: flex; width: 100%; justify-content: space-between; gap: 7px;
+  border-bottom: 1px solid var(--line); padding: 7px 0; font-size: 12px;
+}
+.domain-nearby small { color: var(--muted); font-size: inherit; text-align: end; }
+
+.domain-reference { margin: 0; }
+.domain-type-group + .domain-type-group { margin-top: 23px; }
+.domain-type-group h3 { margin: 0 0 7px; font-size: 15px; }
+.domain-type { border-bottom: 1px solid var(--line); }
+.domain-type summary { cursor: pointer; padding: 10px 2px; }
+.domain-type summary small { float: right; color: var(--muted); font-size: 12px; }
+.domain-type-description, .domain-rule-text { margin: 8px 0; color: var(--color-text-2); line-height: 1.7; font-size: 13px; }
+.domain-rule-text { margin: 0; white-space: pre-wrap; font-size: 14px; }
+.domain-fields { padding: 0; margin: 8px 0 12px; list-style: none; }
+.domain-fields li {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 9px;
+  padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.domain-fields code { color: var(--muted); font-size: 11px; }
+.domain-detail-list { padding: 0; margin: 0; list-style: none; }
+.domain-detail-list > li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.domain-detail-list > li:last-child { border-bottom: 0; }
+.domain-endpoints { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--color-text-2); margin-top: 5px; }
+.domain-endpoints small { margin-inline-start: 6px; color: var(--muted); }
+.domain-measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 286px), 1fr)); gap: 12px; }
+.domain-measures > li, .domain-measures > li:last-child { padding: 13px; border: 1px solid var(--line); border-radius: 8px; }
+.domain-measures .fields { margin: 5px 0 0; font-size: 13px; }
+.domain-measures .fields > div { grid-template-columns: minmax(62px, 6em) minmax(0, 1fr); }
+
+@media (max-width: 940px) {
+  .domain-graph-layout { grid-template-columns: minmax(0, 1fr); }
+  .domain-selection { max-height: none; border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .domain-canvas .graph-scroll { height: 335px; }
+  .domain-template-detail .arco-tabs-header-title { margin-inline: 8px; font-size: 13px; }
+}

@@ -1,0 +1,31 @@
+button.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 8px;
+  color: var(--holo-muted-strong);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font: 600 13px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+.language-switch svg { font-size: 17px; }
+button.language-switch:hover { background: #ede9ff; color: #5239bd; }
+button.language-switch:focus-visible { outline: 2px solid #6146d8; outline-offset: 2px; }
+.login-screen .language-switch { position: absolute; top: 10px; right: 14px; z-index: 2; }
+.portal-actions { display: flex; align-items: center; justify-self: end; gap: 10px; }
+.swarm-shell .swarm-topbar .swarm-crumb { flex: 1; }
+.swarm-shell .swarm-topbar :is(.swarm-header-link,.swarm-compact-search,.swarm-logout) { margin-inline-start: 0; }
+@media (max-width: 960px) {
+  .login-screen > .login-grid { margin-top: 36px; }
+}
+@media (max-width: 580px) {
+  .portal-actions { gap: 4px; }
+  .portal-header .portal-button-nav { display: none; }
+  .swarm-shell .swarm-topbar { gap: 5px; }
+  .swarm-topbar .language-switch { padding-inline: 4px; }
+}

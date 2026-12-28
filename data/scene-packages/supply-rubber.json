@@ -1,0 +1,4904 @@
+{
+  "format_version": 1,
+  "upgrade_from": ["95fb02775e1b2d58f7f273a73bd4b2898f99c40406c2b4bba1dd19dc67826f67", "59abe9cef5df22c60e474aa62688fbbd5c83c7b8c8668b09798d5ef4e31d5023", "2866808d20b36d64c66ad18c840fa0b9618f3fa4565485f6ae0147a61d903327", "67a4329b2127e554c8dbe76747787ad2196d3bd75bae7c347ff5929c16541c2c", "1c88e932ace7ed913c8bb24a51686d7144bb1d8907ed387d0d2d3c59e69293c8", "6aa05688d4f40691cbfd0adfd3bc800dd816ccdec43674fcffe2047cb55cce25"],
+  "scene": {
+    "id": "supply-rubber",
+    "kind": "supply-impact",
+    "name": "顺丁橡胶涨价影响分析",
+    "summary": "沿产品上下游关系查询经营企业与影响路径。数据来自 OpenSPG 脱敏教学样例。",
+    "business_rules": "沿事件主体的一跳下游产品查找经营企业。企业按编码去重。无主档的引用保留在原资料中。候选企业名单仅供核查。",
+    "model_ids": [
+      "industry-supply"
+    ],
+    "template_id": "industry-supply",
+    "team_id": "team-supply-impact",
+    "delivery": {
+      "capability": "supply-impact",
+      "requirement": "从顺丁橡胶价格上涨事件出发，按下游产品查看候选企业和每条影响路径。",
+      "specialty": "supply-impact",
+      "experience": {
+        "title": "顺丁橡胶 · 产业链追踪",
+        "theme": "indigo",
+        "walks": [
+          {"name":"事件下游经营","start":"industry-event","path":["subject","downstream","^operates"]},
+          {"name":"事件下游行业分布","start":"industry-event","path":["subject","downstream","classified"]}
+        ],
+        "region": "下游经营网络",
+        "caption": "OpenSPG 脱敏教学样例。关联表示待核查的经营路径，不代表实际采购或财务损失。",
+        "roles": [
+          {"id":"procurement","name":"采购经理","focus":"沿价格事件、产品和企业的经营关系，识别采购核查线索。","questions":["哪些下游产品关联的企业较多？","如何从一家公司追溯到价格事件？"]},
+          {"id":"research","name":"产业研究员","focus":"解释经营关系的覆盖面、重叠和样本局限，避免从图中推断因果。","questions":["哪些企业跨多个产品经营？","哪些下游产品没有可核实的企业？"]},
+          {"id":"audit","name":"数据复核员","focus":"说明按企业编码去重的过程与缺失主档的影响，区分路径数和企业数。","questions":["为什么不能把几个产品的企业数直接相加？","能从经营关系推算实际损失吗？"]}
+        ]
+      },
+      "discussion": {"topic": "如何呈现顺丁橡胶价格变化的影响范围和证据"},
+      "validation": {
+        "function": {"code": "downstream", "revision": "ecc88843b4370bc801cc12ffaaebd1bc948dc9f1911ad3d63d28c5184389edc7"}
+      },
+      "acceptance": [
+        "去重后共 38 家候选企业",
+        "能展示企业与产品的关联路径"
+      ],
+      "team": {
+        "id": "team-supply-impact",
+        "name": "产业与供应链研发团队",
+        "agent_ids": [
+          "product",
+          "architect",
+          "developer",
+          "tester",
+          "supply-expert",
+          "metrics",
+          "source-review"
+        ]
+      },
+      "agents": [
+        {
+          "id": "supply-expert",
+          "name": "产业链专家",
+          "instructions": "沿事件主体的一跳下游产品查找经营企业。企业按编码去重。无主档的引用保留在原资料中。候选企业名单仅供核查。",
+          "tools": [
+            "ontology_get_snapshot",
+            "ontology_query_objects",
+            "ontology_get_related"
+          ],
+          "outputs": [
+            "DomainContract"
+          ],
+          "specialties": [
+            "supply-impact"
+          ]
+        }
+      ]
+    }
+  },
+  "model_refs": [
+    {
+      "id": "industry-supply",
+      "revision": "v2"
+    }
+  ],
+  "objects": [
+    {
+      "id": "source-Company",
+      "type": "source-document",
+      "name": "Company.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/Company.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "source-Person",
+      "type": "source-document",
+      "name": "Person.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/Person.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "source-Product",
+      "type": "source-document",
+      "name": "Product.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/Product.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "source-Industry",
+      "type": "source-document",
+      "name": "Industry.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/Industry.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "source-Company_fundTrans_Company",
+      "type": "source-document",
+      "name": "Company_fundTrans_Company.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/Company_fundTrans_Company.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "source-ProductChainEvent",
+      "type": "source-document",
+      "name": "ProductChainEvent.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/ProductChainEvent.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "source-Trend",
+      "type": "source-document",
+      "name": "Trend.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/Trend.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "source-Index",
+      "type": "source-document",
+      "name": "Index.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/Index.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "source-TaxOfProdEvent",
+      "type": "source-document",
+      "name": "TaxOfProdEvent.csv",
+      "properties": {
+        "url": "https://github.com/OpenSPG/KAG/blob/e162ce1884ae9f5d7357091f18be9d2d722c5834/kag/examples/supplychain/builder/data/TaxOfProdEvent.csv",
+        "publisher": "OpenSPG/KAG",
+        "detail": "公开脱敏教学样例，固定提交 e162ce1",
+        "source_revision": "e162ce1884ae9f5d7357091f18be9d2d722c5834"
+      }
+    },
+    {
+      "id": "company-1",
+      "type": "company",
+      "name": "传化****限公司",
+      "properties": {
+        "company_name": "传化****限公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-2",
+      "type": "company",
+      "name": "浙江**摩托**限公司",
+      "properties": {
+        "company_name": "浙江**摩托**限公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-3",
+      "type": "company",
+      "name": "三角***份限公司",
+      "properties": {
+        "company_name": "三角***份限公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-4",
+      "type": "company",
+      "name": "北京***能源*保****股**公司",
+      "properties": {
+        "company_name": "北京***能源*保****股**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-5",
+      "type": "company",
+      "name": "新晨*国***股*公司",
+      "properties": {
+        "company_name": "新晨*国***股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-6",
+      "type": "company",
+      "name": "百*油*服**公司",
+      "properties": {
+        "company_name": "百*油*服**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-7",
+      "type": "company",
+      "name": "建发***资**有公司",
+      "properties": {
+        "company_name": "建发***资**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-8",
+      "type": "company",
+      "name": "无锡农**业**股**公司",
+      "properties": {
+        "company_name": "无锡农**业**股**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-9",
+      "type": "company",
+      "name": "天*泰***医**程**有公司",
+      "properties": {
+        "company_name": "天*泰***医**程**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-10",
+      "type": "company",
+      "name": "康**股有公司",
+      "properties": {
+        "company_name": "康**股有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-11",
+      "type": "company",
+      "name": "深圳*元****份*公司",
+      "properties": {
+        "company_name": "深圳*元****份*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-12",
+      "type": "company",
+      "name": "拉近*娱***公司",
+      "properties": {
+        "company_name": "拉近*娱***公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-13",
+      "type": "company",
+      "name": "广东***通*份*公司",
+      "properties": {
+        "company_name": "广东***通*份*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-14",
+      "type": "company",
+      "name": "耀*集*有公司",
+      "properties": {
+        "company_name": "耀*集*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-15",
+      "type": "company",
+      "name": "联**市**有公司",
+      "properties": {
+        "company_name": "联**市**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-16",
+      "type": "company",
+      "name": "中***集成电路***公司",
+      "properties": {
+        "company_name": "中***集成电路***公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-17",
+      "type": "company",
+      "name": "国际精****公司",
+      "properties": {
+        "company_name": "国际精****公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-18",
+      "type": "company",
+      "name": "润中***股*公司",
+      "properties": {
+        "company_name": "润中***股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-19",
+      "type": "company",
+      "name": "开达集**公司",
+      "properties": {
+        "company_name": "开达集**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-20",
+      "type": "company",
+      "name": "宝*国***股）*公司",
+      "properties": {
+        "company_name": "宝*国***股）*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-21",
+      "type": "company",
+      "name": "茂**际*股*公司",
+      "properties": {
+        "company_name": "茂**际*股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-22",
+      "type": "company",
+      "name": "新疆**节**溉*份*公司",
+      "properties": {
+        "company_name": "新疆**节**溉*份*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-23",
+      "type": "company",
+      "name": "阳光*源***公司",
+      "properties": {
+        "company_name": "阳光*源***公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-24",
+      "type": "company",
+      "name": "亚洲***中**控公司",
+      "properties": {
+        "company_name": "亚洲***中**控公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-25",
+      "type": "company",
+      "name": "宏*集*有公司",
+      "properties": {
+        "company_name": "宏*集*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-26",
+      "type": "company",
+      "name": "东岳*团*公司",
+      "properties": {
+        "company_name": "东岳*团*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-27",
+      "type": "company",
+      "name": "中国***份*公司",
+      "properties": {
+        "company_name": "中国***份*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-28",
+      "type": "company",
+      "name": "中国****矿*有公司",
+      "properties": {
+        "company_name": "中国****矿*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-29",
+      "type": "company",
+      "name": "华厦置**公司",
+      "properties": {
+        "company_name": "华厦置**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-30",
+      "type": "company",
+      "name": "川**团有公司",
+      "properties": {
+        "company_name": "川**团有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-31",
+      "type": "company",
+      "name": "中**信*份*公司",
+      "properties": {
+        "company_name": "中**信*份*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-32",
+      "type": "company",
+      "name": "金**际*件*团*公司",
+      "properties": {
+        "company_name": "金**际*件*团*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-33",
+      "type": "company",
+      "name": "新*光*集***有公司",
+      "properties": {
+        "company_name": "新*光*集***有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-34",
+      "type": "company",
+      "name": "首***发展股**公司",
+      "properties": {
+        "company_name": "首***发展股**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-35",
+      "type": "company",
+      "name": "中国再****际*公司",
+      "properties": {
+        "company_name": "中国再****际*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-36",
+      "type": "company",
+      "name": "辉**技*控股**公司",
+      "properties": {
+        "company_name": "辉**技*控股**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-37",
+      "type": "company",
+      "name": "新**汽***控股*公司",
+      "properties": {
+        "company_name": "新**汽***控股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-38",
+      "type": "company",
+      "name": "中国**济**有公司",
+      "properties": {
+        "company_name": "中国**济**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-39",
+      "type": "company",
+      "name": "信达**控**公司",
+      "properties": {
+        "company_name": "信达**控**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-40",
+      "type": "company",
+      "name": "宝业集****公司",
+      "properties": {
+        "company_name": "宝业集****公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-41",
+      "type": "company",
+      "name": "协合*能*集**公司",
+      "properties": {
+        "company_name": "协合*能*集**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-42",
+      "type": "company",
+      "name": "国*零**股*公司",
+      "properties": {
+        "company_name": "国*零**股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-43",
+      "type": "company",
+      "name": "联*能***有公司",
+      "properties": {
+        "company_name": "联*能***有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-44",
+      "type": "company",
+      "name": "新丝**旅*公司",
+      "properties": {
+        "company_name": "新丝**旅*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-45",
+      "type": "company",
+      "name": "上**大房地**公司",
+      "properties": {
+        "company_name": "上**大房地**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-46",
+      "type": "company",
+      "name": "奥**团*股*公司",
+      "properties": {
+        "company_name": "奥**团*股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-47",
+      "type": "company",
+      "name": "添**业**（集团**公司",
+      "properties": {
+        "company_name": "添**业**（集团**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-48",
+      "type": "company",
+      "name": "安**控*有公司",
+      "properties": {
+        "company_name": "安**控*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-49",
+      "type": "company",
+      "name": "联想**有公司",
+      "properties": {
+        "company_name": "联想**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-50",
+      "type": "company",
+      "name": "华融***融控**公司",
+      "properties": {
+        "company_name": "华融***融控**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-51",
+      "type": "company",
+      "name": "东亚**有公司",
+      "properties": {
+        "company_name": "东亚**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-52",
+      "type": "company",
+      "name": "中**天国**股*公司",
+      "properties": {
+        "company_name": "中**天国**股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-53",
+      "type": "company",
+      "name": "恒*兆*地**公司",
+      "properties": {
+        "company_name": "恒*兆*地**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-54",
+      "type": "company",
+      "name": "波司*国*控**公司",
+      "properties": {
+        "company_name": "波司*国*控**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-55",
+      "type": "company",
+      "name": "大**品**洲）*公司",
+      "properties": {
+        "company_name": "大**品**洲）*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-56",
+      "type": "company",
+      "name": "新疆**矿**份*公司",
+      "properties": {
+        "company_name": "新疆**矿**份*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-57",
+      "type": "company",
+      "name": "金**件有公司",
+      "properties": {
+        "company_name": "金**件有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-58",
+      "type": "company",
+      "name": "保*协*能*控**公司",
+      "properties": {
+        "company_name": "保*协*能*控**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-59",
+      "type": "company",
+      "name": "中*动*（**）*公司",
+      "properties": {
+        "company_name": "中*动*（**）*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-60",
+      "type": "company",
+      "name": "上****市开发*团*公司",
+      "properties": {
+        "company_name": "上****市开发*团*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-61",
+      "type": "company",
+      "name": "国*集*控**公司",
+      "properties": {
+        "company_name": "国*集*控**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-62",
+      "type": "company",
+      "name": "北控***团*公司",
+      "properties": {
+        "company_name": "北控***团*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-63",
+      "type": "company",
+      "name": "新鸿****展有公司",
+      "properties": {
+        "company_name": "新鸿****展有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-64",
+      "type": "company",
+      "name": "阜丰**有公司",
+      "properties": {
+        "company_name": "阜丰**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-65",
+      "type": "company",
+      "name": "吉林奇*化****公司",
+      "properties": {
+        "company_name": "吉林奇*化****公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-66",
+      "type": "company",
+      "name": "中**气*股*公司",
+      "properties": {
+        "company_name": "中**气*股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-67",
+      "type": "company",
+      "name": "香**易*结算**公司",
+      "properties": {
+        "company_name": "香**易*结算**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-68",
+      "type": "company",
+      "name": "北*控股*公司",
+      "properties": {
+        "company_name": "北*控股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-69",
+      "type": "company",
+      "name": "旭**业有公司",
+      "properties": {
+        "company_name": "旭**业有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-70",
+      "type": "company",
+      "name": "白马*外***公司",
+      "properties": {
+        "company_name": "白马*外***公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-71",
+      "type": "company",
+      "name": "北*资***股）*公司",
+      "properties": {
+        "company_name": "北*资***股）*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-72",
+      "type": "company",
+      "name": "深**股有公司",
+      "properties": {
+        "company_name": "深**股有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-73",
+      "type": "company",
+      "name": "中**油**有公司",
+      "properties": {
+        "company_name": "中**油**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-74",
+      "type": "company",
+      "name": "丰盛**有公司",
+      "properties": {
+        "company_name": "丰盛**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-75",
+      "type": "company",
+      "name": "鹰君集**公司",
+      "properties": {
+        "company_name": "鹰君集**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-76",
+      "type": "company",
+      "name": "大***集*有公司",
+      "properties": {
+        "company_name": "大***集*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-77",
+      "type": "company",
+      "name": "中国**化集**公司",
+      "properties": {
+        "company_name": "中国**化集**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-78",
+      "type": "company",
+      "name": "丰**控*有公司",
+      "properties": {
+        "company_name": "丰**控*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-79",
+      "type": "company",
+      "name": "中**信*务**有公司",
+      "properties": {
+        "company_name": "中**信*务**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-80",
+      "type": "company",
+      "name": "中*电子***技*公司",
+      "properties": {
+        "company_name": "中*电子***技*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-81",
+      "type": "company",
+      "name": "新*基*公司",
+      "properties": {
+        "company_name": "新*基*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-82",
+      "type": "company",
+      "name": "中*海*港**公司",
+      "properties": {
+        "company_name": "中*海*港**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-83",
+      "type": "company",
+      "name": "天臣控**公司",
+      "properties": {
+        "company_name": "天臣控**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-84",
+      "type": "company",
+      "name": "广***团*有公司",
+      "properties": {
+        "company_name": "广***团*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-85",
+      "type": "company",
+      "name": "中*资*控**公司",
+      "properties": {
+        "company_name": "中*资*控**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-86",
+      "type": "company",
+      "name": "上置*团*公司",
+      "properties": {
+        "company_name": "上置*团*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-87",
+      "type": "company",
+      "name": "伟禄*团***公司",
+      "properties": {
+        "company_name": "伟禄*团***公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-88",
+      "type": "company",
+      "name": "力*科**团*公司",
+      "properties": {
+        "company_name": "力*科**团*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-89",
+      "type": "company",
+      "name": "银***控股**有公司",
+      "properties": {
+        "company_name": "银***控股**有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-90",
+      "type": "company",
+      "name": "嘉华***团*公司",
+      "properties": {
+        "company_name": "嘉华***团*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-91",
+      "type": "company",
+      "name": "莎*国际***公司",
+      "properties": {
+        "company_name": "莎*国际***公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-92",
+      "type": "company",
+      "name": "华显光****股*公司",
+      "properties": {
+        "company_name": "华显光****股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-93",
+      "type": "company",
+      "name": "华宝****有公司",
+      "properties": {
+        "company_name": "华宝****有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-94",
+      "type": "company",
+      "name": "金*商**团*公司",
+      "properties": {
+        "company_name": "金*商**团*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-95",
+      "type": "company",
+      "name": "远****股有公司",
+      "properties": {
+        "company_name": "远****股有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-96",
+      "type": "company",
+      "name": "永*国*有公司",
+      "properties": {
+        "company_name": "永*国*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-97",
+      "type": "company",
+      "name": "华**酒*控*）*公司",
+      "properties": {
+        "company_name": "华**酒*控*）*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-98",
+      "type": "company",
+      "name": "江*控股*公司",
+      "properties": {
+        "company_name": "江*控股*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-99",
+      "type": "company",
+      "name": "中**力科***有公司",
+      "properties": {
+        "company_name": "中**力科***有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-100",
+      "type": "company",
+      "name": "万威国**公司",
+      "properties": {
+        "company_name": "万威国**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-101",
+      "type": "company",
+      "name": "国***结*控*有公司",
+      "properties": {
+        "company_name": "国***结*控*有公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-102",
+      "type": "company",
+      "name": "中国*产**易*公司",
+      "properties": {
+        "company_name": "中国*产**易*公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "company-103",
+      "type": "company",
+      "name": "深**际控**公司",
+      "properties": {
+        "company_name": "深**际控**公司",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-1",
+      "type": "person",
+      "name": "臧*",
+      "properties": {
+        "person_name": "臧*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-2",
+      "type": "person",
+      "name": "袁*",
+      "properties": {
+        "person_name": "袁*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-3",
+      "type": "person",
+      "name": "夏**",
+      "properties": {
+        "person_name": "夏**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-4",
+      "type": "person",
+      "name": "庞*",
+      "properties": {
+        "person_name": "庞*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-5",
+      "type": "person",
+      "name": "樊**",
+      "properties": {
+        "person_name": "樊**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-6",
+      "type": "person",
+      "name": "倪**",
+      "properties": {
+        "person_name": "倪**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-7",
+      "type": "person",
+      "name": "江*",
+      "properties": {
+        "person_name": "江*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-8",
+      "type": "person",
+      "name": "禹**",
+      "properties": {
+        "person_name": "禹**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-9",
+      "type": "person",
+      "name": "裘*",
+      "properties": {
+        "person_name": "裘*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-10",
+      "type": "person",
+      "name": "冯*",
+      "properties": {
+        "person_name": "冯*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-11",
+      "type": "person",
+      "name": "骆*",
+      "properties": {
+        "person_name": "骆*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-12",
+      "type": "person",
+      "name": "路**",
+      "properties": {
+        "person_name": "路**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-13",
+      "type": "person",
+      "name": "尤**",
+      "properties": {
+        "person_name": "尤**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-14",
+      "type": "person",
+      "name": "华**",
+      "properties": {
+        "person_name": "华**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-15",
+      "type": "person",
+      "name": "俞**",
+      "properties": {
+        "person_name": "俞**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-16",
+      "type": "person",
+      "name": "谢*",
+      "properties": {
+        "person_name": "谢*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-17",
+      "type": "person",
+      "name": "华*",
+      "properties": {
+        "person_name": "华*",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-18",
+      "type": "person",
+      "name": "左**",
+      "properties": {
+        "person_name": "左**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-19",
+      "type": "person",
+      "name": "平**",
+      "properties": {
+        "person_name": "平**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "person-20",
+      "type": "person",
+      "name": "任**",
+      "properties": {
+        "person_name": "任**",
+        "name_scope": "公开脱敏样例"
+      }
+    },
+    {
+      "id": "product-1",
+      "type": "product",
+      "name": "商品化工",
+      "properties": {
+        "fullname": "商品化工",
+        "unresolved": "化工商品贸易-化工产品贸易，机动车零配件与设备，家庭装饰品，家用电器，家用器具与特殊消费品，家用器具与特殊消费品-其他特殊消费品，摄影产品，能源设备与服务-石油天然气设备与服务-油田服务-石油与天然气勘探技术服务，个人用品，医疗保健设备，医疗保健用品，制药，制药-其他制药，多种化学制品，化肥与农用药剂，特种化学制品，化工商品贸易-化工产品贸易-其他化工产品贸易，办公电子设备，机动车零配件与设备-其他汽车零配件与设备，建筑材料，电气部件与设备-其他电气部件与设备，特种化学制品-其他特种化学制品，建筑材料-其他建筑材料，家用电器-其他家用电器，家庭装饰品-其他家庭装饰品，医疗保健设备-其他医疗保健设备，医疗保健用品-其他医疗保健用品，容器与包装，电脑与外围设备，电子制造，化工商品贸易，电气部件与设备"
+      }
+    },
+    {
+      "id": "product-2",
+      "type": "product",
+      "name": "橡胶",
+      "properties": {
+        "fullname": "商品化工-橡胶",
+        "unresolved": "化工商品贸易-化工产品贸易-橡塑制品贸易，轮胎与橡胶-汽车用非轮胎橡胶制品，医疗保健设备-家用医疗设备-桑拿设备，服饰、鞋类与奢侈品-鞋类，医疗保健用品-卫生制品及敷料，医疗保健用品-避孕用具，服饰、鞋类与奢侈品-鞋类-其他鞋类，工业机械-专用设备制造-水处理设备-净水器压力桶"
+      }
+    },
+    {
+      "id": "product-3",
+      "type": "product",
+      "name": "合成橡胶",
+      "properties": {
+        "fullname": "商品化工-橡胶-合成橡胶",
+        "unresolved": "化工商品贸易-化工产品贸易-橡塑制品贸易，轮胎与橡胶-汽车用非轮胎橡胶制品，轮胎与橡胶-汽车用非轮胎橡胶制品-汽车密封件-汽车密封条，轮胎与橡胶-汽车用非轮胎橡胶制品-汽车密封件，消闲用品-自行车-自行车及其零配件，服饰、鞋类与奢侈品-鞋类-女鞋，服饰、鞋类与奢侈品-鞋类-男鞋，服饰、鞋类与奢侈品-鞋类-童鞋，服饰、鞋类与奢侈品-鞋类-运动鞋，服饰、鞋类与奢侈品-鞋类-鞋子的组件，服饰、鞋类与奢侈品-鞋类-鞋子的组件-鞋底，个人用品-个人卫生护理用品-牙具用品，医疗保健用品-卫生制品及敷料-卫生用橡胶制品，商品化工-橡胶-橡胶管和橡胶带，商品化工-其他商品化工产品-丁腈手套，工业机械-专用设备制造-食品灭菌设备，工业机械-其他工业机械-闸门，特种化学制品-精细化工-眼镜胶板，建筑与工程-专项建设工程-体育设施工程，商品化工-橡胶-橡胶管和橡胶带-橡胶带-三角带，机动车零配件与设备-汽车底盘系统-汽车行驶系统-轮胎气门嘴，轮胎与橡胶-汽车用非轮胎橡胶制品-汽车胶管，商品化工-橡胶-橡胶密封制品，商品化工-橡胶-橡胶减震制品，商品化工-橡胶-橡胶减震制品-轨道橡胶减震制品，轮胎与橡胶-汽车用非轮胎橡胶制品-汽车橡胶减震制品，商品化工-橡胶-橡胶管和橡胶带-橡胶管，商品化工-橡胶-橡胶管和橡胶带-橡胶带，电气部件与设备-电气设备-电绝缘材料，商品化工-橡胶-橡胶管和橡胶带-橡胶带-输送带"
+      }
+    },
+    {
+      "id": "product-4",
+      "type": "product",
+      "name": "顺丁橡胶",
+      "properties": {
+        "fullname": "商品化工-橡胶-合成橡胶-顺丁橡胶",
+        "unresolved": "化工商品贸易-化工产品贸易-橡塑制品贸易"
+      }
+    },
+    {
+      "id": "product-5",
+      "type": "product",
+      "name": "汽车",
+      "properties": {
+        "fullname": "汽车",
+        "unresolved": "机动车贸易-汽车贸易，公路与铁路运输-陆运，公路与铁路运输-陆运-汽车租赁，特殊消费者服务-商品预订，商业服务-综合支持服务-维护服务-交通工具维护服务-机动车维修服务，商业服务-综合支持服务-维护服务-交通工具维护服务，机动车贸易-其他机动车贸易，调查和咨询服务-专业技术服务-其他技术服务，商业服务，机动车贸易，机动车贸易-汽车贸易-二手车零售，综合金融服务-特殊金融服务-汽车金融服务，调查和咨询服务-专业技术服务，商业服务-综合支持服务-汽车美容服务-洗车服务，商业服务-综合支持服务-汽车试驾测试服务，航空货运与物流-物流服务-汽车物流服务，互联网软件与服务-电商平台提供商-汽车类信息服务，商业服务-综合支持服务-汽车美容服务"
+      }
+    },
+    {
+      "id": "product-6",
+      "type": "product",
+      "name": "摩托车制造",
+      "properties": {
+        "fullname": "汽车-摩托车制造",
+        "unresolved": "机动车贸易-汽车贸易，商业服务-综合支持服务-维护服务-交通工具维护服务-机动车维修服务"
+      }
+    },
+    {
+      "id": "product-7",
+      "type": "product",
+      "name": "二轮摩托车",
+      "properties": {
+        "fullname": "汽车-摩托车制造-二轮摩托车",
+        "unresolved": "机动车贸易-汽车贸易，商业服务-综合支持服务-维护服务-交通工具维护服务-机动车维修服务"
+      }
+    },
+    {
+      "id": "product-8",
+      "type": "product",
+      "name": "三轮摩托车",
+      "properties": {
+        "fullname": "汽车-摩托车制造-三轮摩托车",
+        "unresolved": "机动车贸易-汽车贸易，商业服务-综合支持服务-维护服务-交通工具维护服务-机动车维修服务"
+      }
+    },
+    {
+      "id": "product-9",
+      "type": "product",
+      "name": "轮胎与橡胶",
+      "properties": {
+        "fullname": "轮胎与橡胶",
+        "unresolved": "机动车贸易-机动车零配件零售，商业服务-综合支持服务-维护服务-交通工具维护服务-机动车维修服务"
+      }
+    },
+    {
+      "id": "product-10",
+      "type": "product",
+      "name": "轮胎",
+      "properties": {
+        "fullname": "轮胎与橡胶-轮胎",
+        "unresolved": "机动车贸易-机动车零配件零售，商业服务-综合支持服务-加工劳务-轮胎分装"
+      }
+    },
+    {
+      "id": "product-11",
+      "type": "product",
+      "name": "斜交轮胎",
+      "properties": {
+        "fullname": "轮胎与橡胶-轮胎-斜交轮胎",
+        "unresolved": "机动车贸易-机动车零配件零售，商业服务-综合支持服务-加工劳务-轮胎分装"
+      }
+    },
+    {
+      "id": "product-12",
+      "type": "product",
+      "name": "建筑、农用机械与重型卡车",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车",
+        "unresolved": "商业服务-综合支持服务-安装劳务，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，工业设备和产品贸易-其他工业机械和产品经销商，公路与铁路运输，交通基本设施，工业设备和产品贸易，商业服务-综合支持服务-安装劳务-其他安装劳务，煤与消费用燃料，建筑与工程，建筑与工程-其他建筑与工程承包"
+      }
+    },
+    {
+      "id": "product-13",
+      "type": "product",
+      "name": "港口机械",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-港口机械",
+        "unresolved": "交通基本设施-海港与服务-港口服务-港口物流，交通基本设施-海港与服务，交通基本设施-海港与服务-港口服务，交通基本设施-海港与服务-港口服务-其他港口服务，交通基本设施-海港与服务-港口服务-港口物流-装卸业务，交通基本设施-海港与服务-港口服务-港口物流-堆存业务，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁"
+      }
+    },
+    {
+      "id": "product-14",
+      "type": "product",
+      "name": "特种轮胎",
+      "properties": {
+        "fullname": "轮胎与橡胶-轮胎-特种轮胎",
+        "unresolved": "机动车贸易-机动车零配件零售，商业服务-综合支持服务-加工劳务-轮胎分装"
+      }
+    },
+    {
+      "id": "product-15",
+      "type": "product",
+      "name": "工程轮胎",
+      "properties": {
+        "fullname": "轮胎与橡胶-轮胎-工程轮胎",
+        "unresolved": "建筑、农用机械与重型卡车-重卡及专用车-专用汽车，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-特种结构汽车-公路养护车，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-厢式汽车-防弹车，机动车贸易-机动车零配件零售，建筑、农用机械与重型卡车-工程机械-其他工程机械，建筑、农用机械与重型卡车-工程机械-筑养路机械-碎石路面施工机械，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-起重举升汽车-消防车，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-其他专用车，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-特种结构汽车，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-起重举升汽车，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-厢式汽车，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-罐式汽车，建筑、农用机械与重型卡车-工程机械-高空作业机械，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-煤矿井下运输车，商业服务-综合支持服务-加工劳务-轮胎分装，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-厢式汽车-救护车，建筑、农用机械与重型卡车-工程机械-筑养路机械-压实机，建筑、农用机械与重型卡车-工程机械-筑养路机械-沥青混凝土路面施工机械，建筑、农用机械与重型卡车-工程机械-土方机械，建筑、农用机械与重型卡车-重卡及专用车-专用汽车-罐式汽车-油罐车"
+      }
+    },
+    {
+      "id": "product-16",
+      "type": "product",
+      "name": "全钢子午线轮胎",
+      "properties": {
+        "fullname": "轮胎与橡胶-轮胎-全钢子午线轮胎",
+        "unresolved": "机动车贸易-机动车零配件零售，商业服务-综合支持服务-加工劳务-轮胎分装，建筑、农用机械与重型卡车-重卡及专用车-重卡，建筑、农用机械与重型卡车-重卡及专用车-重卡-自卸车，建筑、农用机械与重型卡车-重卡及专用车-重卡-自卸车-非公路自卸车"
+      }
+    },
+    {
+      "id": "product-17",
+      "type": "product",
+      "name": "半钢子午线轮胎",
+      "properties": {
+        "fullname": "轮胎与橡胶-轮胎-半钢子午线轮胎",
+        "unresolved": "汽车-汽车制造-乘用车，汽车-汽车制造-乘用车-SUV，汽车-汽车制造-乘用车-轿车，汽车-汽车制造-商用车，汽车-汽车制造-商用车-客车，汽车-汽车制造-商用车-客车-大型客车，汽车-汽车制造-商用车-客车-中型客车，汽车-汽车制造-商用车-客车-小型客车，汽车-汽车制造-商用车-货车，汽车-汽车制造-商用车-货车-轻卡，汽车-汽车制造-商用车-货车-皮卡，机动车贸易-机动车零配件零售，汽车-汽车制造-商用车-客车-其他客车，汽车-汽车制造-新能源汽车，汽车-汽车制造-休闲汽车，商业服务-综合支持服务-加工劳务-轮胎分装"
+      }
+    },
+    {
+      "id": "product-18",
+      "type": "product",
+      "name": "汽车制造",
+      "properties": {
+        "fullname": "汽车-汽车制造",
+        "unresolved": "机动车贸易-汽车贸易，公路与铁路运输-陆运，公路与铁路运输-陆运-汽车租赁，商业服务-综合支持服务-维护服务-交通工具维护服务-机动车维修服务，综合金融服务-特殊金融服务-汽车金融服务，工业机械-专用设备制造-汽保设备，商业服务-综合支持服务-汽车美容服务-洗车服务，商业服务-综合支持服务-汽车试驾测试服务，航空货运与物流-物流服务-汽车物流服务，商业服务-综合支持服务-汽车美容服务"
+      }
+    },
+    {
+      "id": "product-19",
+      "type": "product",
+      "name": "环卫机械",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-环卫机械",
+        "unresolved": "消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，建筑与工程-交通工程-公路工程-道路养护工程"
+      }
+    },
+    {
+      "id": "product-20",
+      "type": "product",
+      "name": "环卫车",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-环卫机械-环卫车",
+        "unresolved": "消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，机动车贸易-其他机动车贸易，机动车贸易，商业服务-综合支持服务-清洁服务-道路清洁服务"
+      }
+    },
+    {
+      "id": "product-21",
+      "type": "product",
+      "name": "消闲用品",
+      "properties": {
+        "fullname": "消闲用品",
+        "unresolved": "赌场与赌博，消闲设施，消闲设施-其他消闲设施"
+      }
+    },
+    {
+      "id": "product-22",
+      "type": "product",
+      "name": "自行车",
+      "properties": {
+        "fullname": "消闲用品-自行车",
+        "unresolved": "保险-财产与意外伤害保险-非机动车辆险，商业服务-综合支持服务-维护服务-交通工具维护服务，生活消费品贸易"
+      }
+    },
+    {
+      "id": "product-23",
+      "type": "product",
+      "name": "综合支持服务",
+      "properties": {
+        "fullname": "商业服务-综合支持服务",
+        "unresolved": "商业服务-环境与设施服务，商业服务-环境与设施服务-其他环境工程服务，信息技术服务-信息科技咨询与其他服务，信息技术服务-信息科技咨询与其他服务-其他信息科技服务，互联网软件与服务-电商平台提供商-其他电子商务服务，互联网软件与服务-电商平台提供商"
+      }
+    },
+    {
+      "id": "product-24",
+      "type": "product",
+      "name": "保险",
+      "properties": {
+        "fullname": "保险",
+        "unresolved": "调查和咨询服务-咨询服务-金融中介服务-保险公估服务"
+      }
+    },
+    {
+      "id": "product-25",
+      "type": "product",
+      "name": "财产与意外伤害保险",
+      "properties": {
+        "fullname": "保险-财产与意外伤害保险",
+        "unresolved": "保险-保险经纪服务，保险-再保险，调查和咨询服务-咨询服务-金融中介服务-保险公估服务"
+      }
+    },
+    {
+      "id": "product-26",
+      "type": "product",
+      "name": "机动车辆险",
+      "properties": {
+        "fullname": "保险-财产与意外伤害保险-机动车辆险",
+        "unresolved": "保险-保险经纪服务"
+      }
+    },
+    {
+      "id": "product-27",
+      "type": "product",
+      "name": "石油与天然气",
+      "properties": {
+        "fullname": "石油与天然气",
+        "unresolved": "复合型公用事业，多种化学制品，化肥与农用药剂，工业气体，特种化学制品，商品化工-其他商品化工产品，建筑材料，特种化学制品-其他特种化学制品，工业气体-其他工业气体，建筑材料-其他建筑材料，公路与铁路运输"
+      }
+    },
+    {
+      "id": "product-28",
+      "type": "product",
+      "name": "石油与天然气的炼制和营销",
+      "properties": {
+        "fullname": "石油与天然气-石油与天然气的炼制和营销",
+        "unresolved": "复合型公用事业-热电生产和输供，化肥与农用药剂-化肥，石油与天然气-石油与天然气的储存和运输，特种化学制品-精细化工，商品化工-有机化工-其他有机化合物，特种化学制品-精细化工-其他精细化工品，化肥与农用药剂-化肥-其他化肥，独立电力生产商与能源贸易商-油气零售站，商品化工-有机化工"
+      }
+    },
+    {
+      "id": "product-29",
+      "type": "product",
+      "name": "石油炼制产品",
+      "properties": {
+        "fullname": "石油与天然气-石油与天然气的炼制和营销-石油炼制产品",
+        "unresolved": "独立电力生产商与能源贸易商-油气零售站-加油站，居家用品-蜡烛，特种化学制品-精细化工，石油与天然气-石油与天然气的储存和运输-石油与天然气运输，商品化工-合成树脂-其他合成树脂-石油树脂，石油与天然气-石油与天然气的储存和运输-石油与天然气运输-油品运输，石油与天然气-石油与天然气的储存和运输-石油与天然气存储，商品化工-有机化工-芳香烃-其他芳香烃，商品化工-有机化工-其他有机化合物，商品化工-有机化工-其他有机化合物-其他有机溶剂，特种化学制品-精细化工-其他精细化工品，特种化学制品-精细化工-化工助剂-化肥助剂，特种化学制品-精细化工-萃取剂，商品化工-有机化工，特种化学制品-精细化工-汽车化工用品，特种化学制品-精细化工-填充油膏，电子制造-电子元件-电子材料-电池材料-锂离子电池材料-锂离子电池正负极材料-锂离子电池负极材料，商品化工-有机化工-烯烃，商品化工-有机化工-烷烃，商品化工-有机化工-芳香烃"
+      }
+    },
+    {
+      "id": "product-30",
+      "type": "product",
+      "name": "成品油",
+      "properties": {
+        "fullname": "石油与天然气-石油与天然气的炼制和营销-石油炼制产品-成品油",
+        "unresolved": "航空货运与物流-物流服务-化工物流，石油与天然气-石油与天然气的炼制和营销-成品油贸易，石油与天然气-石油与天然气的储存和运输-石油与天然气运输，特种化学制品-精细化工-化工助剂-皮革化学品-皮革化纤油剂，商品化工-有机化工-芳香烃-苯及其衍生物-其他苯及其衍生物，航空货运与物流-物流服务-仓储服务-石化产品仓储服务，特种化学制品-精细化工-化工助剂-皮革化学品，商品化工-有机化工-芳香烃-苯及其衍生物"
+      }
+    },
+    {
+      "id": "product-31",
+      "type": "product",
+      "name": "汽油",
+      "properties": {
+        "fullname": "石油与天然气-石油与天然气的炼制和营销-石油炼制产品-成品油-汽油",
+        "unresolved": "航空货运与物流，航空货运与物流-物流服务，航空货运与物流-物流服务-第三方物流-快递物流，航空货运与物流-物流服务-化工物流，公路与铁路运输-陆运，公路与铁路运输-陆运-公路货运，公路与铁路运输-陆运-公路客运，公路与铁路运输-陆运-出租车服务，独立电力生产商与能源贸易商-油气零售站-加油站，石油与天然气-石油与天然气的炼制和营销-成品油贸易，航空货运与物流-物流服务-其他物流服务，航空货运与物流-物流服务-第三方物流，航空货运与物流-物流服务-医药物流服务，航空货运与物流-物流服务-金属物流服务，航空货运与物流-物流服务-冷链物流，公路与铁路运输-陆运-公路货运-公路危化品运输，航空货运与物流-物流服务-汽车物流服务，公路与铁路运输-陆运-公共汽车运输，航空货运与物流-物流服务-IT物流服务"
+      }
+    },
+    {
+      "id": "product-32",
+      "type": "product",
+      "name": "重卡及专用车",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-重卡及专用车",
+        "unresolved": "消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，机动车贸易-其他机动车贸易，机动车贸易，机动车贸易-汽车贸易-二手车零售，建筑与工程-交通工程，建筑与工程-电力工程"
+      }
+    },
+    {
+      "id": "product-33",
+      "type": "product",
+      "name": "农业机械",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-农业机械",
+        "unresolved": "农产品，农产品-其他农副产品，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，工业设备和产品贸易-工业机械贸易-农业与工程机械贸易-农业机械经销商"
+      }
+    },
+    {
+      "id": "product-34",
+      "type": "product",
+      "name": "农机具及其零部件",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-农业机械-农机具及其零部件",
+        "unresolved": "农产品-粮油作物，农产品-粮油作物-谷类，农产品-粮油作物-谷类-稻谷，农产品-粮油作物-谷类-稻谷-水稻，农产品-粮油作物-谷类-稻谷-杂交稻，农产品-粮油作物-谷类-大麦，农产品-粮油作物-谷类-小麦，农产品-粮油作物-谷类-玉米，农产品-粮油作物-豆类，农产品-粮油作物-豆类-大豆，农产品-果蔬及花卉，农产品-果蔬及花卉-果品，农产品-果蔬及花卉-果品-干果类-杏，农产品-粮油作物-油料作物-油菜，农产品-果蔬及花卉-蔬菜，农产品-果蔬及花卉-果品-干果类-核桃，农产品-果蔬及花卉-蔬菜-胡萝卜，农产品-果蔬及花卉-果品-干果类-红枣，农产品-果蔬及花卉-蔬菜-有机蔬菜，农产品-棉花，农产品-茶叶制品，农产品-果蔬及花卉-蔬菜-辣椒，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，农产品-粮油作物-豆类-豌豆，农产品-粮油作物-豆类-菜豆，农产品-粮油作物-油料作物，农产品-粮油作物-油料作物-花生，农产品-果蔬及花卉-果品-其他果类，农产品-果蔬及花卉-果品-水果类，农产品-果蔬及花卉-果品-干果类，农产品-果蔬及花卉-果品-干果类-其他干果，农产品-粮油作物-薯类，农产品-粮油作物-薯类-甘薯，农产品-粮油作物-薯类-马铃薯，农产品-果蔬及花卉-蔬菜-其他蔬菜，农产品-果蔬及花卉-蔬菜-葱，大蒜，姜，农产品-粮油作物-其他粮油作物，工业设备和产品贸易-工业机械贸易-农业与工程机械贸易-农业机械经销商，农产品-果蔬及花卉-果品-水果类-甘蔗，农产品-粮油作物-谷类-高粱，农产品-棉花-原棉，纺织品-织物-汉麻，农产品-果蔬及花卉-果品-水果类-牛油果，农产品-果蔬及花卉-果品-水果类-香蕉，农产品-大麻"
+      }
+    },
+    {
+      "id": "product-35",
+      "type": "product",
+      "name": "收割机",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-农业机械-农机具及其零部件-收割机",
+        "unresolved": "消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，工业设备和产品贸易-工业机械贸易-农业与工程机械贸易-农业机械经销商"
+      }
+    },
+    {
+      "id": "product-36",
+      "type": "product",
+      "name": "工程机械",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-工程机械",
+        "unresolved": "建筑与工程-水利工程-疏浚，工业设备和产品贸易-工业机械贸易-农业与工程机械贸易，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，石油与天然气-石油与天然气的炼制和营销-石油炼制产品-成品油-柴油，建筑与工程-燃气管道工程-城市燃气管道建设-燃气管道安装服务，建筑与工程-专项建设工程-爆破工程，建筑与工程-专项建设工程，建筑与工程-房屋建筑工程，建筑与工程-专项建设工程-其他专项建设工程，建筑与工程-工业建筑工程-化工工程，建筑与工程-交通工程-铁路工程，建筑与工程-交通工程-公路工程，建筑与工程-交通工程-桥梁工程，建筑与工程-交通工程-隧道工程，调查和咨询服务-专业技术服务-矿山开发服务-矿石开采及冶炼，建筑与工程-水利工程-节水灌溉工程，建筑与工程-工业建筑工程-冶金工程，建筑与工程-医疗建筑工程，建筑与工程-医疗建筑工程-医疗专业工程，建筑与工程-照明工程，建筑与工程-专项建设工程-供暖工程，建筑与工程-工业建筑工程，建筑与工程-专项建设工程-体育设施工程，建筑与工程-专项建设工程-混凝土拆卸工程，建筑与工程-专项建设工程-防腐涂装工程，建筑与工程-专项建设工程-建筑保温工程，建筑与工程-专项建设工程-供暖工程-地暖工程，建筑与工程-水利工程-给排水工程，建筑与工程-水利工程-给排水工程-供水管道安装工程，建筑与工程-燃气管道工程-长距离管道建设，建筑与工程-燃气管道工程-城市燃气管道建设，建筑与工程-专项建设工程-古建筑修复工程，建筑与工程-专项建设工程-气膜建筑工程，建筑与工程-专项建设工程-基坑支护工程，建筑与工程-专项建设工程-斜坡防护工程，建筑与工程，建筑与工程-交通工程，建筑与工程-水利工程，建筑与工程-电力工程，建筑与工程-燃气管道工程，建筑与工程-工业建筑工程-煤炭工程，建筑与工程-其他建筑与工程承包，建筑与工程-专项建设工程-强夯地基工程，建筑与工程-专项建设工程-建筑防水工程"
+      }
+    },
+    {
+      "id": "product-37",
+      "type": "product",
+      "name": "工业车辆",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-工程机械-工业车辆",
+        "unresolved": "交通基本设施-海港与服务-港口服务-港口物流，工业设备和产品贸易-工业机械贸易-农业与工程机械贸易，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，房地产开发与经营-多样化房地产业务，石油与天然气-石油与天然气的炼制和营销-石油炼制产品-成品油-柴油，房地产开发与经营-土地开发，建筑材料-基础材料-集料-砂石，建筑与工程-工业建筑工程-化工工程，房地产开发与经营，建筑与工程-交通工程-公路工程，建筑与工程-交通工程-桥梁工程，消费信贷-租赁服务-经营性租赁-机械产品经营租赁-叉车租赁，房地产开发与经营-土地开发-土地一级开发，建筑与工程-交通工程"
+      }
+    },
+    {
+      "id": "product-38",
+      "type": "product",
+      "name": "筑养路机械",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-工程机械-筑养路机械",
+        "unresolved": "工业设备和产品贸易-工业机械贸易-农业与工程机械贸易，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，石油与天然气-石油与天然气的炼制和营销-石油炼制产品-成品油-柴油，建筑与工程-交通工程-公路工程，建筑与工程-交通工程-桥梁工程，建筑与工程-交通工程"
+      }
+    },
+    {
+      "id": "product-39",
+      "type": "product",
+      "name": "起重装卸机械",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-工程机械-起重装卸机械",
+        "unresolved": "交通基本设施-海港与服务，工业设备和产品贸易-工业机械贸易-农业与工程机械贸易，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，建筑与工程-工业建筑工程-化工工程，建筑与工程-交通工程"
+      }
+    },
+    {
+      "id": "product-40",
+      "type": "product",
+      "name": "农用车辆",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-农业机械-农机具及其零部件-农用车辆",
+        "unresolved": "消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，工业设备和产品贸易-工业机械贸易-农业与工程机械贸易-农业机械经销商，煤与消费用燃料-生物柴油"
+      }
+    },
+    {
+      "id": "product-41",
+      "type": "product",
+      "name": "拖拉机",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-农业机械-农机具及其零部件-农用车辆-拖拉机",
+        "unresolved": "消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，石油与天然气-石油与天然气的炼制和营销-石油炼制产品-成品油-柴油，工业设备和产品贸易-工业机械贸易-农业与工程机械贸易-农业机械经销商，煤与消费用燃料-生物柴油"
+      }
+    },
+    {
+      "id": "product-42",
+      "type": "product",
+      "name": "机场服务设备",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-机场服务设备",
+        "unresolved": "交通基本设施-机场服务，交通基本设施-机场服务-地勤服务，交通基本设施-机场服务-地勤服务-航班起降服务，交通基本设施-机场服务-地勤服务-机场安检服务，交通基本设施-机场服务-地勤服务-地面运输服务，交通基本设施-机场服务-地勤服务-行李服务，商业服务-综合支持服务-维护服务-交通工具维护服务-航空器维修服务，交通基本设施-机场服务-其他机场服务，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁"
+      }
+    },
+    {
+      "id": "product-43",
+      "type": "product",
+      "name": "机场专用车辆",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-机场服务设备-机场专用车辆",
+        "unresolved": "交通基本设施-机场服务-地勤服务，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，机动车贸易-其他机动车贸易，机动车贸易"
+      }
+    },
+    {
+      "id": "product-44",
+      "type": "product",
+      "name": "混凝土机械",
+      "properties": {
+        "fullname": "建筑、农用机械与重型卡车-工程机械-混凝土机械",
+        "unresolved": "工业设备和产品贸易-工业机械贸易-农业与工程机械贸易，消费信贷-租赁服务，消费信贷-租赁服务-融资租赁，消费信贷-租赁服务-融资租赁-机械产品融资租赁，消费信贷-租赁服务-经营性租赁，消费信贷-租赁服务-经营性租赁-机械产品经营租赁，石油与天然气-石油与天然气的炼制和营销-石油炼制产品-成品油-柴油，建筑与工程-工业建筑工程-化工工程，建筑与工程-交通工程-公路工程，建筑与工程-交通工程-桥梁工程，建筑与工程-交通工程"
+      }
+    },
+    {
+      "id": "industry-1",
+      "type": "industry",
+      "name": "商品化工",
+      "properties": {
+        "fullname": "原材料-原材料-化学制品-商品化工"
+      }
+    },
+    {
+      "id": "industry-2",
+      "type": "industry",
+      "name": "汽车",
+      "properties": {
+        "fullname": "非日常生活消费品-汽车与汽车零部件-汽车-汽车"
+      }
+    },
+    {
+      "id": "industry-3",
+      "type": "industry",
+      "name": "轮胎与橡胶",
+      "properties": {
+        "fullname": "非日常生活消费品-汽车与汽车零部件-汽车零配件-轮胎与橡胶"
+      }
+    },
+    {
+      "id": "industry-4",
+      "type": "industry",
+      "name": "建筑、农用机械与重型卡车",
+      "properties": {
+        "fullname": "工业-资本品-机械制造-建筑、农用机械与重型卡车"
+      }
+    },
+    {
+      "id": "industry-5",
+      "type": "industry",
+      "name": "化工商品贸易",
+      "properties": {
+        "fullname": "商贸-资本品商贸-工业资本品贸易-化工商品贸易"
+      }
+    },
+    {
+      "id": "industry-6",
+      "type": "industry",
+      "name": "机动车贸易",
+      "properties": {
+        "fullname": "商贸-消费品商贸-非日常消费品商贸-机动车贸易"
+      }
+    },
+    {
+      "id": "industry-7",
+      "type": "industry",
+      "name": "消闲用品",
+      "properties": {
+        "fullname": "非日常生活消费品-耐用消费品与服装-休闲设备与用品-消闲用品"
+      }
+    },
+    {
+      "id": "industry-8",
+      "type": "industry",
+      "name": "商业服务",
+      "properties": {
+        "fullname": "工业-商业和专业服务-商业服务与商业用品-商业服务"
+      }
+    },
+    {
+      "id": "industry-9",
+      "type": "industry",
+      "name": "保险",
+      "properties": {
+        "fullname": "金融-保险-保险-保险"
+      }
+    },
+    {
+      "id": "industry-10",
+      "type": "industry",
+      "name": "石油与天然气",
+      "properties": {
+        "fullname": "能源-能源-石油、天然气与消费用燃料-石油与天然气"
+      }
+    },
+    {
+      "id": "indicator-1",
+      "type": "indicator",
+      "name": "价格",
+      "properties": {
+        "indicator_name": "价格"
+      }
+    },
+    {
+      "id": "indicator-2",
+      "type": "indicator",
+      "name": "成本",
+      "properties": {
+        "indicator_name": "成本"
+      }
+    },
+    {
+      "id": "indicator-3",
+      "type": "indicator",
+      "name": "利润",
+      "properties": {
+        "indicator_name": "利润"
+      }
+    },
+    {
+      "id": "trend-1",
+      "type": "trend",
+      "name": "上涨",
+      "properties": {
+        "direction": "上涨"
+      }
+    },
+    {
+      "id": "trend-2",
+      "type": "trend",
+      "name": "下跌",
+      "properties": {
+        "direction": "下跌"
+      }
+    },
+    {
+      "id": "event-category-1",
+      "type": "event-category",
+      "name": "价格上涨",
+      "properties": {
+        "category_name": "价格上涨"
+      }
+    },
+    {
+      "id": "transfer-0",
+      "type": "transfer",
+      "name": "20230821 资金往来",
+      "properties": {
+        "date": "20230821",
+        "amount": 102191
+      }
+    },
+    {
+      "id": "transfer-1",
+      "type": "transfer",
+      "name": "20230720 资金往来",
+      "properties": {
+        "date": "20230720",
+        "amount": 231143
+      }
+    },
+    {
+      "id": "transfer-2",
+      "type": "transfer",
+      "name": "20230504 资金往来",
+      "properties": {
+        "date": "20230504",
+        "amount": 666666
+      }
+    },
+    {
+      "id": "transfer-3",
+      "type": "transfer",
+      "name": "20230601 资金往来",
+      "properties": {
+        "date": "20230601",
+        "amount": 156347
+      }
+    },
+    {
+      "id": "transfer-4",
+      "type": "transfer",
+      "name": "20230820 资金往来",
+      "properties": {
+        "date": "20230820",
+        "amount": 544734
+      }
+    },
+    {
+      "id": "transfer-5",
+      "type": "transfer",
+      "name": "20230613 资金往来",
+      "properties": {
+        "date": "20230613",
+        "amount": 64503
+      }
+    },
+    {
+      "id": "transfer-6",
+      "type": "transfer",
+      "name": "20230724 资金往来",
+      "properties": {
+        "date": "20230724",
+        "amount": 149303
+      }
+    },
+    {
+      "id": "transfer-7",
+      "type": "transfer",
+      "name": "20230606 资金往来",
+      "properties": {
+        "date": "20230606",
+        "amount": 85113
+      }
+    },
+    {
+      "id": "transfer-8",
+      "type": "transfer",
+      "name": "20230528 资金往来",
+      "properties": {
+        "date": "20230528",
+        "amount": 2000000
+      }
+    },
+    {
+      "id": "transfer-9",
+      "type": "transfer",
+      "name": "20230725 资金往来",
+      "properties": {
+        "date": "20230725",
+        "amount": 77512
+      }
+    },
+    {
+      "id": "transfer-10",
+      "type": "transfer",
+      "name": "20230922 资金往来",
+      "properties": {
+        "date": "20230922",
+        "amount": 866566
+      }
+    },
+    {
+      "id": "transfer-11",
+      "type": "transfer",
+      "name": "20230823 资金往来",
+      "properties": {
+        "date": "20230823",
+        "amount": 1281042
+      }
+    },
+    {
+      "id": "transfer-12",
+      "type": "transfer",
+      "name": "20230709 资金往来",
+      "properties": {
+        "date": "20230709",
+        "amount": 470262
+      }
+    },
+    {
+      "id": "transfer-13",
+      "type": "transfer",
+      "name": "20230517 资金往来",
+      "properties": {
+        "date": "20230517",
+        "amount": 289694
+      }
+    },
+    {
+      "id": "transfer-14",
+      "type": "transfer",
+      "name": "20230503 资金往来",
+      "properties": {
+        "date": "20230503",
+        "amount": 370413
+      }
+    },
+    {
+      "id": "transfer-15",
+      "type": "transfer",
+      "name": "20230523 资金往来",
+      "properties": {
+        "date": "20230523",
+        "amount": 1142495
+      }
+    },
+    {
+      "id": "transfer-16",
+      "type": "transfer",
+      "name": "20231004 资金往来",
+      "properties": {
+        "date": "20231004",
+        "amount": 201085
+      }
+    },
+    {
+      "id": "transfer-17",
+      "type": "transfer",
+      "name": "20230722 资金往来",
+      "properties": {
+        "date": "20230722",
+        "amount": 221947
+      }
+    },
+    {
+      "id": "transfer-18",
+      "type": "transfer",
+      "name": "20230821 资金往来",
+      "properties": {
+        "date": "20230821",
+        "amount": 78984
+      }
+    },
+    {
+      "id": "event-1",
+      "type": "industry-event",
+      "name": "顺丁橡胶成本上涨",
+      "properties": {
+        "event_name": "顺丁橡胶成本上涨"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "type": "classified",
+      "source": "product-1",
+      "target": "industry-1"
+    },
+    {
+      "id": "link-2",
+      "type": "downstream",
+      "source": "product-1",
+      "target": "product-21"
+    },
+    {
+      "id": "link-3",
+      "type": "classified",
+      "source": "product-2",
+      "target": "industry-1"
+    },
+    {
+      "id": "link-4",
+      "type": "downstream",
+      "source": "product-2",
+      "target": "product-9"
+    },
+    {
+      "id": "link-5",
+      "type": "classified",
+      "source": "product-3",
+      "target": "industry-1"
+    },
+    {
+      "id": "link-6",
+      "type": "downstream",
+      "source": "product-3",
+      "target": "product-9"
+    },
+    {
+      "id": "link-7",
+      "type": "downstream",
+      "source": "product-3",
+      "target": "product-10"
+    },
+    {
+      "id": "link-8",
+      "type": "classified",
+      "source": "product-4",
+      "target": "industry-1"
+    },
+    {
+      "id": "link-9",
+      "type": "downstream",
+      "source": "product-4",
+      "target": "product-10"
+    },
+    {
+      "id": "link-10",
+      "type": "downstream",
+      "source": "product-4",
+      "target": "product-14"
+    },
+    {
+      "id": "link-11",
+      "type": "downstream",
+      "source": "product-4",
+      "target": "product-15"
+    },
+    {
+      "id": "link-12",
+      "type": "downstream",
+      "source": "product-4",
+      "target": "product-11"
+    },
+    {
+      "id": "link-13",
+      "type": "downstream",
+      "source": "product-4",
+      "target": "product-16"
+    },
+    {
+      "id": "link-14",
+      "type": "downstream",
+      "source": "product-4",
+      "target": "product-17"
+    },
+    {
+      "id": "link-15",
+      "type": "classified",
+      "source": "product-5",
+      "target": "industry-2"
+    },
+    {
+      "id": "link-16",
+      "type": "downstream",
+      "source": "product-5",
+      "target": "product-26"
+    },
+    {
+      "id": "link-17",
+      "type": "downstream",
+      "source": "product-5",
+      "target": "product-31"
+    },
+    {
+      "id": "link-18",
+      "type": "classified",
+      "source": "product-6",
+      "target": "industry-2"
+    },
+    {
+      "id": "link-19",
+      "type": "downstream",
+      "source": "product-6",
+      "target": "product-26"
+    },
+    {
+      "id": "link-20",
+      "type": "downstream",
+      "source": "product-6",
+      "target": "product-31"
+    },
+    {
+      "id": "link-21",
+      "type": "classified",
+      "source": "product-7",
+      "target": "industry-2"
+    },
+    {
+      "id": "link-22",
+      "type": "downstream",
+      "source": "product-7",
+      "target": "product-26"
+    },
+    {
+      "id": "link-23",
+      "type": "downstream",
+      "source": "product-7",
+      "target": "product-31"
+    },
+    {
+      "id": "link-24",
+      "type": "classified",
+      "source": "product-8",
+      "target": "industry-2"
+    },
+    {
+      "id": "link-25",
+      "type": "downstream",
+      "source": "product-8",
+      "target": "product-26"
+    },
+    {
+      "id": "link-26",
+      "type": "downstream",
+      "source": "product-8",
+      "target": "product-31"
+    },
+    {
+      "id": "link-27",
+      "type": "classified",
+      "source": "product-9",
+      "target": "industry-3"
+    },
+    {
+      "id": "link-28",
+      "type": "downstream",
+      "source": "product-9",
+      "target": "product-18"
+    },
+    {
+      "id": "link-29",
+      "type": "downstream",
+      "source": "product-9",
+      "target": "product-20"
+    },
+    {
+      "id": "link-30",
+      "type": "downstream",
+      "source": "product-9",
+      "target": "product-32"
+    },
+    {
+      "id": "link-31",
+      "type": "downstream",
+      "source": "product-9",
+      "target": "product-5"
+    },
+    {
+      "id": "link-32",
+      "type": "downstream",
+      "source": "product-9",
+      "target": "product-37"
+    },
+    {
+      "id": "link-33",
+      "type": "downstream",
+      "source": "product-9",
+      "target": "product-40"
+    },
+    {
+      "id": "link-34",
+      "type": "classified",
+      "source": "product-10",
+      "target": "industry-3"
+    },
+    {
+      "id": "link-35",
+      "type": "downstream",
+      "source": "product-10",
+      "target": "product-18"
+    },
+    {
+      "id": "link-36",
+      "type": "downstream",
+      "source": "product-10",
+      "target": "product-20"
+    },
+    {
+      "id": "link-37",
+      "type": "downstream",
+      "source": "product-10",
+      "target": "product-22"
+    },
+    {
+      "id": "link-38",
+      "type": "downstream",
+      "source": "product-10",
+      "target": "product-32"
+    },
+    {
+      "id": "link-39",
+      "type": "downstream",
+      "source": "product-10",
+      "target": "product-5"
+    },
+    {
+      "id": "link-40",
+      "type": "downstream",
+      "source": "product-10",
+      "target": "product-37"
+    },
+    {
+      "id": "link-41",
+      "type": "downstream",
+      "source": "product-10",
+      "target": "product-40"
+    },
+    {
+      "id": "link-42",
+      "type": "downstream",
+      "source": "product-10",
+      "target": "product-43"
+    },
+    {
+      "id": "link-43",
+      "type": "classified",
+      "source": "product-11",
+      "target": "industry-3"
+    },
+    {
+      "id": "link-44",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-13"
+    },
+    {
+      "id": "link-45",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-8"
+    },
+    {
+      "id": "link-46",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-7"
+    },
+    {
+      "id": "link-47",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-35"
+    },
+    {
+      "id": "link-48",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-38"
+    },
+    {
+      "id": "link-49",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-39"
+    },
+    {
+      "id": "link-50",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-40"
+    },
+    {
+      "id": "link-51",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-41"
+    },
+    {
+      "id": "link-52",
+      "type": "downstream",
+      "source": "product-11",
+      "target": "product-44"
+    },
+    {
+      "id": "link-53",
+      "type": "classified",
+      "source": "product-12",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-54",
+      "type": "classified",
+      "source": "product-13",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-55",
+      "type": "classified",
+      "source": "product-14",
+      "target": "industry-3"
+    },
+    {
+      "id": "link-56",
+      "type": "classified",
+      "source": "product-15",
+      "target": "industry-3"
+    },
+    {
+      "id": "link-57",
+      "type": "downstream",
+      "source": "product-15",
+      "target": "product-36"
+    },
+    {
+      "id": "link-58",
+      "type": "downstream",
+      "source": "product-15",
+      "target": "product-32"
+    },
+    {
+      "id": "link-59",
+      "type": "downstream",
+      "source": "product-15",
+      "target": "product-37"
+    },
+    {
+      "id": "link-60",
+      "type": "downstream",
+      "source": "product-15",
+      "target": "product-38"
+    },
+    {
+      "id": "link-61",
+      "type": "classified",
+      "source": "product-16",
+      "target": "industry-3"
+    },
+    {
+      "id": "link-62",
+      "type": "downstream",
+      "source": "product-16",
+      "target": "product-13"
+    },
+    {
+      "id": "link-63",
+      "type": "downstream",
+      "source": "product-16",
+      "target": "product-39"
+    },
+    {
+      "id": "link-64",
+      "type": "classified",
+      "source": "product-17",
+      "target": "industry-3"
+    },
+    {
+      "id": "link-65",
+      "type": "downstream",
+      "source": "product-17",
+      "target": "product-18"
+    },
+    {
+      "id": "link-66",
+      "type": "downstream",
+      "source": "product-17",
+      "target": "product-20"
+    },
+    {
+      "id": "link-67",
+      "type": "classified",
+      "source": "product-18",
+      "target": "industry-2"
+    },
+    {
+      "id": "link-68",
+      "type": "downstream",
+      "source": "product-18",
+      "target": "product-26"
+    },
+    {
+      "id": "link-69",
+      "type": "downstream",
+      "source": "product-18",
+      "target": "product-31"
+    },
+    {
+      "id": "link-70",
+      "type": "classified",
+      "source": "product-19",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-71",
+      "type": "classified",
+      "source": "product-20",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-72",
+      "type": "classified",
+      "source": "product-21",
+      "target": "industry-7"
+    },
+    {
+      "id": "link-73",
+      "type": "classified",
+      "source": "product-22",
+      "target": "industry-7"
+    },
+    {
+      "id": "link-74",
+      "type": "classified",
+      "source": "product-23",
+      "target": "industry-8"
+    },
+    {
+      "id": "link-75",
+      "type": "classified",
+      "source": "product-24",
+      "target": "industry-9"
+    },
+    {
+      "id": "link-76",
+      "type": "classified",
+      "source": "product-25",
+      "target": "industry-9"
+    },
+    {
+      "id": "link-77",
+      "type": "classified",
+      "source": "product-26",
+      "target": "industry-9"
+    },
+    {
+      "id": "link-78",
+      "type": "classified",
+      "source": "product-27",
+      "target": "industry-10"
+    },
+    {
+      "id": "link-79",
+      "type": "downstream",
+      "source": "product-27",
+      "target": "product-1"
+    },
+    {
+      "id": "link-80",
+      "type": "classified",
+      "source": "product-28",
+      "target": "industry-10"
+    },
+    {
+      "id": "link-81",
+      "type": "classified",
+      "source": "product-29",
+      "target": "industry-10"
+    },
+    {
+      "id": "link-82",
+      "type": "classified",
+      "source": "product-30",
+      "target": "industry-10"
+    },
+    {
+      "id": "link-83",
+      "type": "classified",
+      "source": "product-31",
+      "target": "industry-10"
+    },
+    {
+      "id": "link-84",
+      "type": "classified",
+      "source": "product-32",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-85",
+      "type": "classified",
+      "source": "product-33",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-86",
+      "type": "classified",
+      "source": "product-34",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-87",
+      "type": "classified",
+      "source": "product-35",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-88",
+      "type": "classified",
+      "source": "product-36",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-89",
+      "type": "classified",
+      "source": "product-37",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-90",
+      "type": "classified",
+      "source": "product-38",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-91",
+      "type": "classified",
+      "source": "product-39",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-92",
+      "type": "classified",
+      "source": "product-40",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-93",
+      "type": "classified",
+      "source": "product-41",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-94",
+      "type": "classified",
+      "source": "product-42",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-95",
+      "type": "classified",
+      "source": "product-43",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-96",
+      "type": "classified",
+      "source": "product-44",
+      "target": "industry-4"
+    },
+    {
+      "id": "link-97",
+      "type": "operates",
+      "source": "company-1",
+      "target": "product-4"
+    },
+    {
+      "id": "link-98",
+      "type": "operates",
+      "source": "company-2",
+      "target": "product-7"
+    },
+    {
+      "id": "link-99",
+      "type": "operates",
+      "source": "company-2",
+      "target": "product-8"
+    },
+    {
+      "id": "link-100",
+      "type": "operates",
+      "source": "company-3",
+      "target": "product-10"
+    },
+    {
+      "id": "link-101",
+      "type": "operates",
+      "source": "company-3",
+      "target": "product-11"
+    },
+    {
+      "id": "link-102",
+      "type": "operates",
+      "source": "company-4",
+      "target": "product-40"
+    },
+    {
+      "id": "link-103",
+      "type": "operates",
+      "source": "company-4",
+      "target": "product-26"
+    },
+    {
+      "id": "link-104",
+      "type": "operates",
+      "source": "company-4",
+      "target": "product-12"
+    },
+    {
+      "id": "link-105",
+      "type": "operates",
+      "source": "company-4",
+      "target": "product-10"
+    },
+    {
+      "id": "link-106",
+      "type": "operates",
+      "source": "company-4",
+      "target": "product-23"
+    },
+    {
+      "id": "link-107",
+      "type": "operates",
+      "source": "company-5",
+      "target": "product-5"
+    },
+    {
+      "id": "link-108",
+      "type": "operates",
+      "source": "company-5",
+      "target": "product-44"
+    },
+    {
+      "id": "link-109",
+      "type": "operates",
+      "source": "company-5",
+      "target": "product-10"
+    },
+    {
+      "id": "link-110",
+      "type": "operates",
+      "source": "company-6",
+      "target": "product-9"
+    },
+    {
+      "id": "link-111",
+      "type": "operates",
+      "source": "company-7",
+      "target": "product-14"
+    },
+    {
+      "id": "link-112",
+      "type": "operates",
+      "source": "company-8",
+      "target": "product-3"
+    },
+    {
+      "id": "link-113",
+      "type": "operates",
+      "source": "company-8",
+      "target": "product-27"
+    },
+    {
+      "id": "link-114",
+      "type": "operates",
+      "source": "company-8",
+      "target": "product-9"
+    },
+    {
+      "id": "link-115",
+      "type": "operates",
+      "source": "company-8",
+      "target": "product-36"
+    },
+    {
+      "id": "link-116",
+      "type": "operates",
+      "source": "company-9",
+      "target": "product-36"
+    },
+    {
+      "id": "link-117",
+      "type": "operates",
+      "source": "company-9",
+      "target": "product-8"
+    },
+    {
+      "id": "link-118",
+      "type": "operates",
+      "source": "company-9",
+      "target": "product-34"
+    },
+    {
+      "id": "link-119",
+      "type": "operates",
+      "source": "company-10",
+      "target": "product-7"
+    },
+    {
+      "id": "link-120",
+      "type": "operates",
+      "source": "company-10",
+      "target": "product-5"
+    },
+    {
+      "id": "link-121",
+      "type": "operates",
+      "source": "company-10",
+      "target": "product-13"
+    },
+    {
+      "id": "link-122",
+      "type": "operates",
+      "source": "company-11",
+      "target": "product-12"
+    },
+    {
+      "id": "link-123",
+      "type": "operates",
+      "source": "company-12",
+      "target": "product-36"
+    },
+    {
+      "id": "link-124",
+      "type": "operates",
+      "source": "company-12",
+      "target": "product-22"
+    },
+    {
+      "id": "link-125",
+      "type": "operates",
+      "source": "company-12",
+      "target": "product-9"
+    },
+    {
+      "id": "link-126",
+      "type": "operates",
+      "source": "company-13",
+      "target": "product-23"
+    },
+    {
+      "id": "link-127",
+      "type": "operates",
+      "source": "company-13",
+      "target": "product-10"
+    },
+    {
+      "id": "link-128",
+      "type": "operates",
+      "source": "company-13",
+      "target": "product-1"
+    },
+    {
+      "id": "link-129",
+      "type": "operates",
+      "source": "company-14",
+      "target": "product-14"
+    },
+    {
+      "id": "link-130",
+      "type": "operates",
+      "source": "company-14",
+      "target": "product-10"
+    },
+    {
+      "id": "link-131",
+      "type": "operates",
+      "source": "company-14",
+      "target": "product-34"
+    },
+    {
+      "id": "link-132",
+      "type": "operates",
+      "source": "company-15",
+      "target": "product-38"
+    },
+    {
+      "id": "link-133",
+      "type": "operates",
+      "source": "company-15",
+      "target": "product-1"
+    },
+    {
+      "id": "link-134",
+      "type": "operates",
+      "source": "company-16",
+      "target": "product-40"
+    },
+    {
+      "id": "link-135",
+      "type": "operates",
+      "source": "company-16",
+      "target": "product-33"
+    },
+    {
+      "id": "link-136",
+      "type": "operates",
+      "source": "company-16",
+      "target": "product-39"
+    },
+    {
+      "id": "link-137",
+      "type": "operates",
+      "source": "company-16",
+      "target": "product-30"
+    },
+    {
+      "id": "link-138",
+      "type": "operates",
+      "source": "company-16",
+      "target": "product-10"
+    },
+    {
+      "id": "link-139",
+      "type": "operates",
+      "source": "company-17",
+      "target": "product-12"
+    },
+    {
+      "id": "link-140",
+      "type": "operates",
+      "source": "company-18",
+      "target": "product-22"
+    },
+    {
+      "id": "link-141",
+      "type": "operates",
+      "source": "company-18",
+      "target": "product-10"
+    },
+    {
+      "id": "link-142",
+      "type": "operates",
+      "source": "company-18",
+      "target": "product-23"
+    },
+    {
+      "id": "link-143",
+      "type": "operates",
+      "source": "company-18",
+      "target": "product-26"
+    },
+    {
+      "id": "link-144",
+      "type": "operates",
+      "source": "company-18",
+      "target": "product-27"
+    },
+    {
+      "id": "link-145",
+      "type": "operates",
+      "source": "company-19",
+      "target": "product-9"
+    },
+    {
+      "id": "link-146",
+      "type": "operates",
+      "source": "company-19",
+      "target": "product-36"
+    },
+    {
+      "id": "link-147",
+      "type": "operates",
+      "source": "company-19",
+      "target": "product-28"
+    },
+    {
+      "id": "link-148",
+      "type": "operates",
+      "source": "company-20",
+      "target": "product-21"
+    },
+    {
+      "id": "link-149",
+      "type": "operates",
+      "source": "company-21",
+      "target": "product-21"
+    },
+    {
+      "id": "link-150",
+      "type": "operates",
+      "source": "company-22",
+      "target": "product-10"
+    },
+    {
+      "id": "link-151",
+      "type": "operates",
+      "source": "company-22",
+      "target": "product-12"
+    },
+    {
+      "id": "link-152",
+      "type": "operates",
+      "source": "company-23",
+      "target": "product-34"
+    },
+    {
+      "id": "link-153",
+      "type": "operates",
+      "source": "company-23",
+      "target": "product-5"
+    },
+    {
+      "id": "link-154",
+      "type": "operates",
+      "source": "company-24",
+      "target": "product-25"
+    },
+    {
+      "id": "link-155",
+      "type": "operates",
+      "source": "company-24",
+      "target": "product-30"
+    },
+    {
+      "id": "link-156",
+      "type": "operates",
+      "source": "company-24",
+      "target": "product-10"
+    },
+    {
+      "id": "link-157",
+      "type": "operates",
+      "source": "company-25",
+      "target": "product-5"
+    },
+    {
+      "id": "link-158",
+      "type": "operates",
+      "source": "company-25",
+      "target": "product-20"
+    },
+    {
+      "id": "link-159",
+      "type": "operates",
+      "source": "company-25",
+      "target": "product-17"
+    },
+    {
+      "id": "link-160",
+      "type": "operates",
+      "source": "company-26",
+      "target": "product-40"
+    },
+    {
+      "id": "link-161",
+      "type": "operates",
+      "source": "company-27",
+      "target": "product-10"
+    },
+    {
+      "id": "link-162",
+      "type": "operates",
+      "source": "company-28",
+      "target": "product-12"
+    },
+    {
+      "id": "link-163",
+      "type": "operates",
+      "source": "company-28",
+      "target": "product-4"
+    },
+    {
+      "id": "link-164",
+      "type": "operates",
+      "source": "company-29",
+      "target": "product-3"
+    },
+    {
+      "id": "link-165",
+      "type": "operates",
+      "source": "company-29",
+      "target": "product-12"
+    },
+    {
+      "id": "link-166",
+      "type": "operates",
+      "source": "company-29",
+      "target": "product-36"
+    },
+    {
+      "id": "link-167",
+      "type": "operates",
+      "source": "company-30",
+      "target": "product-7"
+    },
+    {
+      "id": "link-168",
+      "type": "operates",
+      "source": "company-30",
+      "target": "product-36"
+    },
+    {
+      "id": "link-169",
+      "type": "operates",
+      "source": "company-30",
+      "target": "product-12"
+    },
+    {
+      "id": "link-170",
+      "type": "operates",
+      "source": "company-30",
+      "target": "product-44"
+    },
+    {
+      "id": "link-171",
+      "type": "operates",
+      "source": "company-31",
+      "target": "product-16"
+    },
+    {
+      "id": "link-172",
+      "type": "operates",
+      "source": "company-31",
+      "target": "product-9"
+    },
+    {
+      "id": "link-173",
+      "type": "operates",
+      "source": "company-31",
+      "target": "product-10"
+    },
+    {
+      "id": "link-174",
+      "type": "operates",
+      "source": "company-31",
+      "target": "product-34"
+    },
+    {
+      "id": "link-175",
+      "type": "operates",
+      "source": "company-32",
+      "target": "product-23"
+    },
+    {
+      "id": "link-176",
+      "type": "operates",
+      "source": "company-32",
+      "target": "product-21"
+    },
+    {
+      "id": "link-177",
+      "type": "operates",
+      "source": "company-32",
+      "target": "product-33"
+    },
+    {
+      "id": "link-178",
+      "type": "operates",
+      "source": "company-32",
+      "target": "product-40"
+    },
+    {
+      "id": "link-179",
+      "type": "operates",
+      "source": "company-33",
+      "target": "product-9"
+    },
+    {
+      "id": "link-180",
+      "type": "operates",
+      "source": "company-34",
+      "target": "product-10"
+    },
+    {
+      "id": "link-181",
+      "type": "operates",
+      "source": "company-35",
+      "target": "product-29"
+    },
+    {
+      "id": "link-182",
+      "type": "operates",
+      "source": "company-35",
+      "target": "product-17"
+    },
+    {
+      "id": "link-183",
+      "type": "operates",
+      "source": "company-36",
+      "target": "product-10"
+    },
+    {
+      "id": "link-184",
+      "type": "operates",
+      "source": "company-36",
+      "target": "product-12"
+    },
+    {
+      "id": "link-185",
+      "type": "operates",
+      "source": "company-36",
+      "target": "product-9"
+    },
+    {
+      "id": "link-186",
+      "type": "operates",
+      "source": "company-36",
+      "target": "product-36"
+    },
+    {
+      "id": "link-187",
+      "type": "operates",
+      "source": "company-37",
+      "target": "product-12"
+    },
+    {
+      "id": "link-188",
+      "type": "operates",
+      "source": "company-37",
+      "target": "product-28"
+    },
+    {
+      "id": "link-189",
+      "type": "operates",
+      "source": "company-38",
+      "target": "product-6"
+    },
+    {
+      "id": "link-190",
+      "type": "operates",
+      "source": "company-38",
+      "target": "product-28"
+    },
+    {
+      "id": "link-191",
+      "type": "operates",
+      "source": "company-38",
+      "target": "product-33"
+    },
+    {
+      "id": "link-192",
+      "type": "operates",
+      "source": "company-39",
+      "target": "product-9"
+    },
+    {
+      "id": "link-193",
+      "type": "operates",
+      "source": "company-39",
+      "target": "product-19"
+    },
+    {
+      "id": "link-194",
+      "type": "operates",
+      "source": "company-40",
+      "target": "product-6"
+    },
+    {
+      "id": "link-195",
+      "type": "operates",
+      "source": "company-41",
+      "target": "product-12"
+    },
+    {
+      "id": "link-196",
+      "type": "operates",
+      "source": "company-41",
+      "target": "product-35"
+    },
+    {
+      "id": "link-197",
+      "type": "operates",
+      "source": "company-41",
+      "target": "product-31"
+    },
+    {
+      "id": "link-198",
+      "type": "operates",
+      "source": "company-41",
+      "target": "product-17"
+    },
+    {
+      "id": "link-199",
+      "type": "operates",
+      "source": "company-41",
+      "target": "product-5"
+    },
+    {
+      "id": "link-200",
+      "type": "operates",
+      "source": "company-42",
+      "target": "product-39"
+    },
+    {
+      "id": "link-201",
+      "type": "operates",
+      "source": "company-42",
+      "target": "product-10"
+    },
+    {
+      "id": "link-202",
+      "type": "operates",
+      "source": "company-42",
+      "target": "product-12"
+    },
+    {
+      "id": "link-203",
+      "type": "operates",
+      "source": "company-43",
+      "target": "product-12"
+    },
+    {
+      "id": "link-204",
+      "type": "operates",
+      "source": "company-43",
+      "target": "product-14"
+    },
+    {
+      "id": "link-205",
+      "type": "operates",
+      "source": "company-43",
+      "target": "product-6"
+    },
+    {
+      "id": "link-206",
+      "type": "operates",
+      "source": "company-44",
+      "target": "product-12"
+    },
+    {
+      "id": "link-207",
+      "type": "operates",
+      "source": "company-44",
+      "target": "product-42"
+    },
+    {
+      "id": "link-208",
+      "type": "operates",
+      "source": "company-44",
+      "target": "product-26"
+    },
+    {
+      "id": "link-209",
+      "type": "operates",
+      "source": "company-44",
+      "target": "product-23"
+    },
+    {
+      "id": "link-210",
+      "type": "operates",
+      "source": "company-45",
+      "target": "product-23"
+    },
+    {
+      "id": "link-211",
+      "type": "operates",
+      "source": "company-45",
+      "target": "product-9"
+    },
+    {
+      "id": "link-212",
+      "type": "operates",
+      "source": "company-45",
+      "target": "product-34"
+    },
+    {
+      "id": "link-213",
+      "type": "operates",
+      "source": "company-46",
+      "target": "product-10"
+    },
+    {
+      "id": "link-214",
+      "type": "operates",
+      "source": "company-47",
+      "target": "product-35"
+    },
+    {
+      "id": "link-215",
+      "type": "operates",
+      "source": "company-47",
+      "target": "product-30"
+    },
+    {
+      "id": "link-216",
+      "type": "operates",
+      "source": "company-48",
+      "target": "product-24"
+    },
+    {
+      "id": "link-217",
+      "type": "operates",
+      "source": "company-48",
+      "target": "product-38"
+    },
+    {
+      "id": "link-218",
+      "type": "operates",
+      "source": "company-48",
+      "target": "product-40"
+    },
+    {
+      "id": "link-219",
+      "type": "operates",
+      "source": "company-49",
+      "target": "product-9"
+    },
+    {
+      "id": "link-220",
+      "type": "operates",
+      "source": "company-49",
+      "target": "product-7"
+    },
+    {
+      "id": "link-221",
+      "type": "operates",
+      "source": "company-49",
+      "target": "product-12"
+    },
+    {
+      "id": "link-222",
+      "type": "operates",
+      "source": "company-50",
+      "target": "product-2"
+    },
+    {
+      "id": "link-223",
+      "type": "operates",
+      "source": "company-50",
+      "target": "product-12"
+    },
+    {
+      "id": "link-224",
+      "type": "operates",
+      "source": "company-51",
+      "target": "product-28"
+    },
+    {
+      "id": "link-225",
+      "type": "operates",
+      "source": "company-51",
+      "target": "product-9"
+    },
+    {
+      "id": "link-226",
+      "type": "operates",
+      "source": "company-52",
+      "target": "product-27"
+    },
+    {
+      "id": "link-227",
+      "type": "operates",
+      "source": "company-53",
+      "target": "product-12"
+    },
+    {
+      "id": "link-228",
+      "type": "operates",
+      "source": "company-53",
+      "target": "product-17"
+    },
+    {
+      "id": "link-229",
+      "type": "operates",
+      "source": "company-53",
+      "target": "product-38"
+    },
+    {
+      "id": "link-230",
+      "type": "operates",
+      "source": "company-54",
+      "target": "product-9"
+    },
+    {
+      "id": "link-231",
+      "type": "operates",
+      "source": "company-54",
+      "target": "product-16"
+    },
+    {
+      "id": "link-232",
+      "type": "operates",
+      "source": "company-54",
+      "target": "product-6"
+    },
+    {
+      "id": "link-233",
+      "type": "operates",
+      "source": "company-54",
+      "target": "product-12"
+    },
+    {
+      "id": "link-234",
+      "type": "operates",
+      "source": "company-54",
+      "target": "product-38"
+    },
+    {
+      "id": "link-235",
+      "type": "operates",
+      "source": "company-55",
+      "target": "product-36"
+    },
+    {
+      "id": "link-236",
+      "type": "operates",
+      "source": "company-55",
+      "target": "product-32"
+    },
+    {
+      "id": "link-237",
+      "type": "operates",
+      "source": "company-56",
+      "target": "product-4"
+    },
+    {
+      "id": "link-238",
+      "type": "operates",
+      "source": "company-56",
+      "target": "product-9"
+    },
+    {
+      "id": "link-239",
+      "type": "operates",
+      "source": "company-56",
+      "target": "product-12"
+    },
+    {
+      "id": "link-240",
+      "type": "operates",
+      "source": "company-56",
+      "target": "product-34"
+    },
+    {
+      "id": "link-241",
+      "type": "operates",
+      "source": "company-57",
+      "target": "product-40"
+    },
+    {
+      "id": "link-242",
+      "type": "operates",
+      "source": "company-58",
+      "target": "product-3"
+    },
+    {
+      "id": "link-243",
+      "type": "operates",
+      "source": "company-58",
+      "target": "product-34"
+    },
+    {
+      "id": "link-244",
+      "type": "operates",
+      "source": "company-59",
+      "target": "product-35"
+    },
+    {
+      "id": "link-245",
+      "type": "operates",
+      "source": "company-59",
+      "target": "product-40"
+    },
+    {
+      "id": "link-246",
+      "type": "operates",
+      "source": "company-59",
+      "target": "product-13"
+    },
+    {
+      "id": "link-247",
+      "type": "operates",
+      "source": "company-59",
+      "target": "product-14"
+    },
+    {
+      "id": "link-248",
+      "type": "operates",
+      "source": "company-60",
+      "target": "product-32"
+    },
+    {
+      "id": "link-249",
+      "type": "operates",
+      "source": "company-61",
+      "target": "product-18"
+    },
+    {
+      "id": "link-250",
+      "type": "operates",
+      "source": "company-61",
+      "target": "product-10"
+    },
+    {
+      "id": "link-251",
+      "type": "operates",
+      "source": "company-61",
+      "target": "product-12"
+    },
+    {
+      "id": "link-252",
+      "type": "operates",
+      "source": "company-62",
+      "target": "product-9"
+    },
+    {
+      "id": "link-253",
+      "type": "operates",
+      "source": "company-62",
+      "target": "product-15"
+    },
+    {
+      "id": "link-254",
+      "type": "operates",
+      "source": "company-62",
+      "target": "product-29"
+    },
+    {
+      "id": "link-255",
+      "type": "operates",
+      "source": "company-62",
+      "target": "product-25"
+    },
+    {
+      "id": "link-256",
+      "type": "operates",
+      "source": "company-62",
+      "target": "product-5"
+    },
+    {
+      "id": "link-257",
+      "type": "operates",
+      "source": "company-63",
+      "target": "product-12"
+    },
+    {
+      "id": "link-258",
+      "type": "operates",
+      "source": "company-64",
+      "target": "product-21"
+    },
+    {
+      "id": "link-259",
+      "type": "operates",
+      "source": "company-65",
+      "target": "product-12"
+    },
+    {
+      "id": "link-260",
+      "type": "operates",
+      "source": "company-65",
+      "target": "product-33"
+    },
+    {
+      "id": "link-261",
+      "type": "operates",
+      "source": "company-65",
+      "target": "product-6"
+    },
+    {
+      "id": "link-262",
+      "type": "operates",
+      "source": "company-65",
+      "target": "product-23"
+    },
+    {
+      "id": "link-263",
+      "type": "operates",
+      "source": "company-66",
+      "target": "product-10"
+    },
+    {
+      "id": "link-264",
+      "type": "operates",
+      "source": "company-66",
+      "target": "product-12"
+    },
+    {
+      "id": "link-265",
+      "type": "operates",
+      "source": "company-66",
+      "target": "product-44"
+    },
+    {
+      "id": "link-266",
+      "type": "operates",
+      "source": "company-67",
+      "target": "product-37"
+    },
+    {
+      "id": "link-267",
+      "type": "operates",
+      "source": "company-67",
+      "target": "product-9"
+    },
+    {
+      "id": "link-268",
+      "type": "operates",
+      "source": "company-68",
+      "target": "product-6"
+    },
+    {
+      "id": "link-269",
+      "type": "operates",
+      "source": "company-68",
+      "target": "product-42"
+    },
+    {
+      "id": "link-270",
+      "type": "operates",
+      "source": "company-68",
+      "target": "product-36"
+    },
+    {
+      "id": "link-271",
+      "type": "operates",
+      "source": "company-68",
+      "target": "product-18"
+    },
+    {
+      "id": "link-272",
+      "type": "operates",
+      "source": "company-69",
+      "target": "product-10"
+    },
+    {
+      "id": "link-273",
+      "type": "operates",
+      "source": "company-70",
+      "target": "product-21"
+    },
+    {
+      "id": "link-274",
+      "type": "operates",
+      "source": "company-71",
+      "target": "product-33"
+    },
+    {
+      "id": "link-275",
+      "type": "operates",
+      "source": "company-71",
+      "target": "product-5"
+    },
+    {
+      "id": "link-276",
+      "type": "operates",
+      "source": "company-71",
+      "target": "product-22"
+    },
+    {
+      "id": "link-277",
+      "type": "operates",
+      "source": "company-72",
+      "target": "product-24"
+    },
+    {
+      "id": "link-278",
+      "type": "operates",
+      "source": "company-72",
+      "target": "product-26"
+    },
+    {
+      "id": "link-279",
+      "type": "operates",
+      "source": "company-72",
+      "target": "product-17"
+    },
+    {
+      "id": "link-280",
+      "type": "operates",
+      "source": "company-73",
+      "target": "product-6"
+    },
+    {
+      "id": "link-281",
+      "type": "operates",
+      "source": "company-73",
+      "target": "product-24"
+    },
+    {
+      "id": "link-282",
+      "type": "operates",
+      "source": "company-74",
+      "target": "product-9"
+    },
+    {
+      "id": "link-283",
+      "type": "operates",
+      "source": "company-75",
+      "target": "product-5"
+    },
+    {
+      "id": "link-284",
+      "type": "operates",
+      "source": "company-76",
+      "target": "product-5"
+    },
+    {
+      "id": "link-285",
+      "type": "operates",
+      "source": "company-76",
+      "target": "product-2"
+    },
+    {
+      "id": "link-286",
+      "type": "operates",
+      "source": "company-76",
+      "target": "product-10"
+    },
+    {
+      "id": "link-287",
+      "type": "operates",
+      "source": "company-77",
+      "target": "product-25"
+    },
+    {
+      "id": "link-288",
+      "type": "operates",
+      "source": "company-77",
+      "target": "product-28"
+    },
+    {
+      "id": "link-289",
+      "type": "operates",
+      "source": "company-77",
+      "target": "product-12"
+    },
+    {
+      "id": "link-290",
+      "type": "operates",
+      "source": "company-78",
+      "target": "product-5"
+    },
+    {
+      "id": "link-291",
+      "type": "operates",
+      "source": "company-78",
+      "target": "product-24"
+    },
+    {
+      "id": "link-292",
+      "type": "operates",
+      "source": "company-79",
+      "target": "product-34"
+    },
+    {
+      "id": "link-293",
+      "type": "operates",
+      "source": "company-79",
+      "target": "product-15"
+    },
+    {
+      "id": "link-294",
+      "type": "operates",
+      "source": "company-79",
+      "target": "product-5"
+    },
+    {
+      "id": "link-295",
+      "type": "operates",
+      "source": "company-80",
+      "target": "product-40"
+    },
+    {
+      "id": "link-296",
+      "type": "operates",
+      "source": "company-80",
+      "target": "product-2"
+    },
+    {
+      "id": "link-297",
+      "type": "operates",
+      "source": "company-80",
+      "target": "product-10"
+    },
+    {
+      "id": "link-298",
+      "type": "operates",
+      "source": "company-80",
+      "target": "product-12"
+    },
+    {
+      "id": "link-299",
+      "type": "operates",
+      "source": "company-81",
+      "target": "product-22"
+    },
+    {
+      "id": "link-300",
+      "type": "operates",
+      "source": "company-82",
+      "target": "product-37"
+    },
+    {
+      "id": "link-301",
+      "type": "operates",
+      "source": "company-82",
+      "target": "product-24"
+    },
+    {
+      "id": "link-302",
+      "type": "operates",
+      "source": "company-82",
+      "target": "product-34"
+    },
+    {
+      "id": "link-303",
+      "type": "operates",
+      "source": "company-83",
+      "target": "product-12"
+    },
+    {
+      "id": "link-304",
+      "type": "operates",
+      "source": "company-83",
+      "target": "product-24"
+    },
+    {
+      "id": "link-305",
+      "type": "operates",
+      "source": "company-83",
+      "target": "product-29"
+    },
+    {
+      "id": "link-306",
+      "type": "operates",
+      "source": "company-84",
+      "target": "product-33"
+    },
+    {
+      "id": "link-307",
+      "type": "operates",
+      "source": "company-84",
+      "target": "product-39"
+    },
+    {
+      "id": "link-308",
+      "type": "operates",
+      "source": "company-85",
+      "target": "product-28"
+    },
+    {
+      "id": "link-309",
+      "type": "operates",
+      "source": "company-86",
+      "target": "product-33"
+    },
+    {
+      "id": "link-310",
+      "type": "operates",
+      "source": "company-86",
+      "target": "product-5"
+    },
+    {
+      "id": "link-311",
+      "type": "operates",
+      "source": "company-86",
+      "target": "product-34"
+    },
+    {
+      "id": "link-312",
+      "type": "operates",
+      "source": "company-86",
+      "target": "product-10"
+    },
+    {
+      "id": "link-313",
+      "type": "operates",
+      "source": "company-86",
+      "target": "product-11"
+    },
+    {
+      "id": "link-314",
+      "type": "operates",
+      "source": "company-87",
+      "target": "product-8"
+    },
+    {
+      "id": "link-315",
+      "type": "operates",
+      "source": "company-87",
+      "target": "product-44"
+    },
+    {
+      "id": "link-316",
+      "type": "operates",
+      "source": "company-88",
+      "target": "product-10"
+    },
+    {
+      "id": "link-317",
+      "type": "operates",
+      "source": "company-89",
+      "target": "product-12"
+    },
+    {
+      "id": "link-318",
+      "type": "operates",
+      "source": "company-89",
+      "target": "product-34"
+    },
+    {
+      "id": "link-319",
+      "type": "operates",
+      "source": "company-90",
+      "target": "product-40"
+    },
+    {
+      "id": "link-320",
+      "type": "operates",
+      "source": "company-90",
+      "target": "product-5"
+    },
+    {
+      "id": "link-321",
+      "type": "operates",
+      "source": "company-90",
+      "target": "product-10"
+    },
+    {
+      "id": "link-322",
+      "type": "operates",
+      "source": "company-90",
+      "target": "product-12"
+    },
+    {
+      "id": "link-323",
+      "type": "operates",
+      "source": "company-91",
+      "target": "product-9"
+    },
+    {
+      "id": "link-324",
+      "type": "operates",
+      "source": "company-91",
+      "target": "product-33"
+    },
+    {
+      "id": "link-325",
+      "type": "operates",
+      "source": "company-91",
+      "target": "product-5"
+    },
+    {
+      "id": "link-326",
+      "type": "operates",
+      "source": "company-91",
+      "target": "product-34"
+    },
+    {
+      "id": "link-327",
+      "type": "operates",
+      "source": "company-92",
+      "target": "product-7"
+    },
+    {
+      "id": "link-328",
+      "type": "operates",
+      "source": "company-92",
+      "target": "product-12"
+    },
+    {
+      "id": "link-329",
+      "type": "operates",
+      "source": "company-93",
+      "target": "product-44"
+    },
+    {
+      "id": "link-330",
+      "type": "operates",
+      "source": "company-93",
+      "target": "product-43"
+    },
+    {
+      "id": "link-331",
+      "type": "operates",
+      "source": "company-93",
+      "target": "product-35"
+    },
+    {
+      "id": "link-332",
+      "type": "operates",
+      "source": "company-93",
+      "target": "product-13"
+    },
+    {
+      "id": "link-333",
+      "type": "operates",
+      "source": "company-94",
+      "target": "product-36"
+    },
+    {
+      "id": "link-334",
+      "type": "operates",
+      "source": "company-96",
+      "target": "product-28"
+    },
+    {
+      "id": "link-335",
+      "type": "operates",
+      "source": "company-96",
+      "target": "product-10"
+    },
+    {
+      "id": "link-336",
+      "type": "operates",
+      "source": "company-96",
+      "target": "product-27"
+    },
+    {
+      "id": "link-337",
+      "type": "operates",
+      "source": "company-96",
+      "target": "product-9"
+    },
+    {
+      "id": "link-338",
+      "type": "operates",
+      "source": "company-97",
+      "target": "product-23"
+    },
+    {
+      "id": "link-339",
+      "type": "operates",
+      "source": "company-97",
+      "target": "product-7"
+    },
+    {
+      "id": "link-340",
+      "type": "operates",
+      "source": "company-97",
+      "target": "product-10"
+    },
+    {
+      "id": "link-341",
+      "type": "operates",
+      "source": "company-98",
+      "target": "product-12"
+    },
+    {
+      "id": "link-342",
+      "type": "operates",
+      "source": "company-98",
+      "target": "product-18"
+    },
+    {
+      "id": "link-343",
+      "type": "operates",
+      "source": "company-98",
+      "target": "product-41"
+    },
+    {
+      "id": "link-344",
+      "type": "operates",
+      "source": "company-98",
+      "target": "product-33"
+    },
+    {
+      "id": "link-345",
+      "type": "operates",
+      "source": "company-99",
+      "target": "product-7"
+    },
+    {
+      "id": "link-346",
+      "type": "operates",
+      "source": "company-99",
+      "target": "product-12"
+    },
+    {
+      "id": "link-347",
+      "type": "operates",
+      "source": "company-99",
+      "target": "product-9"
+    },
+    {
+      "id": "link-348",
+      "type": "operates",
+      "source": "company-100",
+      "target": "product-23"
+    },
+    {
+      "id": "link-349",
+      "type": "operates",
+      "source": "company-101",
+      "target": "product-12"
+    },
+    {
+      "id": "link-350",
+      "type": "operates",
+      "source": "company-101",
+      "target": "product-9"
+    },
+    {
+      "id": "link-351",
+      "type": "operates",
+      "source": "company-102",
+      "target": "product-11"
+    },
+    {
+      "id": "link-352",
+      "type": "operates",
+      "source": "company-102",
+      "target": "product-5"
+    },
+    {
+      "id": "link-353",
+      "type": "operates",
+      "source": "company-103",
+      "target": "product-33"
+    },
+    {
+      "id": "link-354",
+      "type": "operates",
+      "source": "company-103",
+      "target": "product-18"
+    },
+    {
+      "id": "link-355",
+      "type": "operates",
+      "source": "company-103",
+      "target": "product-10"
+    },
+    {
+      "id": "link-356",
+      "type": "operates",
+      "source": "company-103",
+      "target": "product-38"
+    },
+    {
+      "id": "link-357",
+      "type": "legal-rep",
+      "source": "person-1",
+      "target": "company-5"
+    },
+    {
+      "id": "link-358",
+      "type": "legal-rep",
+      "source": "person-1",
+      "target": "company-1"
+    },
+    {
+      "id": "link-359",
+      "type": "legal-rep",
+      "source": "person-1",
+      "target": "company-2"
+    },
+    {
+      "id": "link-360",
+      "type": "legal-rep",
+      "source": "person-1",
+      "target": "company-3"
+    },
+    {
+      "id": "link-361",
+      "type": "legal-rep",
+      "source": "person-1",
+      "target": "company-4"
+    },
+    {
+      "id": "link-362",
+      "type": "legal-rep",
+      "source": "person-2",
+      "target": "company-9"
+    },
+    {
+      "id": "link-363",
+      "type": "legal-rep",
+      "source": "person-2",
+      "target": "company-8"
+    },
+    {
+      "id": "link-364",
+      "type": "legal-rep",
+      "source": "person-2",
+      "target": "company-7"
+    },
+    {
+      "id": "link-365",
+      "type": "legal-rep",
+      "source": "person-2",
+      "target": "company-10"
+    },
+    {
+      "id": "link-366",
+      "type": "legal-rep",
+      "source": "person-3",
+      "target": "company-13"
+    },
+    {
+      "id": "link-367",
+      "type": "legal-rep",
+      "source": "person-3",
+      "target": "company-12"
+    },
+    {
+      "id": "link-368",
+      "type": "legal-rep",
+      "source": "person-4",
+      "target": "company-16"
+    },
+    {
+      "id": "link-369",
+      "type": "legal-rep",
+      "source": "person-4",
+      "target": "company-19"
+    },
+    {
+      "id": "link-370",
+      "type": "legal-rep",
+      "source": "person-4",
+      "target": "company-17"
+    },
+    {
+      "id": "link-371",
+      "type": "legal-rep",
+      "source": "person-4",
+      "target": "company-20"
+    },
+    {
+      "id": "link-372",
+      "type": "legal-rep",
+      "source": "person-4",
+      "target": "company-18"
+    },
+    {
+      "id": "link-373",
+      "type": "legal-rep",
+      "source": "person-5",
+      "target": "company-21"
+    },
+    {
+      "id": "link-374",
+      "type": "legal-rep",
+      "source": "person-5",
+      "target": "company-23"
+    },
+    {
+      "id": "link-375",
+      "type": "legal-rep",
+      "source": "person-5",
+      "target": "company-25"
+    },
+    {
+      "id": "link-376",
+      "type": "legal-rep",
+      "source": "person-6",
+      "target": "company-27"
+    },
+    {
+      "id": "link-377",
+      "type": "legal-rep",
+      "source": "person-6",
+      "target": "company-26"
+    },
+    {
+      "id": "link-378",
+      "type": "legal-rep",
+      "source": "person-7",
+      "target": "company-31"
+    },
+    {
+      "id": "link-379",
+      "type": "legal-rep",
+      "source": "person-7",
+      "target": "company-35"
+    },
+    {
+      "id": "link-380",
+      "type": "legal-rep",
+      "source": "person-7",
+      "target": "company-32"
+    },
+    {
+      "id": "link-381",
+      "type": "legal-rep",
+      "source": "person-7",
+      "target": "company-33"
+    },
+    {
+      "id": "link-382",
+      "type": "legal-rep",
+      "source": "person-7",
+      "target": "company-34"
+    },
+    {
+      "id": "link-383",
+      "type": "legal-rep",
+      "source": "person-8",
+      "target": "company-36"
+    },
+    {
+      "id": "link-384",
+      "type": "legal-rep",
+      "source": "person-8",
+      "target": "company-38"
+    },
+    {
+      "id": "link-385",
+      "type": "legal-rep",
+      "source": "person-9",
+      "target": "company-44"
+    },
+    {
+      "id": "link-386",
+      "type": "legal-rep",
+      "source": "person-9",
+      "target": "company-45"
+    },
+    {
+      "id": "link-387",
+      "type": "legal-rep",
+      "source": "person-9",
+      "target": "company-43"
+    },
+    {
+      "id": "link-388",
+      "type": "legal-rep",
+      "source": "person-10",
+      "target": "company-48"
+    },
+    {
+      "id": "link-389",
+      "type": "legal-rep",
+      "source": "person-10",
+      "target": "company-50"
+    },
+    {
+      "id": "link-390",
+      "type": "legal-rep",
+      "source": "person-10",
+      "target": "company-49"
+    },
+    {
+      "id": "link-391",
+      "type": "legal-rep",
+      "source": "person-11",
+      "target": "company-54"
+    },
+    {
+      "id": "link-392",
+      "type": "legal-rep",
+      "source": "person-11",
+      "target": "company-53"
+    },
+    {
+      "id": "link-393",
+      "type": "legal-rep",
+      "source": "person-11",
+      "target": "company-51"
+    },
+    {
+      "id": "link-394",
+      "type": "legal-rep",
+      "source": "person-11",
+      "target": "company-55"
+    },
+    {
+      "id": "link-395",
+      "type": "legal-rep",
+      "source": "person-11",
+      "target": "company-52"
+    },
+    {
+      "id": "link-396",
+      "type": "legal-rep",
+      "source": "person-12",
+      "target": "company-56"
+    },
+    {
+      "id": "link-397",
+      "type": "legal-rep",
+      "source": "person-12",
+      "target": "company-60"
+    },
+    {
+      "id": "link-398",
+      "type": "legal-rep",
+      "source": "person-12",
+      "target": "company-58"
+    },
+    {
+      "id": "link-399",
+      "type": "legal-rep",
+      "source": "person-13",
+      "target": "company-65"
+    },
+    {
+      "id": "link-400",
+      "type": "legal-rep",
+      "source": "person-14",
+      "target": "company-69"
+    },
+    {
+      "id": "link-401",
+      "type": "legal-rep",
+      "source": "person-14",
+      "target": "company-70"
+    },
+    {
+      "id": "link-402",
+      "type": "legal-rep",
+      "source": "person-14",
+      "target": "company-66"
+    },
+    {
+      "id": "link-403",
+      "type": "legal-rep",
+      "source": "person-14",
+      "target": "company-68"
+    },
+    {
+      "id": "link-404",
+      "type": "legal-rep",
+      "source": "person-14",
+      "target": "company-67"
+    },
+    {
+      "id": "link-405",
+      "type": "legal-rep",
+      "source": "person-15",
+      "target": "company-73"
+    },
+    {
+      "id": "link-406",
+      "type": "legal-rep",
+      "source": "person-15",
+      "target": "company-72"
+    },
+    {
+      "id": "link-407",
+      "type": "legal-rep",
+      "source": "person-15",
+      "target": "company-71"
+    },
+    {
+      "id": "link-408",
+      "type": "legal-rep",
+      "source": "person-15",
+      "target": "company-75"
+    },
+    {
+      "id": "link-409",
+      "type": "legal-rep",
+      "source": "person-15",
+      "target": "company-74"
+    },
+    {
+      "id": "link-410",
+      "type": "legal-rep",
+      "source": "person-16",
+      "target": "company-76"
+    },
+    {
+      "id": "link-411",
+      "type": "legal-rep",
+      "source": "person-16",
+      "target": "company-79"
+    },
+    {
+      "id": "link-412",
+      "type": "legal-rep",
+      "source": "person-16",
+      "target": "company-77"
+    },
+    {
+      "id": "link-413",
+      "type": "legal-rep",
+      "source": "person-16",
+      "target": "company-78"
+    },
+    {
+      "id": "link-414",
+      "type": "legal-rep",
+      "source": "person-16",
+      "target": "company-80"
+    },
+    {
+      "id": "link-415",
+      "type": "legal-rep",
+      "source": "person-17",
+      "target": "company-85"
+    },
+    {
+      "id": "link-416",
+      "type": "legal-rep",
+      "source": "person-17",
+      "target": "company-81"
+    },
+    {
+      "id": "link-417",
+      "type": "legal-rep",
+      "source": "person-18",
+      "target": "company-87"
+    },
+    {
+      "id": "link-418",
+      "type": "legal-rep",
+      "source": "person-18",
+      "target": "company-89"
+    },
+    {
+      "id": "link-419",
+      "type": "legal-rep",
+      "source": "person-19",
+      "target": "company-94"
+    },
+    {
+      "id": "link-420",
+      "type": "legal-rep",
+      "source": "person-20",
+      "target": "company-98"
+    },
+    {
+      "id": "link-421",
+      "type": "legal-rep",
+      "source": "person-20",
+      "target": "company-96"
+    },
+    {
+      "id": "link-422",
+      "type": "legal-rep",
+      "source": "person-20",
+      "target": "company-99"
+    },
+    {
+      "id": "link-423",
+      "type": "legal-rep",
+      "source": "person-20",
+      "target": "company-100"
+    },
+    {
+      "id": "link-424",
+      "type": "payer",
+      "source": "transfer-0",
+      "target": "company-2"
+    },
+    {
+      "id": "link-425",
+      "type": "payee",
+      "source": "transfer-0",
+      "target": "company-1"
+    },
+    {
+      "id": "link-426",
+      "type": "fund-transfer",
+      "source": "company-2",
+      "target": "company-1"
+    },
+    {
+      "id": "link-427",
+      "type": "payer",
+      "source": "transfer-1",
+      "target": "company-13"
+    },
+    {
+      "id": "link-428",
+      "type": "payee",
+      "source": "transfer-1",
+      "target": "company-1"
+    },
+    {
+      "id": "link-429",
+      "type": "fund-transfer",
+      "source": "company-13",
+      "target": "company-1"
+    },
+    {
+      "id": "link-430",
+      "type": "payer",
+      "source": "transfer-2",
+      "target": "company-3"
+    },
+    {
+      "id": "link-431",
+      "type": "payee",
+      "source": "transfer-2",
+      "target": "company-1"
+    },
+    {
+      "id": "link-432",
+      "type": "fund-transfer",
+      "source": "company-3",
+      "target": "company-1"
+    },
+    {
+      "id": "link-433",
+      "type": "payer",
+      "source": "transfer-3",
+      "target": "company-73"
+    },
+    {
+      "id": "link-434",
+      "type": "payee",
+      "source": "transfer-3",
+      "target": "company-3"
+    },
+    {
+      "id": "link-435",
+      "type": "fund-transfer",
+      "source": "company-73",
+      "target": "company-3"
+    },
+    {
+      "id": "link-436",
+      "type": "payer",
+      "source": "transfer-4",
+      "target": "company-27"
+    },
+    {
+      "id": "link-437",
+      "type": "payee",
+      "source": "transfer-4",
+      "target": "company-3"
+    },
+    {
+      "id": "link-438",
+      "type": "fund-transfer",
+      "source": "company-27",
+      "target": "company-3"
+    },
+    {
+      "id": "link-439",
+      "type": "payer",
+      "source": "transfer-5",
+      "target": "company-68"
+    },
+    {
+      "id": "link-440",
+      "type": "payee",
+      "source": "transfer-5",
+      "target": "company-3"
+    },
+    {
+      "id": "link-441",
+      "type": "fund-transfer",
+      "source": "company-68",
+      "target": "company-3"
+    },
+    {
+      "id": "link-442",
+      "type": "payer",
+      "source": "transfer-6",
+      "target": "company-97"
+    },
+    {
+      "id": "link-443",
+      "type": "payee",
+      "source": "transfer-6",
+      "target": "company-3"
+    },
+    {
+      "id": "link-444",
+      "type": "fund-transfer",
+      "source": "company-97",
+      "target": "company-3"
+    },
+    {
+      "id": "link-445",
+      "type": "payer",
+      "source": "transfer-7",
+      "target": "company-80"
+    },
+    {
+      "id": "link-446",
+      "type": "payee",
+      "source": "transfer-7",
+      "target": "company-3"
+    },
+    {
+      "id": "link-447",
+      "type": "fund-transfer",
+      "source": "company-80",
+      "target": "company-3"
+    },
+    {
+      "id": "link-448",
+      "type": "payer",
+      "source": "transfer-8",
+      "target": "company-2"
+    },
+    {
+      "id": "link-449",
+      "type": "payee",
+      "source": "transfer-8",
+      "target": "company-3"
+    },
+    {
+      "id": "link-450",
+      "type": "fund-transfer",
+      "source": "company-2",
+      "target": "company-3"
+    },
+    {
+      "id": "link-451",
+      "type": "payer",
+      "source": "transfer-9",
+      "target": "company-1"
+    },
+    {
+      "id": "link-452",
+      "type": "payee",
+      "source": "transfer-9",
+      "target": "company-70"
+    },
+    {
+      "id": "link-453",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-70"
+    },
+    {
+      "id": "link-454",
+      "type": "payer",
+      "source": "transfer-10",
+      "target": "company-1"
+    },
+    {
+      "id": "link-455",
+      "type": "payee",
+      "source": "transfer-10",
+      "target": "company-40"
+    },
+    {
+      "id": "link-456",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-40"
+    },
+    {
+      "id": "link-457",
+      "type": "payer",
+      "source": "transfer-11",
+      "target": "company-1"
+    },
+    {
+      "id": "link-458",
+      "type": "payee",
+      "source": "transfer-11",
+      "target": "company-3"
+    },
+    {
+      "id": "link-459",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-3"
+    },
+    {
+      "id": "link-460",
+      "type": "payer",
+      "source": "transfer-12",
+      "target": "company-1"
+    },
+    {
+      "id": "link-461",
+      "type": "payee",
+      "source": "transfer-12",
+      "target": "company-82"
+    },
+    {
+      "id": "link-462",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-82"
+    },
+    {
+      "id": "link-463",
+      "type": "payer",
+      "source": "transfer-13",
+      "target": "company-1"
+    },
+    {
+      "id": "link-464",
+      "type": "payee",
+      "source": "transfer-13",
+      "target": "company-78"
+    },
+    {
+      "id": "link-465",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-78"
+    },
+    {
+      "id": "link-466",
+      "type": "payer",
+      "source": "transfer-14",
+      "target": "company-1"
+    },
+    {
+      "id": "link-467",
+      "type": "payee",
+      "source": "transfer-14",
+      "target": "company-34"
+    },
+    {
+      "id": "link-468",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-34"
+    },
+    {
+      "id": "link-469",
+      "type": "payer",
+      "source": "transfer-15",
+      "target": "company-1"
+    },
+    {
+      "id": "link-470",
+      "type": "payee",
+      "source": "transfer-15",
+      "target": "company-10"
+    },
+    {
+      "id": "link-471",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-10"
+    },
+    {
+      "id": "link-472",
+      "type": "payer",
+      "source": "transfer-16",
+      "target": "company-1"
+    },
+    {
+      "id": "link-473",
+      "type": "payee",
+      "source": "transfer-16",
+      "target": "company-83"
+    },
+    {
+      "id": "link-474",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-83"
+    },
+    {
+      "id": "link-475",
+      "type": "payer",
+      "source": "transfer-17",
+      "target": "company-1"
+    },
+    {
+      "id": "link-476",
+      "type": "payee",
+      "source": "transfer-17",
+      "target": "company-44"
+    },
+    {
+      "id": "link-477",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-44"
+    },
+    {
+      "id": "link-478",
+      "type": "payer",
+      "source": "transfer-18",
+      "target": "company-1"
+    },
+    {
+      "id": "link-479",
+      "type": "payee",
+      "source": "transfer-18",
+      "target": "company-24"
+    },
+    {
+      "id": "link-480",
+      "type": "fund-transfer",
+      "source": "company-1",
+      "target": "company-24"
+    },
+    {
+      "id": "link-481",
+      "type": "subject",
+      "source": "event-1",
+      "target": "product-4"
+    },
+    {
+      "id": "link-482",
+      "type": "source-of-event",
+      "source": "event-1",
+      "target": "source-ProductChainEvent"
+    },
+    {
+      "id": "link-483",
+      "type": "trend-of-event",
+      "source": "event-1",
+      "target": "trend-1"
+    },
+    {
+      "id": "link-484",
+      "type": "indicator-of-event",
+      "source": "event-1",
+      "target": "indicator-1"
+    },
+    {
+      "id": "link-485",
+      "type": "classified-as",
+      "source": "event-1",
+      "target": "event-category-1"
+    }
+  ]
+}

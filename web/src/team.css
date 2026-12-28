@@ -1,0 +1,36 @@
+.catalog-group + .catalog-group { margin-top: 24px; }
+.catalog-group > h3 { margin: 3px 0 10px; font-size: 16px; font-weight: 600; }
+.catalog-group .directory-heading { gap: 12px; }
+.catalog-group .directory-heading h3 { font-size: 15px; }
+.catalog-group .directory-heading code { font-size: 12px; }
+.catalog-group .directory-heading .arco-btn { flex-shrink: 0; }
+.catalog-group .team-list article { border-top: 2px solid rgb(var(--primary-3)); }
+.team-roster { display: grid; gap: 8px; margin-block: 14px; }
+.team-roster > div { display: flex; align-items: baseline; gap: 9px; }
+.team-roster b { flex-shrink: 0; color: var(--color-text-3); font-size: 12px; font-weight: 500; }
+.team-roster .chip-row { display: inline-flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+.team-roster .specialists .arco-tag { color: rgb(var(--primary-7)); background: rgb(var(--primary-1)); }
+.run-team-field { background: var(--color-fill-1); border: 1px solid var(--color-border-2); border-radius: 9px; padding: 14px 16px; margin-bottom: 18px; }
+.run-team-field .arco-form-item { margin-bottom: 7px; }
+.run-team-field .team-roster { margin-block: 9px; }
+.team-gap { color: var(--color-text-2); margin: 7px 0 10px; font-size: 13px; }
+.team-guide { color: var(--color-text-3); font-size: 13px; margin: 6px 0 12px; }
+.agent-handoffs { margin-top: 12px; border-top: 1px solid var(--line); padding: 9px 0 1px; }
+.agent-handoffs summary { width: fit-content; cursor: pointer; color: rgb(var(--primary-7)); font-size: 13px; }
+.agent-handoffs strong { display: block; margin: 12px 0 6px; font-size: 13px; }
+.agent-handoffs dl { display: grid; grid-template-columns: 4.4em 1fr; gap: 4px 6px; font-size: 12px; margin: 0; }
+.agent-handoffs dt { color: var(--color-text-3); }
+.agent-handoffs dd { margin: 0; }
+.agent-editor-back { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; margin-bottom: 14px; }
+.agent-editor .page-actions h2 { margin: 0; }
+.agent-editor-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.agent-editor-grid .arco-form-item:last-child { margin-bottom: 0; }
+.agent-editor-grid .panel { margin: 0; }
+.agent-editor-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+@media (max-width: 900px) {
+  .agent-editor-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .catalog-actions { flex-wrap: wrap; }
+  .run-team-field { padding: 10px; }
+}
